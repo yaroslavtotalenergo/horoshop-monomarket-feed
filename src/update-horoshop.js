@@ -407,7 +407,6 @@ async function updateHoroshop() {
           }
           targetProd.price = calc.calculatedPrice;
           targetProd.price_old = calc.calculatedOldPrice ?? null;
-          targetProd.currency = 'UAH';
           kitPriceUpdatesCount++;
         }
       }
