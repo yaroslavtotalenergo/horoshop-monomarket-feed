@@ -25,6 +25,7 @@ import LoginGate from './components/LoginGate';
 import PromTab from './components/PromTab';
 import HoroshopTab from './components/HoroshopTab';
 import MonoTab from './components/MonoTab';
+import KitsTab from './components/KitsTab';
 import StockLogModal from './components/StockLogModal';
 import { REPO_OWNER, REPO_NAME, FEED_URLS, buildHierarchicalGroups } from './utils/helpers';
 
@@ -60,6 +61,8 @@ export default function App() {
   const [horoshopFilterMode, setHoroshopFilterMode] = useState('all');
   const [horoshopPresence, setHoroshopPresence] = useState({});
   const [horoshopInstallments, setHoroshopInstallments] = useState({});
+  const [kitsData, setKitsData] = useState({ settings: { autoSyncPrices: false }, customComponents: {}, kits: [] });
+  const [horoshopPricesData, setHoroshopPricesData] = useState(null);
   
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -97,7 +100,7 @@ export default function App() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [catalogRes, whitelistRes, barcodesRes, descRes, configRes, availRes, stockRes, namesRes, videosRes, alwaysAvailRes, promWhitelistRes, promSkusRes, horoshopPresenceRes, horoshopInstallmentsRes, stockChangesRes] = await Promise.all([
+      const [catalogRes, whitelistRes, barcodesRes, descRes, configRes, availRes, stockRes, namesRes, videosRes, alwaysAvailRes, promWhitelistRes, promSkusRes, horoshopPresenceRes, horoshopInstallmentsRes, stockChangesRes, kitsRes, horoshopPricesRes] = await Promise.all([
         api.getFile('feeds/catalog.json'),
         api.getFile('src/whitelist.json'),
         api.getFile('src/barcodes.json'),
@@ -112,7 +115,9 @@ export default function App() {
         api.getFile('src/prom-skus.json'),
         api.getFile('src/horoshop-presence.json'),
         api.getFile('src/horoshop-installments.json'),
-        api.getFile('src/stock-changes.json')
+        api.getFile('src/stock-changes.json'),
+        api.getFile('src/kits.json'),
+        api.getFile('src/horoshop-prices.json')
       ]);
 
       if (catalogRes.content) {
@@ -146,6 +151,12 @@ export default function App() {
           const parsedChanges = JSON.parse(stockChangesRes.content);
           if (Array.isArray(parsedChanges)) setStockChanges(parsedChanges);
         } catch { }
+      }
+      if (kitsRes && kitsRes.content) {
+        try { setKitsData(JSON.parse(kitsRes.content) || { settings: { autoSyncPrices: false }, customComponents: {}, kits: [] }); } catch { }
+      }
+      if (horoshopPricesRes && horoshopPricesRes.content) {
+        try { setHoroshopPricesData(JSON.parse(horoshopPricesRes.content)); } catch { }
       }
 
       setShas({
@@ -505,6 +516,24 @@ export default function App() {
           <a className={`sidebar-item horoshop ${activeTab === 'horoshop' ? 'active' : ''}`} onClick={() => setActiveTab('horoshop')}>
             <span style={{ fontSize: '1.05rem' }}>📦</span> Хорошоп
           </a>
+          <a className={`sidebar-item kits ${activeTab === 'kits' ? 'active' : ''}`} onClick={() => setActiveTab('kits')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <span style={{ fontSize: '1.05rem' }}>🧩</span>
+              <span>Комплекти</span>
+            </div>
+            {kitsData?.kits?.length > 0 && (
+              <span style={{
+                background: activeTab === 'kits' ? 'rgba(255,255,255,0.25)' : '#f0fdfa',
+                color: activeTab === 'kits' ? '#ffffff' : '#0d9488',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                borderRadius: '999px',
+                padding: '0.1rem 0.45rem'
+              }}>
+                {kitsData.kits.length}
+              </span>
+            )}
+          </a>
           <a className={`sidebar-item mono ${activeTab === 'catalog' ? 'active' : ''}`} onClick={() => setActiveTab('catalog')}>
             <span style={{ fontSize: '1.05rem' }}>🐾</span> Мономаркет
           </a>
@@ -758,6 +787,24 @@ export default function App() {
             setHoroshopSearchQuery={setHoroshopSearchQuery}
             horoshopFilterMode={horoshopFilterMode}
             setHoroshopFilterMode={setHoroshopFilterMode}
+          />
+        )}
+
+        {/* 2.5 Kits Tab */}
+        {activeTab === 'kits' && (
+          <KitsTab
+            kitsData={kitsData}
+            setKitsData={setKitsData}
+            horoshopPricesData={horoshopPricesData}
+            catalog={catalog}
+            stockOverrides={stockOverrides}
+            token={token}
+            api={api}
+            loading={loading}
+            showToast={showToast}
+            copyToClipboard={copyToClipboard}
+            loadData={loadData}
+            loadLogs={loadLogs}
           />
         )}
 

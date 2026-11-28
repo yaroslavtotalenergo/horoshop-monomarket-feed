@@ -1,5 +1,14 @@
 const axios = require('axios');
 const fs = require('fs');
+const {
+  normalizeCurrency,
+  detectRatesFromHoroshop,
+  calculateKitPrice,
+  buildContext
+} = require('./kit-pricing');
+
+const HOROSHOP_PRICES_FILE = 'src/horoshop-prices.json';
+const KITS_FILE = 'src/kits.json';
 
 // ── Налаштування «Під замовлення» (режим Авто, залишок 0) ─────────────
 // Поки що діє ТІЛЬКИ для бренду Victron Energy.
@@ -89,7 +98,7 @@ function loadFeedBrands() {
   return map;
 }
 
-// Читаємо з Хорошопу поточні бренд / іконки / короткий опис усіх товарів
+// Читаємо з Хорошопу поточні бренд / ціни / валюту / іконки / короткий опис усіх товарів
 async function fetchHoroshopProducts(domain, token) {
   const url = `https://${domain}/api/catalog/export/`;
   const map = {};
@@ -99,7 +108,7 @@ async function fetchHoroshopProducts(domain, token) {
       token,
       offset,
       limit,
-      includedParams: ['article', 'brand', 'icons', 'short_description']
+      includedParams: ['article', 'title', 'brand', 'price', 'price_old', 'currency', 'presence', 'icons', 'short_description']
     }, { headers: { 'Content-Type': 'application/json' } });
 
     const data = res.data || {};
@@ -182,16 +191,74 @@ async function updateHoroshop() {
     return;
   }
 
-  // 2.1 Поточний стан товарів у Хорошопі (бренд, іконки, короткий опис)
+  // 2.1 Поточний стан товарів у Хорошопі (бренд, ціни, валюта, іконки, короткий опис)
   let horoshopProducts = null;
   try {
     horoshopProducts = await fetchHoroshopProducts(DOMAIN, token);
-    console.log(`📥 Отримано з Хорошопу ${Object.keys(horoshopProducts).length} товарів (бренд/іконки/короткий опис).`);
+    console.log(`📥 Отримано з Хорошопу ${Object.keys(horoshopProducts).length} товарів (ціни/бренд/іконки/короткий опис).`);
   } catch (e) {
     const errMsg = e.response?.data?.response?.message || e.response?.data?.message || e.message;
     console.error('❌ Не вдалося отримати товари з Хорошопу (export):', errMsg);
-    console.warn('⚠️ Іконки та короткий опис НЕ чіпаємо в цьому запуску (щоб не стерти наявні).');
+    console.warn('⚠️ Іконки, короткий опис та ціни комплектів НЕ чіпаємо в цьому запуску.');
     horoshopProducts = null;
+  }
+
+  let catalogList = [];
+  if (fs.existsSync('feeds/catalog.json')) {
+    try {
+      const rawCat = JSON.parse(fs.readFileSync('feeds/catalog.json', 'utf8'));
+      catalogList = Array.isArray(rawCat) ? rawCat : (rawCat.data || []);
+    } catch (e) {}
+  }
+
+  // 2.2 Зберігаємо знімок цін Хорошопу (тільки читання, без змін на сайті)
+  let horoshopPricesData = null;
+  if (horoshopProducts) {
+    const priceItems = {};
+    for (const [art, hp] of Object.entries(horoshopProducts)) {
+      const entry = {
+        t: cleanText(toText(hp.title)) || '',
+        p: Number(hp.price) || 0,
+        o: Number(hp.price_old) || 0,
+        c: normalizeCurrency(hp.currency || 'EUR'),
+        pr: cleanText(toText(hp.presence)) || ''
+      };
+      const bText = cleanText(toText(hp.brand));
+      if (bText) entry.b = bText;
+      priceItems[art] = entry;
+    }
+
+    const detectedRates = detectRatesFromHoroshop(priceItems, catalogList);
+    horoshopPricesData = {
+      updatedAt: new Date().toISOString(),
+      detectedRates,
+      items: priceItems
+    };
+
+    try {
+      let prevJson = null;
+      if (fs.existsSync(HOROSHOP_PRICES_FILE)) {
+        prevJson = JSON.parse(fs.readFileSync(HOROSHOP_PRICES_FILE, 'utf8'));
+      }
+      const sameItems = prevJson && JSON.stringify(prevJson.items) === JSON.stringify(priceItems);
+      const sameRates = prevJson && JSON.stringify(prevJson.detectedRates) === JSON.stringify(detectedRates);
+      if (!sameItems || !sameRates) {
+        if (!DRY_RUN) {
+          fs.writeFileSync(HOROSHOP_PRICES_FILE, JSON.stringify(horoshopPricesData), 'utf8');
+          try {
+            const { execSync } = require('child_process');
+            execSync(`git add ${HOROSHOP_PRICES_FILE}`);
+          } catch (_) {}
+        }
+        console.log(`💱 Оновлено знімок цін Хорошопу (${Object.keys(priceItems).length} тов., курси: EUR=${detectedRates.EUR || '?'}, USD=${detectedRates.USD || '?'})`);
+      }
+    } catch (e) {
+      console.warn('⚠️ Не вдалося зберегти знімок цін Хорошопу:', e.message);
+    }
+  } else if (fs.existsSync(HOROSHOP_PRICES_FILE)) {
+    try {
+      horoshopPricesData = JSON.parse(fs.readFileSync(HOROSHOP_PRICES_FILE, 'utf8'));
+    } catch (_) {}
   }
 
   // Мови короткого опису: беремо з того, що повертає Хорошоп, інакше ua/ru/en
@@ -220,13 +287,8 @@ async function updateHoroshop() {
   for (const a of Object.keys(horoshopInstallments)) articleSet.add(a);
   for (const a of alwaysAvailable) articleSet.add(a);
 
-  if (fs.existsSync('feeds/catalog.json')) {
-    try {
-      const cat = JSON.parse(fs.readFileSync('feeds/catalog.json', 'utf8'));
-      for (const p of cat) {
-        if (p.vendorCode) articleSet.add(String(p.vendorCode).trim());
-      }
-    } catch (e) {}
+  for (const p of catalogList) {
+    if (p && p.vendorCode) articleSet.add(String(p.vendorCode).trim());
   }
 
   const articles = Array.from(articleSet);
@@ -362,6 +424,52 @@ async function updateHoroshop() {
       fs.writeFileSync(SHORT_DESC_BACKUP_FILE, JSON.stringify(shortDescBackup, null, 2), 'utf8');
     } catch (e) {
       console.warn('⚠️ Не вдалося зберегти резервні короткі описи:', e.message);
+    }
+  }
+
+  // ── 3.1 Розрахунок цін комплектів (src/kits.json) ───────────────
+  // ВАЖЛИВО: вносимо ціни в Horoshop API ТІЛЬКИ якщо settings.autoSyncPrices === true
+  let kitPriceUpdatesCount = 0;
+  let kitAutoSyncEnabled = false;
+  if (fs.existsSync(KITS_FILE)) {
+    try {
+      const kitsData = JSON.parse(fs.readFileSync(KITS_FILE, 'utf8'));
+      kitAutoSyncEnabled = kitsData?.settings?.autoSyncPrices === true;
+      const ctx = buildContext({
+        kitsData,
+        horoshopPricesData,
+        catalog: catalogList,
+        stockOverrides
+      });
+      const productByArticle = new Map(products.map(p => [p.article, p]));
+      let kitsMatched = 0;
+      let kitsDiff = 0;
+      let kitsMissing = 0;
+
+      for (const kit of kitsData.kits || []) {
+        const calc = calculateKitPrice(kit, ctx);
+        if (calc.missingCount > 0) kitsMissing++;
+        else if (calc.needsUpdate) kitsDiff++;
+        else kitsMatched++;
+
+        if (kitAutoSyncEnabled && horoshopProducts && calc.needsUpdate && calc.existsInHoroshop) {
+          let targetProd = productByArticle.get(kit.sku);
+          if (!targetProd) {
+            targetProd = { article: kit.sku };
+            products.push(targetProd);
+            productByArticle.set(kit.sku, targetProd);
+          }
+          targetProd.price = calc.calculatedPrice;
+          targetProd.price_old = calc.calculatedOldPrice ?? null;
+          targetProd.currency = calc.currency;
+          kitPriceUpdatesCount++;
+        }
+      }
+
+      console.log(`🧩 Комплекти (${(kitsData.kits || []).length} шт.): збігаються ${kitsMatched}, різниця ${kitsDiff}, відсутні комп. ${kitsMissing}`);
+      console.log(`   🔒 Авто-оновлення цін комплектів у Horoshop API: ${kitAutoSyncEnabled ? `УВІМКНЕНО (до оновлення: ${kitPriceUpdatesCount})` : 'ВИМКНЕНО (режим перегляду)'}`);
+    } catch (e) {
+      console.warn('⚠️ Помилка розрахунку комплектів:', e.message);
     }
   }
 

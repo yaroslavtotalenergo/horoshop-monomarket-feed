@@ -142,6 +142,16 @@ body {
   color: var(--mono-primary);
 }
 
+.sidebar-item.kits.active {
+  background: #0d9488 !important;
+  color: #FFFFFF !important;
+}
+
+.sidebar-item.kits:hover:not(.active) {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
 .sidebar-item.import.active {
   background: #059669 !important;
   color: #FFFFFF !important;
