@@ -435,6 +435,36 @@ export default function App() {
     return buildHierarchicalGroups(catalog);
   }, [catalog]);
 
+  const kitsErrorCount = useMemo(() => {
+    if (!catalog.length || !Array.isArray(kitsData?.kits) || !kitsData.kits.length) return 0;
+    const catPriceMap = new Map();
+    for (const p of catalog) {
+      if (p && p.vendorCode) {
+        catPriceMap.set(String(p.vendorCode).trim(), Number(p.price) || 0);
+      }
+    }
+    const custom = kitsData.customComponents || {};
+    let errKits = 0;
+    for (const kit of kitsData.kits) {
+      if (kit.enabled === false) continue;
+      if (!catPriceMap.has(kit.sku) || !Array.isArray(kit.items) || kit.items.length === 0) {
+        errKits++;
+        continue;
+      }
+      const hasBadItem = kit.items.some(it => {
+        const code = String(it.sku || '').trim();
+        if (!code || (Number(it.qty) || 0) <= 0) return false;
+        const cust = custom[code];
+        if (cust && cust.overrideHoroshop === true && Number.isFinite(Number(cust.price))) return false;
+        if (catPriceMap.has(code)) return !(catPriceMap.get(code) > 0);
+        if (cust && Number.isFinite(Number(cust.price))) return false;
+        return true;
+      });
+      if (hasBadItem) errKits++;
+    }
+    return errKits;
+  }, [catalog, kitsData]);
+
   const handleExportExcel = async () => {
     const XLSX = await import('xlsx');
     const data = catalog.map(p => {
@@ -599,7 +629,18 @@ export default function App() {
               <span style={{ fontSize: '1.05rem' }}>🧩</span>
               <span>Комплекти</span>
             </div>
-            {kitsData?.kits?.length > 0 && (
+            {kitsErrorCount > 0 ? (
+              <span style={{
+                background: '#dc2626',
+                color: '#ffffff',
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                borderRadius: '999px',
+                padding: '0.1rem 0.45rem'
+              }}>
+                ⚠️ {kitsErrorCount}
+              </span>
+            ) : kitsData?.kits?.length > 0 && (
               <span style={{
                 background: activeTab === 'kits' ? 'rgba(255,255,255,0.25)' : '#f0fdfa',
                 color: activeTab === 'kits' ? '#ffffff' : '#0d9488',

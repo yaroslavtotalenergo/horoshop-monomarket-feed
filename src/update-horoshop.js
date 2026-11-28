@@ -6,6 +6,7 @@ const {
 } = require('./kit-pricing');
 
 const KITS_FILE = 'src/kits.json';
+const KITS_ERRORS_FILE = 'feeds/kits-errors.json';
 
 // ── Налаштування «Під замовлення» (режим Авто, залишок 0) ─────────────
 // Поки що діє ТІЛЬКИ для бренду Victron Energy.
@@ -390,15 +391,39 @@ async function updateHoroshop() {
       const productByArticle = new Map(products.map(p => [p.article, p]));
       let kitsMatched = 0;
       let kitsDiff = 0;
-      let kitsMissing = 0;
+      let kitsWithErrors = 0;
+
+      const missingCompMap = {};
+      const missingKits = [];
+      const emptyKits = [];
 
       for (const kit of kitsData.kits || []) {
         const calc = calculateKitPrice(kit, ctx);
-        if (calc.missingCount > 0) kitsMissing++;
-        else if (calc.needsUpdate) kitsDiff++;
-        else kitsMatched++;
+        const isEnabled = kit.enabled !== false;
 
-        if (kitAutoSyncEnabled && horoshopProducts && calc.needsUpdate && calc.existsInHoroshop) {
+        if (calc.hasErrors) {
+          kitsWithErrors++;
+          if (isEnabled) {
+            for (const err of calc.errors) {
+              if (err.type === 'missing_component' || err.type === 'zero_price') {
+                if (!missingCompMap[err.sku]) {
+                  missingCompMap[err.sku] = { type: err.type, kits: new Set() };
+                }
+                missingCompMap[err.sku].kits.add(kit.sku);
+              } else if (err.type === 'missing_kit') {
+                missingKits.push(kit.sku);
+              } else if (err.type === 'empty_kit') {
+                emptyKits.push(kit.sku);
+              }
+            }
+          }
+        } else if (calc.needsUpdate) {
+          kitsDiff++;
+        } else {
+          kitsMatched++;
+        }
+
+        if (kitAutoSyncEnabled && horoshopProducts && calc.needsUpdate && !calc.hasErrors && calc.existsInHoroshop) {
           let targetProd = productByArticle.get(kit.sku);
           if (!targetProd) {
             targetProd = { article: kit.sku };
@@ -411,8 +436,79 @@ async function updateHoroshop() {
         }
       }
 
-      console.log(`🧩 Комплекти (${(kitsData.kits || []).length} шт.): збігаються ${kitsMatched}, різниця ${kitsDiff}, відсутні комп. ${kitsMissing}`);
+      console.log(`🧩 Комплекти (${(kitsData.kits || []).length} шт.): збігаються ${kitsMatched}, різниця ${kitsDiff}, помилки ${kitsWithErrors}`);
       console.log(`   🔒 Авто-оновлення цін комплектів у Horoshop API: ${kitAutoSyncEnabled ? `УВІМКНЕНО (до оновлення: ${kitPriceUpdatesCount})` : 'ВИМКНЕНО (режим перегляду)'}`);
+
+      // ── Перевірка зниклих артикулів та анти-спам Telegram ──
+      const sortedMissingComps = Object.keys(missingCompMap)
+        .sort()
+        .map(sku => ({
+          sku,
+          type: missingCompMap[sku].type,
+          kits: Array.from(missingCompMap[sku].kits).sort()
+        }));
+      const sortedMissingKits = [...new Set(missingKits)].sort();
+      const sortedEmptyKits = [...new Set(emptyKits)].sort();
+
+      const hasActiveIssues = sortedMissingComps.length > 0 || sortedMissingKits.length > 0 || sortedEmptyKits.length > 0;
+      const signature = hasActiveIssues
+        ? JSON.stringify({ comps: sortedMissingComps, kits: sortedMissingKits, empty: sortedEmptyKits })
+        : '';
+
+      let prevSignature = '';
+      try {
+        if (fs.existsSync(KITS_ERRORS_FILE)) {
+          const prevErr = JSON.parse(fs.readFileSync(KITS_ERRORS_FILE, 'utf8'));
+          prevSignature = prevErr.signature || '';
+        }
+      } catch (_) {}
+
+      if (hasActiveIssues) {
+        console.warn(`⚠️ Виявлено проблеми в комплектах: компонентів ${sortedMissingComps.length}, комплектів поза фідом ${sortedMissingKits.length}`);
+      }
+
+      if (signature !== prevSignature) {
+        const { sendTelegram, escapeHtml } = require('./notify');
+        if (hasActiveIssues) {
+          const lines = ['🚨 <b>Помилка у комплектах (Хорошоп)</b>', ''];
+          if (sortedMissingComps.length > 0) {
+            lines.push('<b>Зникли з фіду / нульова ціна компонентів:</b>');
+            for (const c of sortedMissingComps.slice(0, 15)) {
+              const reason = c.type === 'zero_price' ? 'ціна 0 ₴ у фіді' : 'немає у фіді';
+              const kitsSample = c.kits.slice(0, 4).join(', ') + (c.kits.length > 4 ? ` (+${c.kits.length - 4})` : '');
+              lines.push(`• <code>${escapeHtml(c.sku)}</code> (${reason}) → у ${c.kits.length} компл.: <i>${escapeHtml(kitsSample)}</i>`);
+            }
+            if (sortedMissingComps.length > 15) {
+              lines.push(`<i>...та ще ${sortedMissingComps.length - 15} артикулів</i>`);
+            }
+            lines.push('');
+          }
+          if (sortedMissingKits.length > 0) {
+            lines.push(`<b>Комплекти відсутні у фіді (${sortedMissingKits.length}):</b> <code>${escapeHtml(sortedMissingKits.slice(0, 10).join(', '))}</code>`);
+            lines.push('');
+          }
+          if (sortedEmptyKits.length > 0) {
+            lines.push(`<b>Порожні комплекти (${sortedEmptyKits.length}):</b> <code>${escapeHtml(sortedEmptyKits.join(', '))}</code>`);
+            lines.push('');
+          }
+          lines.push('🛡️ <i>Ціни проблемних комплектів не змінювались, щоб уникнути некоректної ціни.</i>');
+          await sendTelegram(lines.join('\n'));
+        } else if (prevSignature !== '') {
+          await sendTelegram('✅ <b>Помилки комплектів усунено</b>\n\nУсі артикули компонентів та комплектів знову присутні у фіді.');
+        }
+
+        if (!DRY_RUN) {
+          try {
+            fs.writeFileSync(KITS_ERRORS_FILE, JSON.stringify({
+              signature,
+              updatedAt: new Date().toISOString(),
+              issues: sortedMissingComps
+            }), 'utf8');
+          } catch (writeErr) {
+            console.warn('⚠️ Не вдалося записати feeds/kits-errors.json:', writeErr.message);
+          }
+        }
+      }
     } catch (e) {
       console.warn('⚠️ Помилка розрахунку комплектів:', e.message);
     }

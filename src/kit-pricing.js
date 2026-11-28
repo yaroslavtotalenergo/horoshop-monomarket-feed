@@ -48,19 +48,35 @@ function resolveComponentPrice(sku, options = {}) {
   }
 
   // 2. Ціна з XML-фіду / каталогу (feeds/catalog.json — завжди в UAH)
-  if (cat && Number(cat.price) > 0) {
-    const price = Math.round(Number(cat.price));
-    const rawOld = Number(cat.oldPrice) || 0;
-    const oldPrice = rawOld > price ? Math.round(rawOld) : price;
+  if (cat) {
+    if (Number(cat.price) > 0) {
+      const price = Math.round(Number(cat.price));
+      const rawOld = Number(cat.oldPrice) || 0;
+      const oldPrice = rawOld > price ? Math.round(rawOld) : price;
+      return {
+        sku: code,
+        found: true,
+        source: 'catalog',
+        name: cat.name || custom?.name || code,
+        brand: cat.brand || custom?.brand || '',
+        picture: cat.picture || null,
+        price,
+        oldPrice,
+        stock,
+        isService: false
+      };
+    }
+
+    // Товар є у фіді, але ціна 0 або відсутня
     return {
       sku: code,
-      found: true,
-      source: 'catalog',
+      found: false,
+      source: 'zero_price',
       name: cat.name || custom?.name || code,
       brand: cat.brand || custom?.brand || '',
       picture: cat.picture || null,
-      price,
-      oldPrice,
+      price: 0,
+      oldPrice: 0,
       stock,
       isService: false
     };
@@ -110,16 +126,42 @@ function calculateKitPrice(kit, context = {}) {
   const tolerance = Number(settings.priceTolerance) >= 0 ? Number(settings.priceTolerance) : 5;
 
   const breakdown = [];
+  const errors = [];
+  const missingSkuSet = new Set();
   let sumPrice = 0;
   let sumOldPrice = 0;
   let missingCount = 0;
+
+  if (!Array.isArray(kit.items) || kit.items.length === 0) {
+    errors.push({
+      type: 'empty_kit',
+      sku: kit.sku,
+      message: 'Комплект не містить жодного компонента'
+    });
+  }
 
   for (const item of kit.items || []) {
     const qty = Number(item.qty) || 0;
     if (!item.sku || qty <= 0) continue;
 
     const resolved = resolveComponentPrice(item.sku, context);
-    if (!resolved.found) missingCount++;
+    if (!resolved.found) {
+      missingCount++;
+      missingSkuSet.add(resolved.sku);
+      if (resolved.source === 'zero_price') {
+        errors.push({
+          type: 'zero_price',
+          sku: resolved.sku,
+          message: 'Ціна компонента у фіді 0 ₴'
+        });
+      } else {
+        errors.push({
+          type: 'missing_component',
+          sku: resolved.sku,
+          message: 'Артикул компонента зник із фіду (не знайдено в каталозі та довіднику)'
+        });
+      }
+    }
 
     const linePrice = resolved.price * qty;
     const lineOldPrice = resolved.oldPrice * qty;
@@ -151,8 +193,17 @@ function calculateKitPrice(kit, context = {}) {
   const effectiveOldPrice = hasDiscount ? roundedOldPrice : null;
 
   const catKit = (context.catalogMap && context.catalogMap[kit.sku]) || null;
+  const existsInHoroshop = Boolean(catKit);
   let currentPrice = null;
   let currentOldPrice = null;
+
+  if (!existsInHoroshop) {
+    errors.push({
+      type: 'missing_kit',
+      sku: kit.sku,
+      message: 'Артикул комплекту відсутній у фіді Хорошопу'
+    });
+  }
 
   if (catKit && Number(catKit.price) > 0) {
     currentPrice = Math.round(Number(catKit.price));
@@ -167,9 +218,12 @@ function calculateKitPrice(kit, context = {}) {
     ? (effectiveOldPrice || 0) - (currentOldPrice || 0)
     : null;
 
+  const hasErrors = errors.length > 0;
   const needsUpdate = Boolean(
     kit.enabled !== false &&
+    !hasErrors &&
     missingCount === 0 &&
+    existsInHoroshop &&
     (currentPrice === null ||
       Math.abs(priceDiff) > tolerance ||
       Math.abs(oldPriceDiff) > tolerance)
@@ -180,7 +234,7 @@ function calculateKitPrice(kit, context = {}) {
     name: kit.name || catKit?.name || kit.sku,
     picture: catKit?.picture || null,
     horoshopAvailable: catKit ? catKit.horoshopAvailable : null,
-    existsInHoroshop: Boolean(catKit),
+    existsInHoroshop,
     currency: 'UAH',
     sumBeforeDiscount: Math.round(sumPrice),
     calculatedPrice: roundedPrice,
@@ -192,6 +246,9 @@ function calculateKitPrice(kit, context = {}) {
     oldPriceDiff,
     needsUpdate,
     missingCount,
+    missingSkus: Array.from(missingSkuSet),
+    errors,
+    hasErrors,
     breakdown
   };
 }

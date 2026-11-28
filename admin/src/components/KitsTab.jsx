@@ -13,7 +13,10 @@ function formatUah(val) {
 
 function sourceBadge(source) {
   if (source === 'missing') {
-    return { label: '⚠️ Не знайдено', bg: '#fee2e2', color: '#b91c1c' };
+    return { label: '⚠️ Немає у фіді', bg: '#fee2e2', color: '#b91c1c' };
+  }
+  if (source === 'zero_price') {
+    return { label: '⚠️ Ціна 0 ₴ у фіді', bg: '#fee2e2', color: '#b91c1c' };
   }
   if (source === 'override') {
     return { label: '🎯 Ручна ціна (₴)', bg: '#fef3c7', color: '#b45309' };
@@ -98,7 +101,7 @@ export default function KitsTab({
 
     calculatedKits.forEach(({ kit, calc }) => {
       if (kit.enabled !== false) enabled++;
-      if (calc.missingCount > 0) missing++;
+      if (calc.hasErrors) missing++;
       else if (calc.needsUpdate) diff++;
       else matched++;
       if (calc.hasDiscount) discounted++;
@@ -114,6 +117,33 @@ export default function KitsTab({
     };
   }, [calculatedKits]);
 
+  const kitAlerts = useMemo(() => {
+    const compMap = new Map();
+    const missingKits = [];
+    let problemKitsCount = 0;
+
+    calculatedKits.forEach(({ kit, calc }) => {
+      if (!calc.hasErrors) return;
+      problemKitsCount++;
+      for (const err of calc.errors || []) {
+        if (err.type === 'missing_component' || err.type === 'zero_price') {
+          if (!compMap.has(err.sku)) {
+            compMap.set(err.sku, { sku: err.sku, type: err.type, kits: [] });
+          }
+          compMap.get(err.sku).kits.push(kit.sku);
+        } else if (err.type === 'missing_kit') {
+          missingKits.push(kit.sku);
+        }
+      }
+    });
+
+    return {
+      problemKitsCount,
+      missingComponents: Array.from(compMap.values()),
+      missingKits
+    };
+  }, [calculatedKits]);
+
   const filteredKits = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     return calculatedKits.filter(({ kit, calc }) => {
@@ -122,9 +152,9 @@ export default function KitsTab({
       if (statusFilter === 'enabled' && kit.enabled === false) return false;
       if (statusFilter === 'disabled' && kit.enabled !== false) return false;
       if (statusFilter === 'diff' && !calc.needsUpdate) return false;
-      if (statusFilter === 'matched' && (calc.needsUpdate || calc.missingCount > 0)) return false;
+      if (statusFilter === 'matched' && (calc.needsUpdate || calc.hasErrors)) return false;
       if (statusFilter === 'discounted' && !calc.hasDiscount) return false;
-      if (statusFilter === 'missing' && calc.missingCount === 0) return false;
+      if (statusFilter === 'missing' && !calc.hasErrors) return false;
 
       if (q) {
         const inKit =
@@ -527,6 +557,68 @@ export default function KitsTab({
         </div>
       </div>
 
+      {/* Critical Alert Banner for Missing SKUs / Zero Prices */}
+      {catalog.length > 0 && kitAlerts.problemKitsCount > 0 && (
+        <div style={{
+          padding: '1rem 1.25rem', marginBottom: '1.25rem', borderRadius: '12px',
+          background: '#fef2f2', border: '1.5px solid #fca5a5', color: '#991b1b'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '0.98rem', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                <span>🚨</span>
+                <span>Виявлено проблеми зі складом комплектів ({kitAlerts.problemKitsCount} компл.)</span>
+              </div>
+              <div style={{ fontSize: '0.84rem', color: '#7f1d1d', marginBottom: '0.6rem' }}>
+                Оновлення цін для проблемних комплектів <strong>автоматично заблоковано</strong>, доки артикули не повернуться у фід або ви не виправите склад.
+              </div>
+              {kitAlerts.missingComponents.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', marginBottom: kitAlerts.missingKits.length ? '0.5rem' : 0 }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>Зниклі / 0 ₴ компоненти:</span>
+                  {kitAlerts.missingComponents.map(mc => (
+                    <button
+                      key={mc.sku}
+                      type="button"
+                      onClick={() => {
+                        setInnerTab('kits');
+                        setSearchQuery(mc.sku);
+                        setGroupFilter('all');
+                        setStatusFilter('all');
+                      }}
+                      style={{
+                        background: '#ffffff', color: '#b91c1c', border: '1px solid #f87171',
+                        borderRadius: '999px', padding: '0.2rem 0.65rem', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer'
+                      }}
+                      title="Натисніть, щоб показати всі комплекти з цим артикулом"
+                    >
+                      ⚠️ {mc.sku} — {mc.type === 'zero_price' ? 'ціна 0 ₴' : 'немає у фіді'} ({mc.kits.length} компл.)
+                    </button>
+                  ))}
+                </div>
+              )}
+              {kitAlerts.missingKits.length > 0 && (
+                <div style={{ fontSize: '0.8rem', color: '#991b1b' }}>
+                  <strong>Комплекти відсутні у фіді Хорошопу:</strong> {kitAlerts.missingKits.join(', ')}
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              className="btn"
+              style={{ background: '#dc2626', color: '#fff', padding: '0.45rem 0.9rem', fontSize: '0.82rem', flexShrink: 0 }}
+              onClick={() => {
+                setInnerTab('kits');
+                setSearchQuery('');
+                setGroupFilter('all');
+                setStatusFilter('missing');
+              }}
+            >
+              Показати проблемні ({kitAlerts.problemKitsCount})
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Sub-navigation Tabs */}
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.1rem' }}>
         <button
@@ -608,7 +700,7 @@ export default function KitsTab({
               style={{ cursor: 'pointer', padding: '1.1rem', border: statusFilter === 'missing' ? '2px solid #ef4444' : '1px solid var(--border-color)', background: statusFilter === 'missing' ? '#fef2f2' : '#fff' }}
               onClick={() => setStatusFilter(statusFilter === 'missing' ? 'all' : 'missing')}
             >
-              <div className="stat-label">⚠️ Відсутні деталі</div>
+              <div className="stat-label">⚠️ Помилки / зниклі</div>
               <div className="stat-value" style={{ fontSize: '1.85rem', color: stats.missing > 0 ? '#ef4444' : '#94a3b8' }}>{stats.missing}</div>
             </div>
           </div>
@@ -660,7 +752,7 @@ export default function KitsTab({
                 <option value="discounted">🏷️ Є стара ціна ({stats.discounted})</option>
                 <option value="enabled">🟢 Увімкнені ({stats.enabled})</option>
                 <option value="disabled">⏸️ На паузі ({stats.total - stats.enabled})</option>
-                <option value="missing">⚠️ Не знайдено компонент ({stats.missing})</option>
+                <option value="missing">⚠️ Помилки / зниклі ({stats.missing})</option>
               </select>
 
               <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -1138,16 +1230,26 @@ function KitRowWithDrawer({
           >
             {calc.name}
           </div>
-          {(Number(kit.discountPercent) > 0 || calc.missingCount > 0) && (
+          {(Number(kit.discountPercent) > 0 || calc.hasErrors) && (
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.28rem', alignItems: 'center' }}>
               {Number(kit.discountPercent) > 0 && (
                 <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#f3e8ff', color: '#7c3aed' }}>
                   Знижка -{kit.discountPercent}%
                 </span>
               )}
-              {calc.missingCount > 0 && (
+              {calc.missingSkus && calc.missingSkus.length > 0 && (
                 <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#fee2e2', color: '#b91c1c' }}>
-                  ⚠️ Не знайдено {calc.missingCount} комп.
+                  ⚠️ Зник із фіду: {calc.missingSkus.join(', ')}
+                </span>
+              )}
+              {!calc.existsInHoroshop && (
+                <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#fee2e2', color: '#b91c1c' }}>
+                  ⚠️ Комплекту немає у фіді
+                </span>
+              )}
+              {(!kit.items || kit.items.length === 0) && (
+                <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#fee2e2', color: '#b91c1c' }}>
+                  ⚠️ Порожній склад
                 </span>
               )}
             </div>
@@ -1202,9 +1304,9 @@ function KitRowWithDrawer({
         </td>
 
         <td style={{ padding: '0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
-          {calc.missingCount > 0 ? (
+          {calc.hasErrors ? (
             <span style={{ padding: '0.22rem 0.55rem', borderRadius: '6px', background: '#fee2e2', color: '#b91c1c', fontSize: '0.78rem', fontWeight: 700 }}>
-              ⚠️ Неповний
+              ⚠️ Помилка (блок)
             </span>
           ) : calc.priceDiff === null ? (
             <span style={{ padding: '0.22rem 0.55rem', borderRadius: '6px', background: '#f1f5f9', color: '#475569', fontSize: '0.78rem', fontWeight: 600 }}>
@@ -1342,7 +1444,14 @@ function KitRowWithDrawer({
                   {calc.breakdown.map((b, idx) => {
                     const badge = sourceBadge(b.source);
                     return (
-                      <tr key={`${b.sku}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9', fontSize: '0.84rem' }}>
+                      <tr
+                        key={`${b.sku}-${idx}`}
+                        style={{
+                          borderBottom: '1px solid #f1f5f9',
+                          fontSize: '0.84rem',
+                          background: !b.found ? '#fef2f2' : 'transparent'
+                        }}
+                      >
                         <td style={{ padding: '0.55rem 0.75rem', color: '#94a3b8' }}>{idx + 1}</td>
                         <td style={{ padding: '0.55rem 0.75rem' }}>
                           <code style={{ fontWeight: 700, color: '#0f172a', background: '#f8fafc', padding: '0.15rem 0.4rem', borderRadius: '4px' }}>
