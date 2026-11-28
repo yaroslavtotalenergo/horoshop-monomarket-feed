@@ -411,8 +411,7 @@ export default function KitsTab({
       'Розрахована стара ціна (₴)': calc.calculatedOldPrice ?? '',
       'Різниця (₴)': calc.priceDiff ?? '',
       'Знижка комплекту (%)': kit.discountPercent || 0,
-      'К-сть позицій': calc.breakdown.length,
-      'Макс. збірка зі складу (шт)': calc.maxAssemblable ?? ''
+      'К-сть позицій': calc.breakdown.length
     }));
 
     const detailRows = [];
@@ -1139,27 +1138,20 @@ function KitRowWithDrawer({
           >
             {calc.name}
           </div>
-          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.28rem', alignItems: 'center' }}>
-            {calc.maxAssemblable !== null && (
-              <span style={{
-                fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 600,
-                background: calc.maxAssemblable > 0 ? '#dcfce7' : '#f1f5f9',
-                color: calc.maxAssemblable > 0 ? '#15803d' : '#64748b'
-              }}>
-                Збірка зі складу: {calc.maxAssemblable} шт.
-              </span>
-            )}
-            {Number(kit.discountPercent) > 0 && (
-              <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#f3e8ff', color: '#7c3aed' }}>
-                Знижка -{kit.discountPercent}%
-              </span>
-            )}
-            {calc.missingCount > 0 && (
-              <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#fee2e2', color: '#b91c1c' }}>
-                ⚠️ Не знайдено {calc.missingCount} комп.
-              </span>
-            )}
-          </div>
+          {(Number(kit.discountPercent) > 0 || calc.missingCount > 0) && (
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.28rem', alignItems: 'center' }}>
+              {Number(kit.discountPercent) > 0 && (
+                <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#f3e8ff', color: '#7c3aed' }}>
+                  Знижка -{kit.discountPercent}%
+                </span>
+              )}
+              {calc.missingCount > 0 && (
+                <span style={{ fontSize: '0.72rem', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, background: '#fee2e2', color: '#b91c1c' }}>
+                  ⚠️ Не знайдено {calc.missingCount} комп.
+                </span>
+              )}
+            </div>
+          )}
         </td>
 
         <td style={{ padding: '0.75rem', textAlign: 'center', whiteSpace: 'nowrap' }}>

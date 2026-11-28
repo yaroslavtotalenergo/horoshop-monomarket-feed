@@ -113,7 +113,6 @@ function calculateKitPrice(kit, context = {}) {
   let sumPrice = 0;
   let sumOldPrice = 0;
   let missingCount = 0;
-  let maxAssemblable = null;
 
   for (const item of kit.items || []) {
     const qty = Number(item.qty) || 0;
@@ -127,11 +126,6 @@ function calculateKitPrice(kit, context = {}) {
 
     sumPrice += linePrice;
     sumOldPrice += lineOldPrice;
-
-    if (!resolved.isService && resolved.stock !== null) {
-      const possible = Math.floor(resolved.stock / qty);
-      maxAssemblable = maxAssemblable === null ? possible : Math.min(maxAssemblable, possible);
-    }
 
     breakdown.push({
       ...resolved,
@@ -198,7 +192,6 @@ function calculateKitPrice(kit, context = {}) {
     oldPriceDiff,
     needsUpdate,
     missingCount,
-    maxAssemblable,
     breakdown
   };
 }
