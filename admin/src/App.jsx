@@ -1,37 +1,18 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { GitHubApi } from './api';
-import Editor, { 
-  EditorProvider,
-  Toolbar,
-  BtnUndo,
-  BtnRedo,
-  BtnBold,
-  BtnItalic,
-  BtnUnderline,
-  BtnStrikeThrough,
-  BtnNumberedList,
-  BtnBulletList,
-  BtnLink,
-  BtnClearFormatting,
-  BtnStyles,
-  HtmlButton,
-  Separator,
-  createButton
-} from 'react-simple-wysiwyg';
-import * as XLSX from 'xlsx';
 import './index.css';
 
 import LoginGate from './components/LoginGate';
-import PromTab from './components/PromTab';
-import HoroshopTab from './components/HoroshopTab';
-import MonoTab from './components/MonoTab';
-import KitsTab from './components/KitsTab';
-import StockLogModal from './components/StockLogModal';
 import { REPO_OWNER, REPO_NAME, FEED_URLS, buildHierarchicalGroups } from './utils/helpers';
 
-export { LoginGate };
+const PromTab = lazy(() => import('./components/PromTab'));
+const HoroshopTab = lazy(() => import('./components/HoroshopTab'));
+const MonoTab = lazy(() => import('./components/MonoTab'));
+const KitsTab = lazy(() => import('./components/KitsTab'));
+const StockLogModal = lazy(() => import('./components/StockLogModal'));
+const DescriptionModal = lazy(() => import('./components/DescriptionModal'));
 
-const BtnH3 = createButton('Заголовок H3', <b style={{ fontSize: '12px' }}>H3</b>, () => document.execCommand('formatBlock', false, 'H3'));
+export { LoginGate };
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('gh_token') || '');
@@ -80,7 +61,12 @@ export default function App() {
   });
 
   const [editingDescriptionProduct, setEditingDescriptionProduct] = useState(null);
+  const [catalogDescriptions, setCatalogDescriptions] = useState({});
+  const [descriptionsLoaded, setDescriptionsLoaded] = useState(false);
+  const [descriptionsLoading, setDescriptionsLoading] = useState(false);
+  const [descriptionsError, setDescriptionsError] = useState(null);
   const [shas, setShas] = useState({ whitelist: null, barcodes: null, descriptions: null, config: null });
+  const monoSnapshotRef = useRef({});
 
   const api = useMemo(() => new GitHubApi(token, REPO_OWNER, REPO_NAME), [token]);
 
@@ -99,12 +85,14 @@ export default function App() {
 
   const loadData = async () => {
     setLoading(true);
+    setDescriptionsLoaded(false);
+    setDescriptionsError(null);
+    setCatalogDescriptions({});
     try {
-      const [catalogRes, whitelistRes, barcodesRes, descRes, configRes, availRes, stockRes, namesRes, videosRes, alwaysAvailRes, promWhitelistRes, promSkusRes, horoshopPresenceRes, horoshopInstallmentsRes, stockChangesRes, kitsRes, horoshopPricesRes] = await Promise.all([
+      const [catalogRes, whitelistRes, barcodesRes, configRes, availRes, stockRes, namesRes, videosRes, alwaysAvailRes, promWhitelistRes, promSkusRes, horoshopPresenceRes, horoshopInstallmentsRes, stockChangesRes, kitsRes, horoshopPricesRes] = await Promise.all([
         api.getFile('feeds/catalog.json'),
         api.getFile('src/whitelist.json'),
         api.getFile('src/barcodes.json'),
-        api.getFile('src/descriptions.json'),
         api.getFile('src/config.json'),
         api.getFile('src/availability.json'),
         api.getFile('src/stock.json'),
@@ -124,20 +112,40 @@ export default function App() {
         const parsed = JSON.parse(catalogRes.content);
         setCatalog(Array.isArray(parsed) ? parsed : (parsed.data || []));
       }
-      if (whitelistRes.content) setWhitelist(JSON.parse(whitelistRes.content) || []);
-      if (alwaysAvailRes && alwaysAvailRes.content) setAlwaysAvailable(JSON.parse(alwaysAvailRes.content) || []);
+
+      const parsedWhitelist = whitelistRes.content ? (JSON.parse(whitelistRes.content) || []) : [];
+      const parsedAlwaysAvail = alwaysAvailRes && alwaysAvailRes.content ? (JSON.parse(alwaysAvailRes.content) || []) : [];
+      const parsedBarcodes = barcodesRes.content ? (JSON.parse(barcodesRes.content) || {}) : {};
+      const parsedAvail = availRes.content ? (JSON.parse(availRes.content) || {}) : {};
+      const parsedStock = stockRes.content ? (JSON.parse(stockRes.content) || {}) : {};
+      const parsedNames = namesRes.content ? (JSON.parse(namesRes.content) || {}) : {};
+      const parsedVideos = videosRes && videosRes.content ? (JSON.parse(videosRes.content) || {}) : {};
+
+      setWhitelist(parsedWhitelist);
+      setAlwaysAvailable(parsedAlwaysAvail);
+      setBarcodes(parsedBarcodes);
+      setAvailabilityOverrides(parsedAvail);
+      setStockOverrides(parsedStock);
+      setNames(parsedNames);
+      setVideos(parsedVideos);
+
+      monoSnapshotRef.current = {
+        whitelist: JSON.stringify(parsedWhitelist),
+        alwaysAvailable: JSON.stringify(parsedAlwaysAvail),
+        barcodes: JSON.stringify(parsedBarcodes),
+        availability: JSON.stringify(parsedAvail),
+        stock: JSON.stringify(parsedStock),
+        names: JSON.stringify(parsedNames),
+        videos: JSON.stringify(parsedVideos),
+        descriptions: monoSnapshotRef.current.descriptions || null
+      };
+
       if (horoshopPresenceRes && horoshopPresenceRes.content) {
         try { setHoroshopPresence(JSON.parse(horoshopPresenceRes.content) || {}); } catch { }
       }
       if (horoshopInstallmentsRes && horoshopInstallmentsRes.content) {
         try { setHoroshopInstallments(JSON.parse(horoshopInstallmentsRes.content) || {}); } catch { }
       }
-      if (barcodesRes.content) setBarcodes(JSON.parse(barcodesRes.content) || {});
-      if (descRes.content) setDescriptions(JSON.parse(descRes.content) || {});
-      if (availRes.content) setAvailabilityOverrides(JSON.parse(availRes.content) || {});
-      if (stockRes.content) setStockOverrides(JSON.parse(stockRes.content) || {});
-      if (namesRes.content) setNames(JSON.parse(namesRes.content) || {});
-      if (videosRes && videosRes.content) setVideos(JSON.parse(videosRes.content) || {});
       
       if (promWhitelistRes && promWhitelistRes.content) {
         try { setPromWhitelist(JSON.parse(promWhitelistRes.content) || []); } catch { }
@@ -162,7 +170,7 @@ export default function App() {
       setShas({
         whitelist: whitelistRes.sha,
         barcodes: barcodesRes.sha,
-        descriptions: descRes.sha,
+        descriptions: null,
         stockChanges: stockChangesRes ? stockChangesRes.sha : null,
         config: configRes.sha
       });
@@ -170,6 +178,41 @@ export default function App() {
       showToast('Помилка завантаження! Перевірте токен.');
     }
     setLoading(false);
+  };
+
+  const openDescriptionEditor = async (product) => {
+    setEditingDescriptionProduct(product);
+    if (descriptionsLoaded) return;
+
+    setDescriptionsLoading(true);
+    setDescriptionsError(null);
+    try {
+      const [descRes, catDescRes] = await Promise.all([
+        api.getFile('src/descriptions.json'),
+        api.getFile('feeds/catalog-descriptions.json')
+      ]);
+
+      if (descRes.error || (!descRes.content && !descRes.notFound)) {
+        setDescriptionsError('Не вдалося завантажити src/descriptions.json');
+        setDescriptionsLoading(false);
+        return;
+      }
+
+      const parsedDescs = descRes.content ? (JSON.parse(descRes.content) || {}) : {};
+      setDescriptions(parsedDescs);
+      monoSnapshotRef.current.descriptions = JSON.stringify(parsedDescs);
+      setDescriptionsLoaded(true);
+
+      if (catDescRes.content) {
+        try {
+          setCatalogDescriptions(JSON.parse(catDescRes.content) || {});
+        } catch { }
+      }
+    } catch (e) {
+      setDescriptionsError(e?.message || 'Помилка завантаження описів');
+    } finally {
+      setDescriptionsLoading(false);
+    }
   };
 
   const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(''), 3500); };
@@ -237,22 +280,60 @@ export default function App() {
   const handleSaveAll = async () => {
     setSaving(true);
     try {
-      await api.saveFile('src/whitelist.json', JSON.stringify(whitelist, null, 2), null, 'Update whitelist via UI');
-      await api.saveFile('src/always-available.json', JSON.stringify(alwaysAvailable, null, 2), null, 'Update always available via UI');
-      await api.saveFile('src/barcodes.json', JSON.stringify(barcodes, null, 2), null, 'Update barcodes via UI');
-      await api.saveFile('src/descriptions.json', JSON.stringify(descriptions, null, 2), null, 'Update descriptions via UI');
-      
       const cleanStock = { ...stockOverrides };
       for (const k in cleanStock) {
         if (cleanStock[k] === '') cleanStock[k] = 10;
       }
-      
-      await api.saveFile('src/availability.json', JSON.stringify(availabilityOverrides, null, 2), null, 'Update availability via UI');
-      await api.saveFile('src/stock.json', JSON.stringify(cleanStock, null, 2), null, 'Update stock via UI');
-      await api.saveFile('src/names.json', JSON.stringify(names, null, 2), null, 'Update custom names via UI');
-      await api.saveFile('src/videos.json', JSON.stringify(videos, null, 2), null, 'Update custom videos via UI');
+
+      const snap = monoSnapshotRef.current || {};
+      const tasks = [
+        { key: 'whitelist', path: 'src/whitelist.json', data: whitelist, msg: 'Update whitelist via UI' },
+        { key: 'alwaysAvailable', path: 'src/always-available.json', data: alwaysAvailable, msg: 'Update always available via UI' },
+        { key: 'barcodes', path: 'src/barcodes.json', data: barcodes, msg: 'Update barcodes via UI' },
+        { key: 'availability', path: 'src/availability.json', data: availabilityOverrides, msg: 'Update availability via UI' },
+        { key: 'stock', path: 'src/stock.json', data: cleanStock, msg: 'Update stock via UI' },
+        { key: 'names', path: 'src/names.json', data: names, msg: 'Update custom names via UI' },
+        { key: 'videos', path: 'src/videos.json', data: videos, msg: 'Update custom videos via UI' }
+      ];
+
+      const changedTasks = [];
+      for (const t of tasks) {
+        const compact = JSON.stringify(t.data);
+        if (compact !== snap[t.key]) {
+          changedTasks.push({ ...t, compact });
+        }
+      }
+
+      let descriptionsSaved = false;
+      const compactDescriptions = JSON.stringify(descriptions);
+      if (descriptionsLoaded && !descriptionsError && compactDescriptions !== snap.descriptions) {
+        changedTasks.push({
+          key: 'descriptions',
+          path: 'src/descriptions.json',
+          data: descriptions,
+          compact: compactDescriptions,
+          msg: 'Update descriptions via UI'
+        });
+        descriptionsSaved = true;
+      }
+
+      if (changedTasks.length === 0) {
+        showToast('ℹ️ Немає незбережених змін');
+        setSaving(false);
+        return;
+      }
+
+      for (const t of changedTasks) {
+        await api.saveFile(t.path, JSON.stringify(t.data, null, 2), null, t.msg);
+        monoSnapshotRef.current[t.key] = t.compact;
+      }
+
+      if (descriptionsSaved) {
+        setCatalog(prev => prev.map(p => ({ ...p, hasCustomDescription: Boolean(descriptions[p.vendorCode]) })));
+      }
+
       await api.triggerWorkflow();
-      showToast('✅ Дані збережено! Фід оновлюється...');
+      showToast(`✅ Збережено (${changedTasks.length} файл.)! Фід оновлюється...`);
     } catch (e) {
       console.error('Save error:', e);
       showToast('❌ Помилка: ' + (e?.message || 'невідома помилка'));
@@ -359,7 +440,8 @@ export default function App() {
     return buildHierarchicalGroups(catalog);
   }, [catalog]);
 
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
+    const XLSX = await import('xlsx');
     const data = catalog.map(p => {
       let stock = stockOverrides[p.vendorCode] !== undefined ? parseInt(stockOverrides[p.vendorCode], 10) : (p.stock ?? 0);
       if (isNaN(stock) || stock < 0) stock = 0;
@@ -388,8 +470,9 @@ export default function App() {
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = (evt) => {
+    reader.onload = async (evt) => {
       try {
+        const XLSX = await import('xlsx');
         const bstr = evt.target.result;
         const wb = XLSX.read(bstr, { type: 'binary' });
         const wsname = wb.SheetNames[0];
@@ -745,105 +828,104 @@ export default function App() {
           </div>
         )}
 
-        {/* 1. Prom Tab */}
-        {activeTab === 'prom' && (
-          <PromTab
-            catalog={catalog}
-            promWhitelist={promWhitelist}
-            setPromWhitelist={setPromWhitelist}
-            promSkus={promSkus}
-            stockOverrides={stockOverrides}
-            names={names}
-            token={token}
-            api={api}
-            loading={loading}
-            showToast={showToast}
-            loadData={loadData}
-            loadLogs={loadLogs}
-            promSearchQuery={promSearchQuery}
-            setPromSearchQuery={setPromSearchQuery}
-            promFilterMode={promFilterMode}
-            setPromFilterMode={setPromFilterMode}
-          />
-        )}
+        <Suspense fallback={<div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Завантаження розділу...</div>}>
+          {/* 1. Prom Tab */}
+          {activeTab === 'prom' && (
+            <PromTab
+              catalog={catalog}
+              promWhitelist={promWhitelist}
+              setPromWhitelist={setPromWhitelist}
+              promSkus={promSkus}
+              stockOverrides={stockOverrides}
+              names={names}
+              token={token}
+              api={api}
+              loading={loading}
+              showToast={showToast}
+              loadData={loadData}
+              loadLogs={loadLogs}
+              promSearchQuery={promSearchQuery}
+              setPromSearchQuery={setPromSearchQuery}
+              promFilterMode={promFilterMode}
+              setPromFilterMode={setPromFilterMode}
+            />
+          )}
 
-        {/* 2. Horoshop Tab */}
-        {activeTab === 'horoshop' && (
-          <HoroshopTab
-            catalog={catalog}
-            stockOverrides={stockOverrides}
-            names={names}
-            horoshopPresence={horoshopPresence}
-            setHoroshopPresence={setHoroshopPresence}
-            horoshopInstallments={horoshopInstallments}
-            setHoroshopInstallments={setHoroshopInstallments}
-            categoryTree={categoryTree}
-            token={token}
-            api={api}
-            loading={loading}
-            showToast={showToast}
-            copyToClipboard={copyToClipboard}
-            horoshopSearchQuery={horoshopSearchQuery}
-            setHoroshopSearchQuery={setHoroshopSearchQuery}
-            horoshopFilterMode={horoshopFilterMode}
-            setHoroshopFilterMode={setHoroshopFilterMode}
-          />
-        )}
+          {/* 2. Horoshop Tab */}
+          {activeTab === 'horoshop' && (
+            <HoroshopTab
+              catalog={catalog}
+              stockOverrides={stockOverrides}
+              names={names}
+              horoshopPresence={horoshopPresence}
+              setHoroshopPresence={setHoroshopPresence}
+              horoshopInstallments={horoshopInstallments}
+              setHoroshopInstallments={setHoroshopInstallments}
+              categoryTree={categoryTree}
+              token={token}
+              api={api}
+              loading={loading}
+              showToast={showToast}
+              copyToClipboard={copyToClipboard}
+              horoshopSearchQuery={horoshopSearchQuery}
+              setHoroshopSearchQuery={setHoroshopSearchQuery}
+              horoshopFilterMode={horoshopFilterMode}
+              setHoroshopFilterMode={setHoroshopFilterMode}
+            />
+          )}
 
-        {/* 2.5 Kits Tab */}
-        {activeTab === 'kits' && (
-          <KitsTab
-            kitsData={kitsData}
-            setKitsData={setKitsData}
-            horoshopPricesData={horoshopPricesData}
-            catalog={catalog}
-            stockOverrides={stockOverrides}
-            token={token}
-            api={api}
-            loading={loading}
-            showToast={showToast}
-            copyToClipboard={copyToClipboard}
-            loadData={loadData}
-            loadLogs={loadLogs}
-          />
-        )}
+          {/* 2.5 Kits Tab */}
+          {activeTab === 'kits' && (
+            <KitsTab
+              kitsData={kitsData}
+              setKitsData={setKitsData}
+              horoshopPricesData={horoshopPricesData}
+              catalog={catalog}
+              stockOverrides={stockOverrides}
+              token={token}
+              api={api}
+              loading={loading}
+              showToast={showToast}
+              copyToClipboard={copyToClipboard}
+              loadData={loadData}
+              loadLogs={loadLogs}
+            />
+          )}
 
-        {/* 3. Monomarket Tab */}
-        <div style={{ display: activeTab === 'catalog' ? 'block' : 'none' }}>
-          <MonoTab
-            catalog={catalog}
-            whitelist={whitelist}
-            setWhitelist={setWhitelist}
-            availabilityOverrides={availabilityOverrides}
-            setAvailabilityOverrides={setAvailabilityOverrides}
-            stockOverrides={stockOverrides}
-            setStockOverrides={setStockOverrides}
-            names={names}
-            setNames={setNames}
-            barcodes={barcodes}
-            setBarcodes={setBarcodes}
-            descriptions={descriptions}
-            setDescriptions={setDescriptions}
-            videos={videos}
-            setVideos={setVideos}
-            categoryTree={categoryTree}
-            token={token}
-            api={api}
-            loading={loading}
-            saving={saving}
-            syncing={syncing}
-            showToast={showToast}
-            searchQuery={searchQuery}
-            setSearchQuery={setSearchQuery}
-            filterMode={filterMode}
-            setFilterMode={setFilterMode}
-            monoCategoryFilter={monoCategoryFilter}
-            setMonoCategoryFilter={setMonoCategoryFilter}
-            setEditingDescriptionProduct={setEditingDescriptionProduct}
-            handleSaveAll={handleSaveAll}
-            handleTriggerFeed={handleTriggerFeed}
-          />
-        </div>
+          {/* 3. Monomarket Tab */}
+          {activeTab === 'catalog' && (
+            <MonoTab
+              catalog={catalog}
+              whitelist={whitelist}
+              setWhitelist={setWhitelist}
+              availabilityOverrides={availabilityOverrides}
+              setAvailabilityOverrides={setAvailabilityOverrides}
+              stockOverrides={stockOverrides}
+              setStockOverrides={setStockOverrides}
+              names={names}
+              setNames={setNames}
+              barcodes={barcodes}
+              setBarcodes={setBarcodes}
+              descriptions={descriptions}
+              descriptionsLoaded={descriptionsLoaded}
+              categoryTree={categoryTree}
+              token={token}
+              loading={loading}
+              saving={saving}
+              syncing={syncing}
+              showToast={showToast}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              filterMode={filterMode}
+              setFilterMode={setFilterMode}
+              monoCategoryFilter={monoCategoryFilter}
+              setMonoCategoryFilter={setMonoCategoryFilter}
+              setEditingDescriptionProduct={openDescriptionEditor}
+              handleSaveAll={handleSaveAll}
+              handleTriggerFeed={handleTriggerFeed}
+            />
+          )}
+        </Suspense>
 
         {/* 4. Excel Import / Export Tab */}
         {activeTab === 'import' && (
@@ -889,88 +971,37 @@ export default function App() {
       </div>
 
       {/* Stock Changes Log Modal */}
-      <StockLogModal
-        show={showStockLog}
-        onClose={() => setShowStockLog(false)}
-        stockChanges={stockChanges}
-        stockOverrides={stockOverrides}
-        onClearStockLog={handleClearStockLog}
-        navigateToHoroshop={navigateToHoroshop}
-        navigateToProm={navigateToProm}
-        navigateToMono={navigateToMono}
-        copyToClipboard={copyToClipboard}
-      />
+      {showStockLog && (
+        <Suspense fallback={null}>
+          <StockLogModal
+            show={showStockLog}
+            onClose={() => setShowStockLog(false)}
+            stockChanges={stockChanges}
+            stockOverrides={stockOverrides}
+            onClearStockLog={handleClearStockLog}
+            navigateToHoroshop={navigateToHoroshop}
+            navigateToProm={navigateToProm}
+            navigateToMono={navigateToMono}
+            copyToClipboard={copyToClipboard}
+          />
+        </Suspense>
+      )}
 
       {/* Description Editor Modal */}
       {editingDescriptionProduct && (
-        <div className="modal-overlay" onClick={() => setEditingDescriptionProduct(null)}>
-          <div className="glass-panel modal" onClick={e => e.stopPropagation()} style={{ maxWidth: '800px', width: '90%' }}>
-            <h2>✏️ Редагування опису</h2>
-            <p style={{ color: 'var(--text-muted)' }}>
-              Товар: <strong>{editingDescriptionProduct.name}</strong> ({editingDescriptionProduct.vendorCode})
-            </p>
-
-            <div style={{ marginTop: '1rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 600 }}>Відео (посилання на mp4/webm)</label>
-              <input 
-                type="text" 
-                placeholder="https://example.com/video.mp4"
-                value={videos[editingDescriptionProduct.vendorCode] || ''} 
-                onChange={e => updateVideo(editingDescriptionProduct.vendorCode, e.target.value)} 
-                className="input-field" 
-                style={{ width: '100%', padding: '0.75rem' }} 
-              />
-            </div>
-            
-            <div style={{ marginTop: '1rem', background: '#fff', color: '#000', borderRadius: '0.5rem', overflow: 'hidden' }}>
-              <EditorProvider>
-                <Editor 
-                  value={descriptions[editingDescriptionProduct.vendorCode] !== undefined 
-                    ? descriptions[editingDescriptionProduct.vendorCode] 
-                    : (editingDescriptionProduct.description || '')} 
-                  onChange={(e) => updateDescription(editingDescriptionProduct.vendorCode, e.target.value)} 
-                  style={{ height: '350px' }}
-                >
-                  <Toolbar>
-                    <BtnUndo />
-                    <BtnRedo />
-                    <Separator />
-                    <BtnBold />
-                    <BtnItalic />
-                    <BtnUnderline />
-                    <BtnStrikeThrough />
-                    <Separator />
-                    <BtnNumberedList />
-                    <BtnBulletList />
-                    <Separator />
-                    <BtnLink />
-                    <BtnClearFormatting />
-                    <HtmlButton />
-                    <Separator />
-                    <BtnStyles />
-                    <BtnH3 />
-                  </Toolbar>
-                </Editor>
-              </EditorProvider>
-            </div>
-            
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem', gap: '1rem' }}>
-              {descriptions[editingDescriptionProduct.vendorCode] !== undefined && (
-                <button 
-                  className="btn" 
-                  style={{ background: 'transparent', color: '#f87171', border: '1px solid #f87171' }} 
-                  onClick={() => {
-                    updateDescription(editingDescriptionProduct.vendorCode, undefined);
-                    setEditingDescriptionProduct(null);
-                  }}
-                >
-                  Видалити опис (Скинути до стандартного)
-                </button>
-              )}
-              <button className="btn success" onClick={() => setEditingDescriptionProduct(null)}>Готово</button>
-            </div>
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <DescriptionModal
+            product={editingDescriptionProduct}
+            descriptions={descriptions}
+            catalogDescriptions={catalogDescriptions}
+            descriptionsLoading={descriptionsLoading}
+            descriptionsError={descriptionsError}
+            videos={videos}
+            onUpdateDescription={updateDescription}
+            onUpdateVideo={updateVideo}
+            onClose={() => setEditingDescriptionProduct(null)}
+          />
+        </Suspense>
       )}
 
       {/* Logs Modal */}

@@ -92,9 +92,10 @@ export function isAllowedPromBrand(product) {
 
   const vendorCode = String(product.vendorCode || product.sku || '').trim();
   const name = String(product.name || '').toLowerCase();
+  const brand = String(product.brand || '').toLowerCase();
   const desc = String(product.description || '').toLowerCase();
   const cat = String(product.category || '').toLowerCase();
-  const fullText = `${name} ${desc} ${cat} ${vendorCode.toLowerCase()}`;
+  const fullText = `${name} ${brand} ${desc} ${cat} ${vendorCode.toLowerCase()}`;
 
   // 1. Victron Energy
   if (fullText.includes('victron')) return true;

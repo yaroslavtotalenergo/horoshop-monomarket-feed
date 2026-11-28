@@ -14,12 +14,9 @@ export default function MonoTab({
   barcodes = {},
   setBarcodes,
   descriptions = {},
-  setDescriptions,
-  videos = {},
-  setVideos,
+  descriptionsLoaded = false,
   categoryTree = [],
   token,
-  api,
   loading,
   saving,
   syncing,
@@ -301,7 +298,7 @@ export default function MonoTab({
           />
         </td>
         <td style={{ padding: '0.65rem 0.5rem' }}>
-          {descriptions[product.vendorCode] ? (
+          {(descriptionsLoaded ? Boolean(descriptions[product.vendorCode]) : (Boolean(descriptions[product.vendorCode]) || Boolean(product.hasCustomDescription))) ? (
             <button className="btn" style={{ padding: '0.4rem 0.75rem', fontSize: '0.85rem', width: '100%', background: 'rgba(16, 185, 129, 0.1)', color: 'var(--success)', border: '1px solid rgba(16, 185, 129, 0.2)' }} onClick={() => setEditingDescriptionProduct(product)}>
               Опис додано ✏️
             </button>

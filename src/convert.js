@@ -548,6 +548,7 @@ async function main() {
     const { offers: rawOffers, rawCategories } = parseHoroshopXml(xmlText);
     const categoryPathMap = buildCategoryPathMap(rawCategories);
     const catalogPath = path.join(FEEDS_DIR, 'catalog.json');
+    const catalogDescriptionsPath = path.join(FEEDS_DIR, 'catalog-descriptions.json');
 
     // 3. Трансформація
     let rawOffersSlice = rawOffers;
@@ -557,6 +558,7 @@ async function main() {
     }
 
     const catalog = [];
+    const catalogDescriptions = {};
     const validOffers = [];
     const feedCodes = new Set();
     const updatedCategoryMap = {};
@@ -566,18 +568,22 @@ async function main() {
       if (o.vendorCode) {
         feedCodes.add(o.vendorCode);
         updatedCategoryMap[o.vendorCode] = o.category;
+        if (o.description) {
+          catalogDescriptions[o.vendorCode] = o.description;
+        }
       }
 
-      // Зберігаємо товар в загальний каталог для адмін-панелі
+      // Зберігаємо легкий каталог для адмін-панелі (без важких HTML-описів)
       catalog.push({
         id: o.id,
         vendorCode: o.vendorCode,
         name: o.name,
+        brand: o.brand,
         price: o.price,
         oldPrice: o.oldPrice,
         picture: o.pictures.length > 0 ? o.pictures[0] : null,
         category: o.category,
-        description: o.description,
+        hasCustomDescription: Boolean(customDescriptions[o.vendorCode]),
         stock: o.stock,
         available: o.available,
         horoshopAvailable: o.horoshopAvailable
@@ -640,7 +646,8 @@ async function main() {
 
     fs.writeFileSync(productsPath, productsXml, 'utf-8');
     fs.writeFileSync(pricesPath, pricesJson, 'utf-8');
-    fs.writeFileSync(catalogPath, JSON.stringify(catalog, null, 2), 'utf-8');
+    fs.writeFileSync(catalogPath, JSON.stringify(catalog), 'utf-8');
+    fs.writeFileSync(catalogDescriptionsPath, JSON.stringify(catalogDescriptions), 'utf-8');
     fs.writeFileSync(monoPath, monoXml, 'utf-8');
 
     console.log('');

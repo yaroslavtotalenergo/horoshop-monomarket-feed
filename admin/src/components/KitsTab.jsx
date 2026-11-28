@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import * as XLSX from 'xlsx';
 import {
   currencySymbol,
   convertCurrency,
@@ -433,7 +432,8 @@ export default function KitsTab({
     }
   };
 
-  const handleExportKitsExcel = () => {
+  const handleExportKitsExcel = async () => {
+    const XLSX = await import('xlsx');
     const summaryRows = calculatedKits.map(({ kit, calc }) => ({
       'Артикул комплекту': kit.sku,
       'Група': kit.group || '',
