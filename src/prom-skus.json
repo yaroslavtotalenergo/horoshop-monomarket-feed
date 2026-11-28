@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T20:33:35.917Z",
+  "updatedAt": "2026-11-28T21:04:41.751Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4482,10 +4482,10 @@
       "name": "Защита аккумулятора от глубокого разряда Smart BatteryProtect 12/24V 65A BPR065022000 Victron Energy",
       "main_image": "https://images.prom.ua/1934937143_w200_h200_zaschita-akkumulyatora-ot.jpg",
       "status": "on_display",
-      "presence": "order",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 69.6,
-      "quantity": 0
+      "quantity": 1
     },
     "BPR048100400": {
       "id": 1025506320,
