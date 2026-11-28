@@ -1,132 +1,109 @@
 {
   "settings": {
     "autoSyncPrices": false,
-    "autoDetectRates": true,
-    "rates": {
-      "UAH": 1,
-      "EUR": 50.45,
-      "USD": 46.12
-    },
-    "defaultRounding": "0.01",
-    "priceTolerance": 0.05
+    "defaultRounding": "1",
+    "priceTolerance": 5
   },
   "customComponents": {
     "62": {
       "name": "Налаштування інвертора MultiPlus з LiFePO₄ акумуляторами",
-      "price": 75,
-      "currency": "EUR",
+      "price": 3784,
       "brand": "Total Energo",
       "category": "Послуги та схеми"
     },
     "63": {
       "name": "Налаштування інвертора Quattro з LiFePO₄ акумуляторами",
-      "price": 100,
-      "currency": "EUR",
+      "price": 5045,
       "brand": "Total Energo",
       "category": "Послуги та схеми"
     },
     "66": {
       "name": "Налаштування трифазної конфігурації MultiPlus",
-      "price": 200,
-      "currency": "EUR",
+      "price": 10090,
       "brand": "Total Energo",
       "category": "Послуги та схеми"
     },
     "67": {
       "name": "Налаштування трифазної конфігурації Quattro",
-      "price": 200,
-      "currency": "EUR",
+      "price": 10090,
       "brand": "Total Energo",
       "category": "Послуги та схеми"
     },
     "VESS001": {
       "name": "Кабель інформаційний Victron GX – Sacred Sun 51,2В",
-      "price": 13,
-      "currency": "EUR",
+      "price": 656,
       "brand": "Total Energo",
       "category": "Кабелі та перемички"
     },
     "PV3025300R": {
       "name": "Перемичка 25мм.кв. M8 - M8 300мм червона",
-      "price": 25,
-      "currency": "EUR",
+      "price": 1261,
       "brand": "Total Energo",
       "category": "Кабелі та перемички"
     },
     "PV3050300R": {
       "name": "Перемичка 50мм.кв. M8 - M8 300мм червона",
-      "price": 25,
-      "currency": "EUR",
+      "price": 1261,
       "brand": "Total Energo",
       "category": "Кабелі та перемички"
     },
     "INS48305080": {
       "name": "Інсталяційний набір витратних матеріалів 230В 3-5кВт",
-      "price": 50,
-      "currency": "EUR",
+      "price": 2523,
       "brand": "Total Energo",
       "category": "Інсталяційні набори"
     },
     "INS48100150": {
       "name": "Інсталяційний набір витратних матеріалів 230В 10-15кВт",
-      "price": 75,
-      "currency": "EUR",
+      "price": 3784,
       "brand": "Total Energo",
       "category": "Інсталяційні набори"
     },
     "INS48150200": {
       "name": "Інсталяційний набір витратних матеріалів 400В 15-20кВт",
-      "price": 150,
-      "currency": "EUR",
+      "price": 7568,
       "brand": "Total Energo",
       "category": "Інсталяційні набори"
     },
     "INS48250300": {
       "name": "Інсталяційний набір витратних матеріалів 400В 24-30кВт",
-      "price": 250,
-      "currency": "EUR",
+      "price": 12613,
       "brand": "Total Energo",
       "category": "Інсталяційні набори"
     },
     "ESR1916U": {
       "name": "Стійка для АКБ 16U",
-      "price": 100,
-      "currency": "EUR",
+      "price": 5045,
       "brand": "Total Energo",
       "category": "Стійки та полиці"
     },
     "ESR1924U": {
       "name": "Стійка для АКБ 24U",
-      "price": 120,
-      "currency": "EUR",
+      "price": 6054,
       "brand": "Total Energo",
       "category": "Стійки та полиці"
     },
     "ESR1932U": {
       "name": "Стійка для АКБ 32U",
-      "price": 125,
-      "currency": "EUR",
+      "price": 6306,
       "brand": "Total Energo",
       "category": "Стійки та полиці"
     },
     "ESS1901U": {
       "name": "Полиця для АКБ",
-      "price": 20,
-      "currency": "EUR",
+      "price": 1009,
       "brand": "Total Energo",
       "category": "Стійки та полиці"
     },
     "TOTPIDKL": {
       "name": "Схема підключення (в електронному вигляді PDF)",
-      "price": 20,
-      "currency": "EUR",
+      "price": 1009,
       "brand": "Total Energo",
       "category": "Послуги та схеми"
     },
     "REMSET": {
       "name": "Послуга налаштування (віддалено)",
-      "price": 50,
-      "currency": "EUR",
+      "price": 2523,
       "brand": "Total Energo",
       "category": "Послуги та схеми"
     }
@@ -136,10 +113,9 @@
       "sku": "VE482401512SS",
       "name": "Комплект безперебійного живлення Victron MultiPlus 2,4 кВт з АКБ Sacred Sun 5,12 кВт-г з WiFi",
       "group": "Однофазні – Sacred Sun",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482306000",
@@ -179,10 +155,9 @@
       "sku": "VE480401512SS",
       "name": "Комплект безперебійного живлення Victron MultiPlus 4 кВт з АКБ Sacred Sun 5,12 кВт-г з WiFi",
       "group": "Однофазні – Sacred Sun",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482506020",
@@ -222,10 +197,9 @@
       "sku": "VE480402512SS",
       "name": "Комплект безперебійного живлення Victron MultiPlus 4 кВт з АКБ Sacred Sun 10,24 кВт-г з WiFi",
       "group": "Однофазні – Sacred Sun",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482506020",
@@ -265,10 +239,9 @@
       "sku": "VE480602512SS",
       "name": "Комплект безперебійного живлення Victron MultiPlus 6 кВт з АКБ Sacred Sun 10,24 кВт-г з WiFi",
       "group": "Однофазні – Sacred Sun",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482606000",
@@ -308,10 +281,9 @@
       "sku": "VE48240148PT",
       "name": "Комплект безперебійного живлення Victron MultiPlus 2,4 кВт з АКБ Pylontech 4,8 кВт-г з WiFi",
       "group": "Однофазні – Pylontech",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482306000",
@@ -355,10 +327,9 @@
       "sku": "VE48040148PT",
       "name": "Комплект безперебійного живлення Victron MultiPlus 4 кВт з АКБ Pylontech 4,8 кВт-г з WiFi",
       "group": "Однофазні – Pylontech",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482506020",
@@ -402,10 +373,9 @@
       "sku": "VE48040248PT",
       "name": "Комплект безперебійного живлення Victron MultiPlus 4 кВт з АКБ Pylontech 9,6 кВт-г з WiFi",
       "group": "Однофазні – Pylontech",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482506020",
@@ -449,10 +419,9 @@
       "sku": "VE48060148PT",
       "name": "Комплект безперебійного живлення Victron MultiPlus 6 кВт з АКБ Pylontech 9,6 кВт-г з WiFi",
       "group": "Однофазні – Pylontech",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482606000",
@@ -496,10 +465,9 @@
       "sku": "TMS4801001003",
       "name": "Комплект безперебійного живлення TMS 230В 3кВА – 2,4кВт з акумулятором 5кВт.г",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482305012",
@@ -531,10 +499,9 @@
       "sku": "TMS4801001003GX",
       "name": "Комплект безперебійного живлення TMS 230В 3кВА – 2,4кВт з акумулятором 5кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482306000",
@@ -566,10 +533,9 @@
       "sku": "TMS4802001005",
       "name": "Комплект безперебійного живлення TMS 230В 5кВА – 4кВт з акумулятором 10кВт.г",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482505012",
@@ -617,10 +583,9 @@
       "sku": "TMS4802001005GX",
       "name": "Комплект безперебійного живлення TMS 230В 5кВА – 4кВт з акумулятором 10кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482506020",
@@ -668,10 +633,9 @@
       "sku": "TMS4803001005GX",
       "name": "Комплект безперебійного живлення TMS 230В 5кВА – 4кВт з акумулятором 15кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "PMP482506020",
@@ -719,10 +683,9 @@
       "sku": "TMS4802001008GX",
       "name": "Комплект безперебійного живлення TMS 230В 8кВА – 6,4кВт з акумулятором 10кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -774,10 +737,9 @@
       "sku": "TMS4803001008GX",
       "name": "Комплект безперебійного живлення TMS 230В 8кВА – 6,4кВт з акумулятором 15кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -829,10 +791,9 @@
       "sku": "TMS4803001010GX",
       "name": "Комплект безперебійного живлення TMS 230В 10кВА – 8кВт з акумулятором 15кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -884,10 +845,9 @@
       "sku": "TMS4804001010GX",
       "name": "Комплект безперебійного живлення TMS 230В 10кВА – 8кВт з акумулятором 20кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -939,10 +899,9 @@
       "sku": "TMS4804001015GX",
       "name": "Комплект безперебійного живлення TMS 230В 15кВА – 12кВт з акумулятором 20кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -994,10 +953,9 @@
       "sku": "TMS4805001015GX",
       "name": "Комплект безперебійного живлення TMS 230В 15кВА – 12кВт з акумулятором 25кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1049,10 +1007,9 @@
       "sku": "TMS4806001015GX",
       "name": "Комплект безперебійного живлення TMS 230В 15кВА – 12кВт з акумулятором 30кВт.г з WiFi",
       "group": "Однофазні 230В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1104,10 +1061,9 @@
       "sku": "TMS4802003009GX",
       "name": "Комплект безперебійного живлення TMS 400В 9кВА – 7,2кВт з акумулятором 10кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1159,10 +1115,9 @@
       "sku": "TMS4803003009GX",
       "name": "Комплект безперебійного живлення TMS 400В 9кВА – 7,2кВт з акумулятором 15кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1214,10 +1169,9 @@
       "sku": "TMS4804003009GX",
       "name": "Комплект безперебійного живлення TMS 400В 9кВА – 7,2кВт з акумулятором 20кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1269,10 +1223,9 @@
       "sku": "TMS4803003015GX",
       "name": "Комплект безперебійного живлення TMS 400В 15кВА – 12кВт з акумулятором 15кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1324,10 +1277,9 @@
       "sku": "TMS4804003015GX",
       "name": "Комплект безперебійного живлення TMS 400В 15кВА – 12кВт з акумулятором 20кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1379,10 +1331,9 @@
       "sku": "TMS4805003015GX",
       "name": "Комплект безперебійного живлення TMS 400В 15кВА – 12кВт з акумулятором 25кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1434,10 +1385,9 @@
       "sku": "TMS4805003024GX",
       "name": "Комплект безперебійного живлення TMS 400В 24кВА – 19,2кВт з акумулятором 25кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1489,10 +1439,9 @@
       "sku": "TMS4806003024GX",
       "name": "Комплект безперебійного живлення TMS 400В 24кВА – 19,2кВт з акумулятором 30кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1544,10 +1493,9 @@
       "sku": "TMS4808003024GX",
       "name": "Комплект безперебійного живлення TMS 400В 24кВА – 19,2кВт з акумулятором 40кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1599,10 +1547,9 @@
       "sku": "TMS4810003024GX",
       "name": "Комплект безперебійного живлення TMS 400В 24кВА – 19,2кВт з акумулятором 50кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1654,10 +1601,9 @@
       "sku": "TMS4808003030GX",
       "name": "Комплект безперебійного живлення TMS 400В 30кВА – 24кВт з акумулятором 40кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1709,10 +1655,9 @@
       "sku": "TMS4810003030GX",
       "name": "Комплект безперебійного живлення TMS 400В 30кВА – 24кВт з акумулятором 50кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1764,10 +1709,9 @@
       "sku": "TMS4812003030GX",
       "name": "Комплект безперебійного живлення TMS 400В 30кВА – 24кВт з акумулятором 60кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1819,10 +1763,9 @@
       "sku": "TMS4809003045GX",
       "name": "Комплект безперебійного живлення TMS 400В 45кВА – 36кВт з акумулятором 45кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1874,10 +1817,9 @@
       "sku": "TMS4812003045GX",
       "name": "Комплект безперебійного живлення TMS 400В 45кВА – 36кВт з акумулятором 60кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1929,10 +1871,9 @@
       "sku": "TMS4815003045GX",
       "name": "Комплект безперебійного живлення TMS 400В 45кВА – 36кВт з акумулятором 75кВт.г з WiFi",
       "group": "Трифазні 400В – MultiPlus + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -1984,10 +1925,9 @@
       "sku": "TQS4802001005GX",
       "name": "Комплект безперебійного живлення 230В 5кВА – 4кВт з акумулятором 10кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2039,10 +1979,9 @@
       "sku": "TQS4803001005GX",
       "name": "Комплект безперебійного живлення 230В 5кВА – 4кВт з акумулятором 15кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2094,10 +2033,9 @@
       "sku": "TQS4802001008GX",
       "name": "Комплект безперебійного живлення 230В 8кВА – 6,4кВт з акумулятором 10кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2149,10 +2087,9 @@
       "sku": "TQS4803001008GX",
       "name": "Комплект безперебійного живлення 230В 8кВА – 6,4кВт з акумулятором 15кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2204,10 +2141,9 @@
       "sku": "TQS4803001010GX",
       "name": "Комплект безперебійного живлення 230В 10кВА – 8кВт з акумулятором 15кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2259,10 +2195,9 @@
       "sku": "TQS4804001010GX",
       "name": "Комплект безперебійного живлення 230В 10кВА – 8кВт з акумулятором 20кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2314,10 +2249,9 @@
       "sku": "TQS4805001010GX",
       "name": "Комплект безперебійного живлення 230В 10кВА – 8кВт з акумулятором 25кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2369,10 +2303,9 @@
       "sku": "TQS4804001015GX",
       "name": "Комплект безперебійного живлення 230В 15кВА – 12кВт з акумулятором 20кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2424,10 +2357,9 @@
       "sku": "TQS4805001015GX",
       "name": "Комплект безперебійного живлення 230В 15кВА – 12кВт з акумулятором 25кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2479,10 +2411,9 @@
       "sku": "TQS4806001015GX",
       "name": "Комплект безперебійного живлення 230В 15кВА – 12кВт з акумулятором 30кВт.г з WiFi",
       "group": "Однофазні 230В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2534,10 +2465,9 @@
       "sku": "TQS4803003015GX",
       "name": "Комплект безперебійного живлення 400В 15кВА – 12кВт з акумулятором 15кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2589,10 +2519,9 @@
       "sku": "TQS4804003015GX",
       "name": "Комплект безперебійного живлення 400В 15кВА – 12кВт з акумулятором 20кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2644,10 +2573,9 @@
       "sku": "TQS4805003015GX",
       "name": "Комплект безперебійного живлення 400В 15кВА – 12кВт з акумулятором 25кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2699,10 +2627,9 @@
       "sku": "TQS4805003024GX",
       "name": "Комплект безперебійного живлення 400В 24кВА – 19,2кВт з акумулятором 25кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2754,10 +2681,9 @@
       "sku": "TQS4806003024GX",
       "name": "Комплект безперебійного живлення 400В 24кВА – 19,2кВт з акумулятором 30кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2809,10 +2735,9 @@
       "sku": "TQS4808003024GX",
       "name": "Комплект безперебійного живлення 400В 24кВА – 19,2кВт з акумулятором 40кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2864,10 +2789,9 @@
       "sku": "TQS4808003030GX",
       "name": "Комплект безперебійного живлення 400В 30кВА – 24кВт з акумулятором 40кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2919,10 +2843,9 @@
       "sku": "TQS4810003030GX",
       "name": "Комплект безперебійного живлення 400В 30кВА – 24кВт з акумулятором 50кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -2974,10 +2897,9 @@
       "sku": "TQS4812003030GX",
       "name": "Комплект безперебійного живлення 400В 30кВА – 24кВт з акумулятором 60кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -3029,10 +2951,9 @@
       "sku": "TQS4812003045GX",
       "name": "Комплект безперебійного живлення 400В 45кВА – 36кВт з акумулятором 60кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -3084,10 +3005,9 @@
       "sku": "TQS4815003045GX",
       "name": "Комплект безперебійного живлення 400В 45кВА – 36кВт з акумулятором 75кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -3139,10 +3059,9 @@
       "sku": "TQS4818003045GX",
       "name": "Комплект безперебійного живлення 400В 45кВА – 36кВт з акумулятором 90кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",
@@ -3194,10 +3113,9 @@
       "sku": "TQS4820003045GX",
       "name": "Комплект безперебійного живлення 400В 45кВА – 36кВт з акумулятором 100кВт.г з WiFi",
       "group": "Трифазні 400В – Quattro + Sunlight",
-      "currency": "EUR",
       "enabled": true,
       "discountPercent": 0,
-      "rounding": "0.01",
+      "rounding": "1",
       "items": [
         {
           "sku": "BPP900451100",

@@ -43,7 +43,6 @@ export default function App() {
   const [horoshopPresence, setHoroshopPresence] = useState({});
   const [horoshopInstallments, setHoroshopInstallments] = useState({});
   const [kitsData, setKitsData] = useState({ settings: { autoSyncPrices: false }, customComponents: {}, kits: [] });
-  const [horoshopPricesData, setHoroshopPricesData] = useState(null);
   
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -89,7 +88,7 @@ export default function App() {
     setDescriptionsError(null);
     setCatalogDescriptions({});
     try {
-      const [catalogRes, whitelistRes, barcodesRes, configRes, availRes, stockRes, namesRes, videosRes, alwaysAvailRes, promWhitelistRes, promSkusRes, horoshopPresenceRes, horoshopInstallmentsRes, stockChangesRes, kitsRes, horoshopPricesRes] = await Promise.all([
+      const [catalogRes, whitelistRes, barcodesRes, configRes, availRes, stockRes, namesRes, videosRes, alwaysAvailRes, promWhitelistRes, promSkusRes, horoshopPresenceRes, horoshopInstallmentsRes, stockChangesRes, kitsRes] = await Promise.all([
         api.getFile('feeds/catalog.json'),
         api.getFile('src/whitelist.json'),
         api.getFile('src/barcodes.json'),
@@ -104,8 +103,7 @@ export default function App() {
         api.getFile('src/horoshop-presence.json'),
         api.getFile('src/horoshop-installments.json'),
         api.getFile('src/stock-changes.json'),
-        api.getFile('src/kits.json'),
-        api.getFile('src/horoshop-prices.json')
+        api.getFile('src/kits.json')
       ]);
 
       if (catalogRes.content) {
@@ -162,9 +160,6 @@ export default function App() {
       }
       if (kitsRes && kitsRes.content) {
         try { setKitsData(JSON.parse(kitsRes.content) || { settings: { autoSyncPrices: false }, customComponents: {}, kits: [] }); } catch { }
-      }
-      if (horoshopPricesRes && horoshopPricesRes.content) {
-        try { setHoroshopPricesData(JSON.parse(horoshopPricesRes.content)); } catch { }
       }
 
       setShas({
@@ -879,7 +874,6 @@ export default function App() {
             <KitsTab
               kitsData={kitsData}
               setKitsData={setKitsData}
-              horoshopPricesData={horoshopPricesData}
               catalog={catalog}
               stockOverrides={stockOverrides}
               token={token}

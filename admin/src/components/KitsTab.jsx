@@ -1,41 +1,32 @@
 import { useState, useMemo } from 'react';
 import {
-  currencySymbol,
-  convertCurrency,
-  roundPrice,
   resolveComponentPrice,
   calculateKitPrice,
   buildContext
 } from '../utils/kitPricing';
 import { CreateKitModal, CustomComponentModal } from './KitModals';
 
-function formatMoney(val, cur = 'EUR') {
+function formatUah(val) {
   if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
-  const sym = currencySymbol(cur);
-  return `${Number(val).toLocaleString('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${sym}`;
+  return `${Math.round(Number(val)).toLocaleString('uk-UA')} ₴`;
 }
 
-function sourceBadge(source, nativeCurrency, targetCurrency) {
+function sourceBadge(source) {
   if (source === 'missing') {
     return { label: '⚠️ Не знайдено', bg: '#fee2e2', color: '#b91c1c' };
   }
   if (source === 'override') {
-    return { label: `🎯 Ручна (${nativeCurrency})`, bg: '#fef3c7', color: '#b45309' };
+    return { label: '🎯 Ручна ціна (₴)', bg: '#fef3c7', color: '#b45309' };
   }
   if (source === 'custom') {
-    return { label: `🛠️ Довідник (${nativeCurrency})`, bg: '#f1f5f9', color: '#334155' };
+    return { label: '🛠️ Довідник (₴)', bg: '#f1f5f9', color: '#334155' };
   }
-  if (source === 'horoshop_api') {
-    const conv = nativeCurrency !== targetCurrency ? `${nativeCurrency}→${targetCurrency}` : nativeCurrency;
-    return { label: `📦 Хорошоп API (${conv})`, bg: '#dcfce7', color: '#166534' };
-  }
-  return { label: `📄 XML Фід (UAH→${targetCurrency})`, bg: '#e0f2fe', color: '#0369a1' };
+  return { label: '📦 Каталог (₴)', bg: '#dcfce7', color: '#166534' };
 }
 
 export default function KitsTab({
   kitsData,
   setKitsData,
-  horoshopPricesData,
   catalog = [],
   stockOverrides = {},
   token,
@@ -54,17 +45,14 @@ export default function KitsTab({
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const [dirty, setDirty] = useState(false);
   const [savingKits, setSavingKits] = useState(false);
-  const [refreshingPrices, setRefreshingPrices] = useState(false);
+  const [refreshingCatalog, setRefreshingCatalog] = useState(false);
 
-  // Add component inline state per kit
   const [addCompQuery, setAddCompQuery] = useState({});
   const [addCompQty, setAddCompQty] = useState({});
 
-  // Components dictionary tab state
   const [compSearch, setCompSearch] = useState('');
   const [compFilter, setCompFilter] = useState('all');
 
-  // Modals
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [cloneSourceKit, setCloneSourceKit] = useState(null);
   const [editingCustomComp, setEditingCustomComp] = useState(null);
@@ -72,10 +60,8 @@ export default function KitsTab({
   const safeKitsData = useMemo(() => ({
     settings: {
       autoSyncPrices: false,
-      autoDetectRates: true,
-      rates: { UAH: 1, EUR: 50.45, USD: 46.12 },
-      defaultRounding: '0.01',
-      priceTolerance: 0.05,
+      defaultRounding: '1',
+      priceTolerance: 5,
       ...kitsData?.settings
     },
     customComponents: kitsData?.customComponents || {},
@@ -84,10 +70,9 @@ export default function KitsTab({
 
   const pricingCtx = useMemo(() => buildContext({
     kitsData: safeKitsData,
-    horoshopPricesData,
     catalog,
     stockOverrides
-  }), [safeKitsData, horoshopPricesData, catalog, stockOverrides]);
+  }), [safeKitsData, catalog, stockOverrides]);
 
   const calculatedKits = useMemo(() => {
     return safeKitsData.kits.map(kit => ({
@@ -168,46 +153,31 @@ export default function KitsTab({
     }));
   }, [filteredKits]);
 
-  // All searchable candidate components (catalog + Horoshop API + customComponents)
   const allSearchableComponents = useMemo(() => {
     const map = new Map();
     for (const [sku, c] of Object.entries(safeKitsData.customComponents)) {
       map.set(sku, {
         sku,
         name: c.name || sku,
-        priceLabel: `${c.price} ${c.currency || 'EUR'}`,
+        priceLabel: formatUah(c.price),
         kind: 'Послуга/Довідник'
       });
     }
     for (const p of catalog) {
       const code = String(p.vendorCode || '').trim();
       if (!code) continue;
-      const existing = map.get(code);
-      if (!existing || !safeKitsData.customComponents[code]?.overrideHoroshop) {
-        const eurEq = roundPrice(convertCurrency(p.price || 0, 'UAH', 'EUR', pricingCtx.rates), '0.01');
+      if (!map.has(code) || !safeKitsData.customComponents[code]?.overrideHoroshop) {
         map.set(code, {
           sku: code,
           name: p.name || code,
-          priceLabel: `${eurEq} € (${Number(p.price || 0).toLocaleString()} ₴)`,
+          priceLabel: formatUah(p.price || 0),
           kind: 'Каталог'
         });
       }
     }
-    const hpItems = horoshopPricesData?.items || {};
-    for (const [sku, hp] of Object.entries(hpItems)) {
-      if (!map.has(sku)) {
-        map.set(sku, {
-          sku,
-          name: hp.t || sku,
-          priceLabel: `${hp.p} ${hp.c || 'EUR'}`,
-          kind: 'Хорошоп API'
-        });
-      }
-    }
     return Array.from(map.values());
-  }, [safeKitsData.customComponents, catalog, horoshopPricesData, pricingCtx.rates]);
+  }, [safeKitsData.customComponents, catalog]);
 
-  // Master dictionary of components used in kits + customComponents
   const allDictionaryComponents = useMemo(() => {
     const usageCount = {};
     for (const kit of safeKitsData.kits) {
@@ -226,14 +196,10 @@ export default function KitsTab({
     return Array.from(allCodes)
       .map(code => {
         const resolved = resolveComponentPrice(code, pricingCtx);
-        const eurPrice = roundPrice(convertCurrency(resolved.nativePrice, resolved.currency, 'EUR', pricingCtx.rates), '0.01');
-        const eurOld = roundPrice(convertCurrency(resolved.nativeOldPrice, resolved.currency, 'EUR', pricingCtx.rates), '0.01');
         const customEntry = safeKitsData.customComponents[code] || null;
-        const isCatalogItem = Boolean(pricingCtx.horoshopItems[code] || pricingCtx.catalogMap[code]);
+        const isCatalogItem = Boolean(pricingCtx.catalogMap[code]);
         return {
           ...resolved,
-          eurPrice,
-          eurOld,
           usedInKits: usageCount[code] || 0,
           customEntry,
           isCatalogItem
@@ -250,7 +216,7 @@ export default function KitsTab({
     const q = compSearch.toLowerCase().trim();
     return allDictionaryComponents.filter(c => {
       if (compFilter === 'custom' && c.source !== 'custom') return false;
-      if (compFilter === 'horoshop' && c.source !== 'horoshop_api' && c.source !== 'catalog_xml') return false;
+      if (compFilter === 'catalog' && c.source !== 'catalog') return false;
       if (compFilter === 'override' && c.source !== 'override') return false;
       if (compFilter === 'missing' && c.source !== 'missing') return false;
       if (q) {
@@ -363,7 +329,7 @@ export default function KitsTab({
 
   const handleRemoveCustomOverride = (compSku, isCatalogItem) => {
     const msg = isCatalogItem
-      ? `Скинути ручну ціну для ${compSku} та повернути авто-ціну з Хорошопу?`
+      ? `Скинути ручну ціну для ${compSku} та повернути авто-ціну з каталогу?`
       : `Видалити некаталожну позицію ${compSku} з довідника?`;
     if (!window.confirm(msg)) return;
 
@@ -403,10 +369,10 @@ export default function KitsTab({
     }
   };
 
-  const handleRefreshHoroshopPrices = async () => {
+  const handleRefreshCatalogPrices = async () => {
     if (!token) return;
-    setRefreshingPrices(true);
-    showToast('⏳ Опитуємо Хорошоп API для оновлення цін компонентів (~45 сек)...');
+    setRefreshingCatalog(true);
+    showToast('⏳ Оновлюємо ціни та знижки з фіду Хорошопу (~45 сек)...');
     try {
       const startTime = Date.now();
       await api.triggerWorkflow();
@@ -424,11 +390,11 @@ export default function KitsTab({
       }
       await loadData();
       if (loadLogs) loadLogs();
-      showToast('✅ Актуальні ціни та валюти з Хорошопу завантажено!');
+      showToast('✅ Актуальні ціни та знижки з Хорошопу завантажено!');
     } catch (e) {
       showToast('❌ Помилка оновлення: ' + (e?.message || ''));
     } finally {
-      setRefreshingPrices(false);
+      setRefreshingCatalog(false);
     }
   };
 
@@ -439,12 +405,11 @@ export default function KitsTab({
       'Група': kit.group || '',
       'Назва': calc.name,
       'Увімкнено': kit.enabled !== false ? 'Так' : 'Ні',
-      'Валюта': calc.currency,
-      'Ціна на Хорошопі': calc.currentPrice ?? '',
-      'Стара ціна на Хорошопі': calc.currentOldPrice ?? '',
-      'Розрахована ціна': calc.calculatedPrice,
-      'Розрахована стара ціна': calc.calculatedOldPrice ?? '',
-      'Різниця ціни': calc.priceDiff ?? '',
+      'Ціна на сайті (₴)': calc.currentPrice ?? '',
+      'Стара ціна на сайті (₴)': calc.currentOldPrice ?? '',
+      'Розрахована ціна (₴)': calc.calculatedPrice,
+      'Розрахована стара ціна (₴)': calc.calculatedOldPrice ?? '',
+      'Різниця (₴)': calc.priceDiff ?? '',
       'Знижка комплекту (%)': kit.discountPercent || 0,
       'К-сть позицій': calc.breakdown.length,
       'Макс. збірка зі складу (шт)': calc.maxAssemblable ?? ''
@@ -460,10 +425,9 @@ export default function KitsTab({
           'Назва компонента': b.name,
           'Джерело ціни': b.source,
           'Кількість': b.qty,
-          'Рідна ціна': b.nativePrice,
-          'Рідна валюта': b.currency,
-          [`Ціна од. (${calc.currency})`]: b.unitPrice,
-          [`Сума (${calc.currency})`]: b.linePrice,
+          'Ціна од. (₴)': b.unitPrice,
+          'Стара ціна од. (₴)': b.unitOldPrice > b.unitPrice ? b.unitOldPrice : '',
+          'Сума (₴)': b.linePrice,
           'Залишок на складі': b.stock ?? 'Послуга'
         });
       });
@@ -479,7 +443,7 @@ export default function KitsTab({
     if (checked) {
       const ok = window.confirm(
         'УВАГА! Ви вмикаєте автоматичний запис розрахованих цін комплектів у Хорошоп по API.\n\n' +
-        'Після натискання "Зберегти комплекти" скрипт оновлюватиме price та price_old для увімкнених комплектів кожні 30 хвилин.\n\n' +
+        'Після натискання "Зберегти комплекти" скрипт оновлюватиме price та price_old (у UAH) для увімкнених комплектів кожні 30 хвилин.\n\n' +
         'Ви впевнені, що перевірили всі комплекти?'
       );
       if (!ok) return;
@@ -492,12 +456,6 @@ export default function KitsTab({
       }
     }));
   };
-
-  const hasApiSnapshot = Boolean(
-    horoshopPricesData &&
-    horoshopPricesData.items &&
-    Object.keys(horoshopPricesData.items).length > 0
-  );
 
   return (
     <div>
@@ -522,7 +480,7 @@ export default function KitsTab({
             )}
           </h1>
           <p style={{ color: 'var(--text-muted)', margin: 0 }}>
-            Ціна кожного комплекту автоматично складається з актуальних цін компонентів на Хорошопі та довідника послуг
+            Усі ціни та знижки беруться напряму з фіду Хорошопу в гривнях (₴) і автоматично підсумовуються по складу кожного комплекту
           </p>
         </div>
 
@@ -548,11 +506,11 @@ export default function KitsTab({
             type="button"
             className="btn"
             style={{ background: '#4360a0', color: '#fff' }}
-            onClick={handleRefreshHoroshopPrices}
-            disabled={refreshingPrices || loading || savingKits || !token}
-            title="Завантажити свіжі ціни та валюти компонентів із Хорошоп API (без внесення змін у ціни комплектів)"
+            onClick={handleRefreshCatalogPrices}
+            disabled={refreshingCatalog || loading || savingKits || !token}
+            title="Оновити ціни та знижки з фіду Хорошопу"
           >
-            {refreshingPrices ? <span className="loader" style={{ width: '15px', height: '15px' }}></span> : '🔄 Підтягнути ціни з API'}
+            {refreshingCatalog ? <span className="loader" style={{ width: '15px', height: '15px' }}></span> : '🔄 Оновити ціни з фіду'}
           </button>
           <button
             type="button"
@@ -567,41 +525,6 @@ export default function KitsTab({
           >
             {savingKits ? <span className="loader" style={{ width: '15px', height: '15px' }}></span> : `💾 Зберегти комплекти${dirty ? ' *' : ''}`}
           </button>
-        </div>
-      </div>
-
-      {/* Info Banner about API Source & Rates */}
-      <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem',
-        padding: '0.75rem 1.1rem', marginBottom: '1.25rem', borderRadius: '12px',
-        background: hasApiSnapshot ? '#f0fdfa' : '#eff6ff',
-        border: hasApiSnapshot ? '1px solid #99f6e4' : '1px solid #bfdbfe',
-        fontSize: '0.85rem'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <span>{hasApiSnapshot ? '✅' : 'ℹ️'}</span>
-          {hasApiSnapshot ? (
-            <span>
-              <strong>Прямі ціни Хорошоп API підключено</strong>
-              {horoshopPricesData?.updatedAt && (
-                <span style={{ color: '#475569' }}>
-                  {' '}(оновлено {new Date(horoshopPricesData.updatedAt).toLocaleString('uk-UA')})
-                </span>
-              )}
-            </span>
-          ) : (
-            <span>
-              <strong>Зараз ціни перераховуються з XML-фіду (грн → €).</strong>{' '}
-              Натисніть <em>«Підтягнути ціни з API»</em>, щоб завантажити точні валютні ціни (EUR/USD) напряму з Хорошоп API без жодних змін на сайті.
-            </span>
-          )}
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', fontWeight: 600, color: '#0f172a' }}>
-          <span>💶 1 EUR = {pricingCtx.rates.EUR} ₴</span>
-          <span>💵 1 USD = {pricingCtx.rates.USD} ₴</span>
-          <span style={{ color: '#64748b', fontWeight: 500 }}>
-            (1 $ = {roundPrice(pricingCtx.rates.USD / pricingCtx.rates.EUR, 'none')} €)
-          </span>
         </div>
       </div>
 
@@ -645,12 +568,9 @@ export default function KitsTab({
         </button>
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {/* TAB 1: KITS LIST & INLINE BOM BUILDER                          */}
-      {/* ═══════════════════════════════════════════════════════════════ */}
+      {/* TAB 1: KITS LIST */}
       {innerTab === 'kits' && (
         <>
-          {/* Stats Cards */}
           <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
             <div
               className="stat-card"
@@ -694,7 +614,6 @@ export default function KitsTab({
             </div>
           </div>
 
-          {/* Filters & Search */}
           <div className="glass-panel" style={{ padding: '1.15rem', marginBottom: '1.25rem' }}>
             <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <div style={{ position: 'relative', flex: 1, minWidth: '260px' }}>
@@ -775,7 +694,6 @@ export default function KitsTab({
             </div>
           </div>
 
-          {/* Grouped Kits Accordion */}
           {groupedKits.length === 0 ? (
             <div className="glass-panel" style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
               Комплектів за цим фільтром не знайдено.
@@ -789,7 +707,6 @@ export default function KitsTab({
 
               return (
                 <div key={groupName} className="glass-panel" style={{ padding: 0, marginBottom: '1rem', overflow: 'hidden' }}>
-                  {/* Group Header */}
                   <div
                     onClick={() => setCollapsedGroups(prev => ({ ...prev, [groupName]: !isGroupCollapsed }))}
                     style={{
@@ -834,7 +751,6 @@ export default function KitsTab({
                           {entries.map(({ kit, calc }) => {
                             const isOpen = Boolean(expandedKits[kit.sku]);
                             const totalUnits = (kit.items || []).reduce((acc, i) => acc + (Number(i.qty) || 0), 0);
-                            const calcUah = Math.round(convertCurrency(calc.calculatedPrice, calc.currency, 'UAH', pricingCtx.rates));
                             const curQuery = addCompQuery[kit.sku] || '';
                             const curQty = addCompQty[kit.sku] ?? 1;
                             const candidateList = curQuery.trim().length >= 1
@@ -851,7 +767,6 @@ export default function KitsTab({
                                 key={kit.sku}
                                 kit={kit}
                                 calc={calc}
-                                calcUah={calcUah}
                                 totalUnits={totalUnits}
                                 isOpen={isOpen}
                                 existingGroups={existingGroups}
@@ -875,9 +790,8 @@ export default function KitsTab({
                                     category: existingCustom?.category || 'Послуги та схеми',
                                     price: existingCustom?.price ?? b.unitPrice,
                                     oldPrice: existingCustom?.oldPrice ?? (b.unitOldPrice > b.unitPrice ? b.unitOldPrice : ''),
-                                    currency: existingCustom?.currency || calc.currency,
                                     overrideHoroshop: true,
-                                    isCatalogItem: b.source === 'horoshop_api' || b.source === 'catalog_xml' || Boolean(pricingCtx.catalogMap[b.sku] || pricingCtx.horoshopItems[b.sku])
+                                    isCatalogItem: b.source === 'catalog' || Boolean(pricingCtx.catalogMap[b.sku])
                                   });
                                 }}
                                 onQueryChange={(val) => setAddCompQuery(prev => ({ ...prev, [kit.sku]: val }))}
@@ -897,14 +811,12 @@ export default function KitsTab({
         </>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {/* TAB 2: MASTER COMPONENTS & SERVICES DICTIONARY                 */}
-      {/* ═══════════════════════════════════════════════════════════════ */}
+      {/* TAB 2: MASTER COMPONENTS & SERVICES DICTIONARY */}
       {innerTab === 'components' && (
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
             <div>
-              <h3 style={{ margin: 0 }}>🧱 Єдиний довідник компонентів та послуг</h3>
+              <h3 style={{ margin: 0 }}>🧱 Єдиний довідник компонентів та послуг (₴)</h3>
               <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                 Усі комплектуючі, задіяні в комплектах. Зміна ціни послуги або ручної ціни миттєво перераховує всі пов&apos;язані комплекти.
               </p>
@@ -913,7 +825,7 @@ export default function KitsTab({
               type="button"
               className="btn"
               style={{ background: '#0d9488', color: '#fff' }}
-              onClick={() => setEditingCustomComp({ currency: 'EUR', category: 'Послуги та схеми' })}
+              onClick={() => setEditingCustomComp({ category: 'Послуги та схеми' })}
             >
               ➕ Додати послугу / деталь
             </button>
@@ -936,7 +848,7 @@ export default function KitsTab({
             >
               <option value="all">Усі компоненти ({allDictionaryComponents.length})</option>
               <option value="custom">🛠️ Послуги та некаталожні ({allDictionaryComponents.filter(c => c.source === 'custom').length})</option>
-              <option value="horoshop">📦 Товари з Хорошопу ({allDictionaryComponents.filter(c => c.source === 'horoshop_api' || c.source === 'catalog_xml').length})</option>
+              <option value="catalog">📦 Товари з каталогу ({allDictionaryComponents.filter(c => c.source === 'catalog').length})</option>
               <option value="override">🎯 З ручною ціною ({allDictionaryComponents.filter(c => c.source === 'override').length})</option>
               <option value="missing">⚠️ Не знайдені ({allDictionaryComponents.filter(c => c.source === 'missing').length})</option>
             </select>
@@ -949,8 +861,7 @@ export default function KitsTab({
                   <th style={{ padding: '0.75rem' }}>Артикул</th>
                   <th style={{ padding: '0.75rem' }}>Назва позиції</th>
                   <th style={{ padding: '0.75rem' }}>Джерело ціни</th>
-                  <th style={{ padding: '0.75rem', textAlign: 'right' }}>Рідна ціна</th>
-                  <th style={{ padding: '0.75rem', textAlign: 'right' }}>У EUR (€)</th>
+                  <th style={{ padding: '0.75rem', textAlign: 'right' }}>Ціна (₴)</th>
                   <th style={{ padding: '0.75rem', textAlign: 'center' }}>Склад</th>
                   <th style={{ padding: '0.75rem', textAlign: 'center' }}>Використання</th>
                   <th style={{ padding: '0.75rem', textAlign: 'right' }}>Дії</th>
@@ -958,7 +869,7 @@ export default function KitsTab({
               </thead>
               <tbody>
                 {filteredDictionaryComponents.map(comp => {
-                  const badge = sourceBadge(comp.source, comp.currency, 'EUR');
+                  const badge = sourceBadge(comp.source);
                   return (
                     <tr key={comp.sku} style={{ borderBottom: '1px solid var(--border-color)' }}>
                       <td style={{ padding: '0.7rem 0.75rem' }}>
@@ -976,19 +887,11 @@ export default function KitsTab({
                           {badge.label}
                         </span>
                       </td>
-                      <td style={{ padding: '0.7rem 0.75rem', textAlign: 'right', fontWeight: 600 }}>
-                        {formatMoney(comp.nativePrice, comp.currency)}
-                        {comp.nativeOldPrice > comp.nativePrice && (
+                      <td style={{ padding: '0.7rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#0f172a', whiteSpace: 'nowrap' }}>
+                        {formatUah(comp.price)}
+                        {comp.oldPrice > comp.price && (
                           <div style={{ fontSize: '0.75rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                            {formatMoney(comp.nativeOldPrice, comp.currency)}
-                          </div>
-                        )}
-                      </td>
-                      <td style={{ padding: '0.7rem 0.75rem', textAlign: 'right', fontWeight: 700, color: '#0f172a' }}>
-                        {formatMoney(comp.eurPrice, 'EUR')}
-                        {comp.eurOld > comp.eurPrice && (
-                          <div style={{ fontSize: '0.75rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                            {formatMoney(comp.eurOld, 'EUR')}
+                            {formatUah(comp.oldPrice)}
                           </div>
                         )}
                       </td>
@@ -1035,9 +938,8 @@ export default function KitsTab({
                             name: comp.name,
                             brand: comp.brand,
                             category: comp.customEntry?.category || 'Послуги та схеми',
-                            price: comp.customEntry?.price ?? comp.eurPrice,
-                            oldPrice: comp.customEntry?.oldPrice ?? (comp.eurOld > comp.eurPrice ? comp.eurOld : ''),
-                            currency: comp.customEntry?.currency || 'EUR',
+                            price: comp.customEntry?.price ?? comp.price,
+                            oldPrice: comp.customEntry?.oldPrice ?? (comp.oldPrice > comp.price ? comp.oldPrice : ''),
                             overrideHoroshop: comp.isCatalogItem ? true : Boolean(comp.customEntry?.overrideHoroshop),
                             isCatalogItem: comp.isCatalogItem
                           })}
@@ -1050,7 +952,7 @@ export default function KitsTab({
                             className="btn"
                             style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem', background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca' }}
                             onClick={() => handleRemoveCustomOverride(comp.sku, comp.isCatalogItem)}
-                            title={comp.isCatalogItem ? 'Повернути авто-ціну з Хорошопу' : 'Видалити з довідника'}
+                            title={comp.isCatalogItem ? 'Повернути авто-ціну з каталогу' : 'Видалити з довідника'}
                           >
                             {comp.isCatalogItem ? '↩️ Авто' : '🗑️'}
                           </button>
@@ -1065,14 +967,11 @@ export default function KitsTab({
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════ */}
-      {/* TAB 3: SETTINGS, RATES & HOROSHOP API SYNC GUARD               */}
-      {/* ═══════════════════════════════════════════════════════════════ */}
+      {/* TAB 3: SETTINGS & HOROSHOP API SYNC GUARD */}
       {innerTab === 'settings' && (
         <div className="glass-panel" style={{ padding: '1.75rem', maxWidth: '760px' }}>
           <h3 style={{ marginTop: 0 }}>⚙️ Налаштування розрахунку та синхронізації API</h3>
 
-          {/* Master Safety Toggle */}
           <div style={{
             padding: '1.25rem', borderRadius: '12px', marginBottom: '1.5rem',
             background: safeKitsData.settings.autoSyncPrices ? '#ecfdf5' : '#fffbeb',
@@ -1086,7 +985,7 @@ export default function KitsTab({
                     : '🔒 Автоматичне внесення цін комплектів у Хорошоп по API — ВИМКНЕНО'}
                 </div>
                 <div style={{ fontSize: '0.85rem', color: '#475569', lineHeight: 1.5 }}>
-                  Коли перемикач вимкнено, система працює в <strong>безпечному режимі контролю</strong>: завантажує ціни компонентів з Хорошоп API, рахує суми та показує різницю, але <strong>жодних змін цін у Хорошоп не відправляє</strong>.
+                  Коли перемикач вимкнено, система працює в <strong>безпечному режимі контролю</strong>: бере актуальні ціни в гривнях із фіду Хорошопу, рахує суми та показує різницю, але <strong>жодних змін цін у Хорошоп не відправляє</strong>.
                 </div>
               </div>
               <label className="toggle-switch" style={{ flexShrink: 0 }}>
@@ -1100,71 +999,6 @@ export default function KitsTab({
             </div>
           </div>
 
-          {/* Exchange rates */}
-          <div style={{ padding: '1.25rem', borderRadius: '12px', border: '1px solid #e2e8f0', background: '#f8fafc', marginBottom: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>💱 Курси валют (для конвертації USD / UAH → EUR)</div>
-                <div style={{ fontSize: '0.82rem', color: '#64748b' }}>
-                  Використовуються, коли в комплект у EUR входить акумулятор або кабель з ціною в USD або UAH.
-                </div>
-              </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={safeKitsData.settings.autoDetectRates !== false}
-                  onChange={e => updateKitsState(d => ({
-                    ...d,
-                    settings: { ...d.settings, autoDetectRates: e.target.checked }
-                  }))}
-                />
-                Авто-курс із Хорошопу
-              </label>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.3rem' }}>
-                  Курс EUR (грн за 1 €)
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  className="input-field"
-                  disabled={safeKitsData.settings.autoDetectRates !== false && Boolean(horoshopPricesData?.detectedRates?.EUR)}
-                  value={safeKitsData.settings.rates?.EUR ?? 50.45}
-                  onChange={e => updateKitsState(d => ({
-                    ...d,
-                    settings: {
-                      ...d.settings,
-                      rates: { ...d.settings.rates, EUR: parseFloat(e.target.value) || 50.45 }
-                    }
-                  }))}
-                />
-              </div>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.3rem' }}>
-                  Курс USD (грн за 1 $)
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  className="input-field"
-                  disabled={safeKitsData.settings.autoDetectRates !== false && Boolean(horoshopPricesData?.detectedRates?.USD)}
-                  value={safeKitsData.settings.rates?.USD ?? 46.12}
-                  onChange={e => updateKitsState(d => ({
-                    ...d,
-                    settings: {
-                      ...d.settings,
-                      rates: { ...d.settings.rates, USD: parseFloat(e.target.value) || 46.12 }
-                    }
-                  }))}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Rounding & Tolerance */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
@@ -1172,31 +1006,31 @@ export default function KitsTab({
               </label>
               <select
                 className="input-field"
-                value={safeKitsData.settings.defaultRounding || '0.01'}
+                value={safeKitsData.settings.defaultRounding || '1'}
                 onChange={e => updateKitsState(d => ({
                   ...d,
                   settings: { ...d.settings, defaultRounding: e.target.value }
                 }))}
               >
-                <option value="0.01">До копійок / центів (0.01)</option>
-                <option value="1">До цілих (1 €)</option>
-                <option value="5">Кратне 5 €</option>
-                <option value="10">Кратне 10 €</option>
+                <option value="1">До 1 ₴ (точні гривні)</option>
+                <option value="10">Кратне 10 ₴</option>
+                <option value="50">Кратне 50 ₴</option>
+                <option value="100">Кратне 100 ₴</option>
               </select>
             </div>
             <div>
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
-                Поріг чутливості різниці (€)
+                Поріг чутливості різниці (₴)
               </label>
               <input
                 type="number"
-                step="0.01"
+                step="1"
                 min="0"
                 className="input-field"
-                value={safeKitsData.settings.priceTolerance ?? 0.05}
+                value={safeKitsData.settings.priceTolerance ?? 5}
                 onChange={e => updateKitsState(d => ({
                   ...d,
-                  settings: { ...d.settings, priceTolerance: parseFloat(e.target.value) || 0 }
+                  settings: { ...d.settings, priceTolerance: parseInt(e.target.value, 10) || 0 }
                 }))}
               />
             </div>
@@ -1204,7 +1038,6 @@ export default function KitsTab({
         </div>
       )}
 
-      {/* Modals */}
       {showCreateModal && (
         <CreateKitModal
           show={showCreateModal}
@@ -1232,7 +1065,6 @@ export default function KitsTab({
 function KitRowWithDrawer({
   kit,
   calc,
-  calcUah,
   totalUnits,
   isOpen,
   existingGroups,
@@ -1263,7 +1095,6 @@ function KitRowWithDrawer({
           opacity: isEnabled ? 1 : 0.72
         }}
       >
-        {/* Enabled toggle */}
         <td style={{ padding: '0.75rem', textAlign: 'center' }}>
           <label className="toggle-switch" title={isEnabled ? 'Увімкнено для розрахунку' : 'На паузі'}>
             <input type="checkbox" checked={isEnabled} onChange={onToggleEnabled} />
@@ -1271,7 +1102,6 @@ function KitRowWithDrawer({
           </label>
         </td>
 
-        {/* Photo */}
         <td style={{ padding: '0.65rem 0.4rem', textAlign: 'center' }}>
           {calc.picture ? (
             <img
@@ -1287,7 +1117,6 @@ function KitRowWithDrawer({
           )}
         </td>
 
-        {/* SKU */}
         <td style={{ padding: '0.75rem' }}>
           <code
             onClick={onCopySku}
@@ -1303,7 +1132,6 @@ function KitRowWithDrawer({
           )}
         </td>
 
-        {/* Name + Assembly Stock */}
         <td style={{ padding: '0.75rem' }}>
           <div
             onClick={onToggleOpen}
@@ -1334,7 +1162,6 @@ function KitRowWithDrawer({
           </div>
         </td>
 
-        {/* BOM count button */}
         <td style={{ padding: '0.75rem', textAlign: 'center', whiteSpace: 'nowrap' }}>
           <button
             type="button"
@@ -1354,16 +1181,15 @@ function KitRowWithDrawer({
           </button>
         </td>
 
-        {/* Current Horoshop Price */}
         <td style={{ padding: '0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
           {calc.currentPrice !== null ? (
             <>
               <div style={{ fontWeight: 600, color: '#334155' }}>
-                {formatMoney(calc.currentPrice, calc.currency)}
+                {formatUah(calc.currentPrice)}
               </div>
               {calc.currentOldPrice && (
                 <div style={{ fontSize: '0.75rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                  {formatMoney(calc.currentOldPrice, calc.currency)}
+                  {formatUah(calc.currentOldPrice)}
                 </div>
               )}
             </>
@@ -1372,22 +1198,17 @@ function KitRowWithDrawer({
           )}
         </td>
 
-        {/* Calculated Price */}
         <td style={{ padding: '0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
           <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
-            {formatMoney(calc.calculatedPrice, calc.currency)}
+            {formatUah(calc.calculatedPrice)}
           </div>
           {calc.calculatedOldPrice && (
             <div style={{ fontSize: '0.75rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-              {formatMoney(calc.calculatedOldPrice, calc.currency)}
+              {formatUah(calc.calculatedOldPrice)}
             </div>
           )}
-          <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-            ≈ {calcUah.toLocaleString('uk-UA')} ₴
-          </div>
         </td>
 
-        {/* Price Difference */}
         <td style={{ padding: '0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
           {calc.missingCount > 0 ? (
             <span style={{ padding: '0.22rem 0.55rem', borderRadius: '6px', background: '#fee2e2', color: '#b91c1c', fontSize: '0.78rem', fontWeight: 700 }}>
@@ -1402,19 +1223,16 @@ function KitRowWithDrawer({
               ✓ Точно
             </span>
           ) : (
-            <div>
-              <span style={{
-                padding: '0.22rem 0.55rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700,
-                background: calc.priceDiff > 0 ? '#fef3c7' : '#dbeafe',
-                color: calc.priceDiff > 0 ? '#b45309' : '#1d4ed8'
-              }}>
-                {calc.priceDiff > 0 ? '+' : ''}{formatMoney(calc.priceDiff, calc.currency)}
-              </span>
-            </div>
+            <span style={{
+              padding: '0.22rem 0.55rem', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700,
+              background: calc.priceDiff > 0 ? '#fef3c7' : '#dbeafe',
+              color: calc.priceDiff > 0 ? '#b45309' : '#1d4ed8'
+            }}>
+              {calc.priceDiff > 0 ? '+' : ''}{formatUah(calc.priceDiff)}
+            </span>
           )}
         </td>
 
-        {/* Actions */}
         <td style={{ padding: '0.75rem', textAlign: 'center', whiteSpace: 'nowrap' }}>
           <div style={{ display: 'inline-flex', gap: '0.3rem' }}>
             <button
@@ -1448,11 +1266,9 @@ function KitRowWithDrawer({
         </td>
       </tr>
 
-      {/* Expanded Inline BOM Editor */}
       {isOpen && (
         <tr style={{ borderBottom: '2px solid #99f6e4', background: '#f8fafc' }}>
           <td colSpan={9} style={{ padding: '1rem 1.35rem 1.35rem' }}>
-            {/* Kit settings mini-bar */}
             <div style={{
               display: 'flex', gap: '0.85rem', flexWrap: 'wrap', alignItems: 'flex-end',
               padding: '0.75rem 1rem', background: '#ffffff', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '0.85rem'
@@ -1482,21 +1298,6 @@ function KitRowWithDrawer({
                   {existingGroups.map(g => <option key={g} value={g}>{g}</option>)}
                 </select>
               </div>
-              <div style={{ width: '95px' }}>
-                <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>
-                  ВАЛЮТА
-                </label>
-                <select
-                  className="input-field"
-                  style={{ padding: '0.4rem 0.5rem', fontSize: '0.83rem' }}
-                  value={kit.currency || 'EUR'}
-                  onChange={e => onUpdateKit(k => ({ ...k, currency: e.target.value }))}
-                >
-                  <option value="EUR">EUR (€)</option>
-                  <option value="USD">USD ($)</option>
-                  <option value="UAH">UAH (₴)</option>
-                </select>
-              </div>
               <div style={{ width: '115px' }}>
                 <label style={{ display: 'block', fontSize: '0.73rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>
                   ЗНИЖКА (%)
@@ -1519,18 +1320,17 @@ function KitRowWithDrawer({
                 <select
                   className="input-field"
                   style={{ padding: '0.4rem 0.5rem', fontSize: '0.83rem' }}
-                  value={kit.rounding || '0.01'}
+                  value={kit.rounding || '1'}
                   onChange={e => onUpdateKit(k => ({ ...k, rounding: e.target.value }))}
                 >
-                  <option value="0.01">0.01 (копійки)</option>
-                  <option value="1">До 1 {currencySymbol(kit.currency)}</option>
-                  <option value="5">Кратне 5 {currencySymbol(kit.currency)}</option>
-                  <option value="10">Кратне 10 {currencySymbol(kit.currency)}</option>
+                  <option value="1">До 1 ₴</option>
+                  <option value="10">Кратне 10 ₴</option>
+                  <option value="50">Кратне 50 ₴</option>
+                  <option value="100">Кратне 100 ₴</option>
                 </select>
               </div>
             </div>
 
-            {/* Components Breakdown Table */}
             <div style={{ background: '#ffffff', borderRadius: '10px', border: '1px solid #cbd5e1', overflow: 'hidden', marginBottom: '0.85rem' }}>
               <table style={{ margin: 0, width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
@@ -1538,7 +1338,7 @@ function KitRowWithDrawer({
                     <th style={{ padding: '0.55rem 0.75rem', width: '40px' }}>#</th>
                     <th style={{ padding: '0.55rem 0.75rem', width: '140px' }}>Артикул</th>
                     <th style={{ padding: '0.55rem 0.75rem' }}>Компонент / послуга</th>
-                    <th style={{ padding: '0.55rem 0.75rem', width: '175px' }}>Джерело</th>
+                    <th style={{ padding: '0.55rem 0.75rem', width: '165px' }}>Джерело</th>
                     <th style={{ padding: '0.55rem 0.75rem', width: '95px', textAlign: 'center' }}>Склад</th>
                     <th style={{ padding: '0.55rem 0.75rem', width: '135px', textAlign: 'center' }}>Кількість</th>
                     <th style={{ padding: '0.55rem 0.75rem', width: '130px', textAlign: 'right' }}>Ціна за 1 шт.</th>
@@ -1548,7 +1348,7 @@ function KitRowWithDrawer({
                 </thead>
                 <tbody>
                   {calc.breakdown.map((b, idx) => {
-                    const badge = sourceBadge(b.source, b.currency, calc.currency);
+                    const badge = sourceBadge(b.source);
                     return (
                       <tr key={`${b.sku}-${idx}`} style={{ borderBottom: '1px solid #f1f5f9', fontSize: '0.84rem' }}>
                         <td style={{ padding: '0.55rem 0.75rem', color: '#94a3b8' }}>{idx + 1}</td>
@@ -1603,27 +1403,22 @@ function KitRowWithDrawer({
                           </div>
                         </td>
                         <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                          <div style={{ fontWeight: 600 }}>{formatMoney(b.unitPrice, calc.currency)}</div>
-                          {b.currency !== calc.currency && (
-                            <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                              ({formatMoney(b.nativePrice, b.currency)})
-                            </div>
-                          )}
+                          <div style={{ fontWeight: 600 }}>{formatUah(b.unitPrice)}</div>
                           {b.unitOldPrice > b.unitPrice && (
                             <div style={{ fontSize: '0.72rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                              {formatMoney(b.unitOldPrice, calc.currency)}
+                              {formatUah(b.unitOldPrice)}
                             </div>
                           )}
                         </td>
                         <td style={{ padding: '0.55rem 0.75rem', textAlign: 'right', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                          {formatMoney(b.linePrice, calc.currency)}
+                          {formatUah(b.linePrice)}
                         </td>
                         <td style={{ padding: '0.55rem 0.75rem', textAlign: 'center', whiteSpace: 'nowrap' }}>
                           <button
                             type="button"
                             onClick={() => onEditComponentPrice(b)}
                             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', marginRight: '0.35rem' }}
-                            title="Задати фіксовану/акційну ціну для цього компонента"
+                            title="Задати фіксовану/акційну ціну в гривнях"
                           >
                             💲
                           </button>
@@ -1646,7 +1441,7 @@ function KitRowWithDrawer({
                       Підсумкова розрахункова вартість комплекту:
                     </td>
                     <td style={{ padding: '0.65rem 0.75rem', textAlign: 'right', color: '#0d9488', fontSize: '0.98rem', whiteSpace: 'nowrap' }}>
-                      {formatMoney(calc.calculatedPrice, calc.currency)}
+                      {formatUah(calc.calculatedPrice)}
                     </td>
                     <td></td>
                   </tr>
@@ -1654,7 +1449,6 @@ function KitRowWithDrawer({
               </table>
             </div>
 
-            {/* Add Component Bar */}
             <div style={{ position: 'relative', background: '#ffffff', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px dashed #94a3b8' }}>
               <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontWeight: 700, fontSize: '0.84rem', color: '#334155' }}>➕ Додати в комплект:</span>

@@ -20,7 +20,6 @@ export function CreateKitModal({
     cloneSourceKit?.group || existingGroups[0] || 'Однофазні 230В – MultiPlus + Sunlight'
   );
   const [customGroup, setCustomGroup] = useState('');
-  const [currency, setCurrency] = useState(cloneSourceKit?.currency || 'EUR');
   const [templateSku, setTemplateSku] = useState(cloneSourceKit?.sku || '');
   const [catalogQuery, setCatalogQuery] = useState('');
 
@@ -69,10 +68,9 @@ export function CreateKitModal({
       sku: cleanSku,
       name: name.trim() || cleanSku,
       group: finalGroup,
-      currency,
       enabled: true,
       discountPercent: template ? (Number(template.discountPercent) || 0) : 0,
-      rounding: template?.rounding || '0.01',
+      rounding: template?.rounding || '1',
       items: initialItems
     });
   };
@@ -89,10 +87,9 @@ export function CreateKitModal({
           <span>{cloneSourceKit ? `Дублювання комплекту ${cloneSourceKit.sku}` : 'Додати новий комплект'}</span>
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginTop: 0, marginBottom: '1.25rem' }}>
-          Виберіть товар із каталогу Хорошопу або введіть артикул нового комплекту вручну.
+          Виберіть товар із каталогу Хорошопу або введіть артикул нового комплекту (усі ціни в грн ₴).
         </p>
 
-        {/* Quick picker from Horoshop catalog */}
         {!cloneSourceKit && (
           <div style={{ marginBottom: '1.25rem', padding: '0.85rem', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
             <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#334155', marginBottom: '0.4rem' }}>
@@ -122,7 +119,7 @@ export function CreateKitModal({
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       <strong style={{ color: '#0d9488' }}>{p.vendorCode}</strong> — {p.name}
                     </span>
-                    <span style={{ color: '#64748b', flexShrink: 0 }}>{Number(p.price || 0).toLocaleString()} ₴</span>
+                    <span style={{ color: '#64748b', flexShrink: 0 }}>{Number(p.price || 0).toLocaleString('uk-UA')} ₴</span>
                   </button>
                 ))}
               </div>
@@ -131,34 +128,18 @@ export function CreateKitModal({
         )}
 
         <form onSubmit={handleSubmit}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 130px', gap: '0.85rem', marginBottom: '1rem' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
-                Артикул комплекту (SKU на Хорошопі) *
-              </label>
-              <input
-                type="text"
-                className="input-field"
-                value={sku}
-                onChange={e => setSku(e.target.value)}
-                placeholder="Наприклад: TMS4807001015GX"
-                required
-              />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
-                Валюта ціни
-              </label>
-              <select
-                className="input-field"
-                value={currency}
-                onChange={e => setCurrency(e.target.value)}
-              >
-                <option value="EUR">EUR (€)</option>
-                <option value="USD">USD ($)</option>
-                <option value="UAH">UAH (₴)</option>
-              </select>
-            </div>
+          <div style={{ marginBottom: '1rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+              Артикул комплекту (SKU на Хорошопі) *
+            </label>
+            <input
+              type="text"
+              className="input-field"
+              value={sku}
+              onChange={e => setSku(e.target.value)}
+              placeholder="Наприклад: TMS4807001015GX"
+              required
+            />
           </div>
 
           <div style={{ marginBottom: '1rem' }}>
@@ -256,12 +237,11 @@ export function CustomComponentModal({
   const [name, setName] = useState(initialData?.name || '');
   const [category, setCategory] = useState(initialData?.category || 'Послуги та схеми');
   const [price, setPrice] = useState(
-    initialData?.price !== undefined && initialData?.price !== null ? String(initialData.price) : ''
+    initialData?.price !== undefined && initialData?.price !== null ? String(Math.round(Number(initialData.price))) : ''
   );
   const [oldPrice, setOldPrice] = useState(
-    initialData?.oldPrice ? String(initialData.oldPrice) : ''
+    initialData?.oldPrice ? String(Math.round(Number(initialData.oldPrice))) : ''
   );
-  const [currency, setCurrency] = useState(initialData?.currency || 'EUR');
   const [overrideHoroshop, setOverrideHoroshop] = useState(
     isHoroshopProduct ? (initialData?.overrideHoroshop ?? true) : Boolean(initialData?.overrideHoroshop)
   );
@@ -275,17 +255,19 @@ export function CustomComponentModal({
     const parsedOld = oldPrice ? parseFloat(String(oldPrice).replace(',', '.')) : null;
 
     if (!cleanSku || Number.isNaN(parsedPrice) || parsedPrice < 0) {
-      alert('Вкажіть коректний артикул та ціну.');
+      alert('Вкажіть коректний артикул та ціну в гривнях.');
       return;
     }
+
+    const finalPrice = Math.round(parsedPrice);
+    const finalOld = parsedOld && Math.round(parsedOld) > finalPrice ? Math.round(parsedOld) : null;
 
     onSave(cleanSku, {
       name: name.trim() || cleanSku,
       category: category.trim() || 'Послуги та схеми',
       brand: initialData?.brand || 'Total Energo',
-      price: Math.round(parsedPrice * 100) / 100,
-      ...(parsedOld && parsedOld > parsedPrice ? { oldPrice: Math.round(parsedOld * 100) / 100 } : {}),
-      currency,
+      price: finalPrice,
+      ...(finalOld ? { oldPrice: finalOld } : {}),
       ...(overrideHoroshop ? { overrideHoroshop: true } : {})
     });
   };
@@ -299,43 +281,31 @@ export function CustomComponentModal({
       >
         <h2 style={{ marginBottom: '0.35rem' }}>
           {isHoroshopProduct
-            ? `🎯 Ручна ціна для товару ${sku}`
+            ? `🎯 Ручна ціна (₴) для товару ${sku}`
             : isEditing
               ? `✏️ Редагування позиції ${sku}`
               : '➕ Нова послуга / некаталожний компонент'}
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: 0, marginBottom: '1.25rem' }}>
           {isHoroshopProduct
-            ? 'За замовчуванням ціна береться автоматично з Хорошопу. Ручна ціна потрібна лише якщо для комплектів діє спеціальна/акційна ціна на цей компонент.'
-            : 'Використовується для послуг налаштування, стійок, перемичок чи інсталяційних наборів, яких немає як окремих товарів у фіді.'}
+            ? 'За замовчуванням ціна береться з фіду Хорошопу (у грн). Ручна ціна потрібна лише якщо для комплектів діє окрема ціна.'
+            : 'Використовується для послуг налаштування, стійок, перемичок чи інсталяційних наборів, яких немає у фіді.'}
         </p>
 
         <form onSubmit={handleSubmit}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 150px', gap: '0.75rem', marginBottom: '0.9rem' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
-                Код / артикул *
-              </label>
-              <input
-                type="text"
-                className="input-field"
-                value={sku}
-                onChange={e => setSku(e.target.value)}
-                disabled={isEditing}
-                placeholder="Напр. INS48305080 або 62"
-                required
-              />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
-                Валюта
-              </label>
-              <select className="input-field" value={currency} onChange={e => setCurrency(e.target.value)}>
-                <option value="EUR">EUR (€)</option>
-                <option value="USD">USD ($)</option>
-                <option value="UAH">UAH (₴)</option>
-              </select>
-            </div>
+          <div style={{ marginBottom: '0.9rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
+              Код / артикул *
+            </label>
+            <input
+              type="text"
+              className="input-field"
+              value={sku}
+              onChange={e => setSku(e.target.value)}
+              disabled={isEditing}
+              placeholder="Напр. INS48305080 або 62"
+              required
+            />
           </div>
 
           <div style={{ marginBottom: '0.9rem' }}>
@@ -370,26 +340,26 @@ export function CustomComponentModal({
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
-                Ціна в комплекті *
+                Ціна в комплекті (₴) *
               </label>
               <input
                 type="number"
-                step="0.01"
+                step="1"
                 min="0"
                 className="input-field"
                 value={price}
                 onChange={e => setPrice(e.target.value)}
-                placeholder="0.00"
+                placeholder="0"
                 required
               />
             </div>
             <div>
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
-                Стара ціна (якщо акція)
+                Стара ціна (₴, якщо акція)
               </label>
               <input
                 type="number"
-                step="0.01"
+                step="1"
                 min="0"
                 className="input-field"
                 value={oldPrice}
@@ -406,7 +376,7 @@ export function CustomComponentModal({
               onChange={e => setOverrideHoroshop(e.target.checked)}
             />
             <span>
-              <strong>Пріоритет над ціною Хорошопу</strong> — використовувати цю фіксовану ціну, навіть якщо товар є в каталозі сайту
+              <strong>Пріоритет над ціною фіду</strong> — використовувати цю фіксовану ціну, навіть якщо товар є в каталозі сайту
             </span>
           </label>
 
