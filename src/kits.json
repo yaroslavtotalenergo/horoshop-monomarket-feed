@@ -7,105 +7,105 @@
   "customComponents": {
     "62": {
       "name": "Налаштування інвертора MultiPlus з LiFePO₄ акумуляторами",
-      "price": 3784,
+      "category": "Послуги та схеми",
       "brand": "Total Energo",
-      "category": "Послуги та схеми"
+      "price": 3800
     },
     "63": {
       "name": "Налаштування інвертора Quattro з LiFePO₄ акумуляторами",
-      "price": 5045,
+      "category": "Послуги та схеми",
       "brand": "Total Energo",
-      "category": "Послуги та схеми"
+      "price": 5050
     },
     "66": {
       "name": "Налаштування трифазної конфігурації MultiPlus",
-      "price": 10090,
+      "category": "Послуги та схеми",
       "brand": "Total Energo",
-      "category": "Послуги та схеми"
+      "price": 10000
     },
     "67": {
       "name": "Налаштування трифазної конфігурації Quattro",
-      "price": 10090,
+      "category": "Послуги та схеми",
       "brand": "Total Energo",
-      "category": "Послуги та схеми"
+      "price": 10100
     },
     "VESS001": {
       "name": "Кабель інформаційний Victron GX – Sacred Sun 51,2В",
-      "price": 656,
+      "category": "Кабелі та перемички",
       "brand": "Total Energo",
-      "category": "Кабелі та перемички"
+      "price": 650
     },
     "PV3025300R": {
       "name": "Перемичка 25мм.кв. M8 - M8 300мм червона",
-      "price": 1261,
+      "category": "Кабелі та перемички",
       "brand": "Total Energo",
-      "category": "Кабелі та перемички"
+      "price": 1300
     },
     "PV3050300R": {
       "name": "Перемичка 50мм.кв. M8 - M8 300мм червона",
-      "price": 1261,
+      "category": "Кабелі та перемички",
       "brand": "Total Energo",
-      "category": "Кабелі та перемички"
+      "price": 1300
     },
     "INS48305080": {
       "name": "Інсталяційний набір витратних матеріалів 230В 3-5кВт",
-      "price": 2523,
+      "category": "Інсталяційні набори",
       "brand": "Total Energo",
-      "category": "Інсталяційні набори"
+      "price": 2500
     },
     "INS48100150": {
       "name": "Інсталяційний набір витратних матеріалів 230В 10-15кВт",
-      "price": 3784,
+      "category": "Інсталяційні набори",
       "brand": "Total Energo",
-      "category": "Інсталяційні набори"
+      "price": 3800
     },
     "INS48150200": {
       "name": "Інсталяційний набір витратних матеріалів 400В 15-20кВт",
-      "price": 7568,
+      "category": "Інсталяційні набори",
       "brand": "Total Energo",
-      "category": "Інсталяційні набори"
+      "price": 7600
     },
     "INS48250300": {
       "name": "Інсталяційний набір витратних матеріалів 400В 24-30кВт",
-      "price": 12613,
+      "category": "Інсталяційні набори",
       "brand": "Total Energo",
-      "category": "Інсталяційні набори"
+      "price": 12600
     },
     "ESR1916U": {
       "name": "Стійка для АКБ 16U",
-      "price": 5045,
+      "category": "Стійки та полиці",
       "brand": "Total Energo",
-      "category": "Стійки та полиці"
+      "price": 5050
     },
     "ESR1924U": {
       "name": "Стійка для АКБ 24U",
-      "price": 6054,
+      "category": "Стійки та полиці",
       "brand": "Total Energo",
-      "category": "Стійки та полиці"
+      "price": 6050
     },
     "ESR1932U": {
       "name": "Стійка для АКБ 32U",
-      "price": 6306,
+      "category": "Стійки та полиці",
       "brand": "Total Energo",
-      "category": "Стійки та полиці"
+      "price": 6300
     },
     "ESS1901U": {
       "name": "Полиця для АКБ",
-      "price": 1009,
+      "category": "Стійки та полиці",
       "brand": "Total Energo",
-      "category": "Стійки та полиці"
+      "price": 1000
     },
     "TOTPIDKL": {
       "name": "Схема підключення (в електронному вигляді PDF)",
-      "price": 1009,
+      "category": "Послуги та схеми",
       "brand": "Total Energo",
-      "category": "Послуги та схеми"
+      "price": 1000
     },
     "REMSET": {
       "name": "Послуга налаштування (віддалено)",
-      "price": 2523,
+      "category": "Послуги та схеми",
       "brand": "Total Energo",
-      "category": "Послуги та схеми"
+      "price": 2500
     }
   },
   "kits": [
