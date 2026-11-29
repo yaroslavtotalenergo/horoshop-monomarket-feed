@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T17:33:37.542Z",
+  "updatedAt": "2026-11-29T18:04:41.502Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4072,10 +4072,10 @@
       "name": "Альтернатор – Зарядное устройство от генератора DC-DC Orion-Tr Smart 12/24V-15A ORI122436140 Victron Energy",
       "main_image": "https://images.prom.ua/2903601609_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 276,
-      "quantity": 1
+      "quantity": 0
     },
     "ORI121236140": {
       "id": 1348961285,
