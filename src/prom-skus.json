@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:33:40.228Z",
+  "updatedAt": "2026-11-29T15:04:41.190Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -1482,10 +1482,10 @@
       "name": "Альтернатор – Зарядное устройство от генератора Orion XS 12/12-50A DC/DC ORI121217050 Victron Energy",
       "main_image": "https://images.prom.ua/6448323670_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 398.4,
-      "quantity": 0
+      "quantity": 1
     },
     "SHU065150050": {
       "id": 2462768849,
@@ -3992,10 +3992,10 @@
       "name": "Альтернатор – Зарядное устройство от генератора DC-DC Orion-Tr Smart 24/12-30A Isolated ORI241236120",
       "main_image": "https://images.prom.ua/2903601615_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 313.2,
-      "quantity": 0
+      "quantity": 1
     },
     "ORI241224120": {
       "id": 1348961293,
@@ -4412,10 +4412,10 @@
       "name": "Батарейный монитор Battery Monitor BMV-712 Smart 9 - 90В BAM030712000 (R) Victron Energy",
       "main_image": "https://images.prom.ua/1934937181_w200_h200_batarejnyj-monitor-battery.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 182.4,
-      "quantity": 0
+      "quantity": 1
     },
     "BAM010702200 (R)": {
       "id": 1025506327,
@@ -4472,10 +4472,10 @@
       "name": "Защита аккумулятора от глубокого разряда Smart BatteryProtect 12/24В 100A BPR110022000 Victron Energy",
       "main_image": "https://images.prom.ua/1934937148_w200_h200_zaschita-akkumulyatora-ot.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 91.2,
-      "quantity": 0
+      "quantity": 1
     },
     "BPR065022000": {
       "id": 1025506321,

@@ -1,5 +1,29 @@
 [
   {
+    "id": "CIP138125020_1795964670073_rrkz3",
+    "timestamp": "2026-11-29T15:04:30.072Z",
+    "vendorCode": "CIP138125020",
+    "name": "Запобіжник Victron Energy MEGA-fuse 125A/80V - CIP138125020",
+    "category": "Низьковольтне обладнання > Запобіжники",
+    "price": 464,
+    "oldQty": 17,
+    "newQty": 12,
+    "diff": -5,
+    "type": "changed"
+  },
+  {
+    "id": "CIP138150020_1795964670073_rq75e",
+    "timestamp": "2026-11-29T15:04:30.072Z",
+    "vendorCode": "CIP138150020",
+    "name": "Запобіжник Victron Energy MEGA-fuse 150A/80V - CIP138150020",
+    "category": "Низьковольтне обладнання > Запобіжники",
+    "price": 464,
+    "oldQty": 22,
+    "newQty": 17,
+    "diff": -5,
+    "type": "changed"
+  },
+  {
     "id": "ORI121217050_1795962807831_gvek4",
     "timestamp": "2026-11-29T14:33:27.831Z",
     "vendorCode": "ORI121217050",
