@@ -34,6 +34,8 @@ export default function VictronPricelistTab({ showToast }) {
   const [excelFileName, setExcelFileName] = useState('');
   const [parsedExcel, setParsedExcel] = useState(null);
   const [excelLoading, setExcelLoading] = useState(false);
+  const [colOverrides, setColOverrides] = useState(null);
+  const [showColMapper, setShowColMapper] = useState(false);
 
   const [pdfFileName, setPdfFileName] = useState('');
   const [parsedPdf, setParsedPdf] = useState(null);
@@ -57,16 +59,27 @@ export default function VictronPricelistTab({ showToast }) {
   const excelInputRef = useRef(null);
   const pdfInputRef = useRef(null);
 
-  const handleExcelFile = async (file, forcedSheet = null) => {
+  const handleExcelFile = async (file, forcedSheet = null, customColOverrides = null) => {
     if (!file) return;
     setParseError('');
     setExcelLoading(true);
     try {
-      const buf = excelBuffer && forcedSheet ? excelBuffer : await file.arrayBuffer();
-      const parsed = await parseUserVictronExcel(buf, forcedSheet);
+      const isReRead = Boolean(excelBuffer && (forcedSheet || customColOverrides));
+      const buf = isReRead ? excelBuffer : await file.arrayBuffer();
+      const nextOverrides = isReRead ? customColOverrides : null;
+      const parsed = await parseUserVictronExcel(buf, {
+        sheetName: forcedSheet,
+        colOverrides: nextOverrides
+      });
       setExcelBuffer(buf);
       setExcelFileName(file.name);
       setParsedExcel(parsed);
+      setColOverrides(nextOverrides);
+      if (parsed.pricesFoundCount === 0) {
+        setShowColMapper(true);
+      } else if (!isReRead) {
+        setShowColMapper(false);
+      }
       setUnlinkedRowIds(new Set());
       setExcludedRowIds(new Set());
 
@@ -82,8 +95,10 @@ export default function VictronPricelistTab({ showToast }) {
         }
       }
 
-      if (showToast) {
-        showToast(`📊 Excel завантажено: ${parsed.productRowCount} товарів (${parsed.activeSheetName})`);
+      if (showToast && !customColOverrides) {
+        showToast(
+          `📊 Excel завантажено: ${parsed.productRowCount} товарів, знайдено цін: ${parsed.pricesFoundCount} (${parsed.activeSheetName})`
+        );
       }
     } catch (err) {
       console.error(err);
@@ -95,7 +110,20 @@ export default function VictronPricelistTab({ showToast }) {
 
   const handleSheetChange = async (sheetName) => {
     if (!excelBuffer || !excelFileName) return;
-    await handleExcelFile({ name: excelFileName }, sheetName);
+    await handleExcelFile({ name: excelFileName }, sheetName, null);
+  };
+
+  const handleColOverrideChange = async (field, val) => {
+    if (!excelBuffer || !excelFileName || !parsedExcel) return;
+    const numVal = Number(val);
+    const next = {
+      name: parsedExcel.detectedCols?.name ?? -1,
+      oldSku: parsedExcel.detectedCols?.oldSku ?? -1,
+      oldPrice: parsedExcel.detectedCols?.oldPrice ?? -1,
+      ...colOverrides,
+      [field]: Number.isFinite(numVal) ? numVal : -1
+    };
+    await handleExcelFile({ name: excelFileName }, parsedExcel.activeSheetName, next);
   };
 
   const handlePdfFile = async (file) => {
@@ -350,9 +378,113 @@ export default function VictronPricelistTab({ showToast }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.85rem' }}>
               <div style={{ fontWeight: 600, color: '#166534' }}>✅ {excelFileName}</div>
               <div style={{ color: '#475569' }}>
-                Товарів знайдено: <strong>{parsedExcel.productRowCount}</strong> • Формат:{' '}
-                <strong>{parsedExcel.layoutType === 'comparison' ? 'Порівняльна таблиця' : 'Звичайний прайс'}</strong>
+                Товарів знайдено: <strong>{parsedExcel.productRowCount}</strong> • Цін знайдено:{' '}
+                <strong style={{ color: parsedExcel.pricesFoundCount === 0 ? '#b91c1c' : '#166534' }}>
+                  {parsedExcel.pricesFoundCount}
+                </strong>{' '}
+                • Формат: <strong>{parsedExcel.layoutType === 'comparison' ? 'Порівняльна таблиця' : 'Звичайний прайс'}</strong>
               </div>
+              {parsedExcel.availableColumns?.length > 0 && (
+                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.15rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                      Колонки: Назва <strong>{parsedExcel.availableColumns.find(c => c.index === parsedExcel.detectedCols?.name)?.letter || '—'}</strong> •{' '}
+                      Артикул <strong>{parsedExcel.availableColumns.find(c => c.index === parsedExcel.detectedCols?.oldSku)?.letter || '—'}</strong> •{' '}
+                      Ціна <strong>{parsedExcel.availableColumns.find(c => c.index === parsedExcel.detectedCols?.oldPrice)?.letter || '—'}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowColMapper(v => !v)}
+                      style={{
+                        padding: '0.2rem 0.55rem',
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        borderRadius: '6px',
+                        border: '1px solid #cbd5e1',
+                        background: '#f8fafc',
+                        color: '#334155',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {showColMapper ? '▲ Сховати колонки' : '⚙️ Налаштувати колонки'}
+                    </button>
+                  </div>
+
+                  {showColMapper && (
+                    <div style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                      gap: '0.5rem',
+                      padding: '0.65rem',
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '8px'
+                    }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Назва</label>
+                        <select
+                          className="input-field"
+                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
+                          value={parsedExcel.detectedCols?.name ?? -1}
+                          onChange={e => handleColOverrideChange('name', e.target.value)}
+                        >
+                          <option value={-1}>— Не вибрано —</option>
+                          {parsedExcel.availableColumns.map(col => (
+                            <option key={col.index} value={col.index}>
+                              {col.letter}: {col.headerLabel}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Артикул зараз</label>
+                        <select
+                          className="input-field"
+                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
+                          value={parsedExcel.detectedCols?.oldSku ?? -1}
+                          onChange={e => handleColOverrideChange('oldSku', e.target.value)}
+                        >
+                          <option value={-1}>— Не вибрано —</option>
+                          {parsedExcel.availableColumns.map(col => (
+                            <option key={col.index} value={col.index}>
+                              {col.letter}: {col.headerLabel}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Ціна зараз (€)</label>
+                        <select
+                          className="input-field"
+                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
+                          value={parsedExcel.detectedCols?.oldPrice ?? -1}
+                          onChange={e => handleColOverrideChange('oldPrice', e.target.value)}
+                        >
+                          <option value={-1}>— Немає / Не вибрано —</option>
+                          {parsedExcel.availableColumns.map(col => (
+                            <option key={col.index} value={col.index}>
+                              {col.letter}: {col.headerLabel} ({col.numericCount} чис.)
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+              {parsedExcel.pricesFoundCount === 0 && (
+                <div onClick={e => e.stopPropagation()} style={{
+                  padding: '0.5rem 0.7rem',
+                  background: '#fffbeb',
+                  border: '1px solid #fde68a',
+                  borderRadius: '8px',
+                  color: '#92400e',
+                  fontSize: '0.78rem',
+                  fontWeight: 600
+                }}>
+                  ⚠️ У вибраній колонці цін не знайдено числових значень (тому в звіті буде «—»). Виберіть правильну колонку «Ціна зараз» вище.
+                </div>
+              )}
               {parsedExcel.sheetNames.length > 1 && (
                 <div onClick={e => e.stopPropagation()} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.25rem' }}>
                   <span style={{ color: '#64748b' }}>Аркуш:</span>

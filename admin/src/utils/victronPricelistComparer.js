@@ -19,15 +19,39 @@ export const STATUS = {
 };
 
 function parsePriceCell(val) {
-  if (val === null || val === undefined) return null;
+  if (val === null || val === undefined || typeof val === 'boolean') return null;
   if (typeof val === 'number') {
-    return Number.isFinite(val) ? val : null;
+    if (!Number.isFinite(val) || val < 0) return null;
+    return Math.round(val * 100) / 100;
   }
   const s = String(val).trim();
-  if (!s || s === '—' || s === '-' || /нема|price/i.test(s)) return null;
-  const cleaned = s.replace(/[€$\s\u00A0]/g, '').replace(',', '.');
+  if (!s || s === '—' || s === '-' || s === '–' || /нема|price/i.test(s)) return null;
+
+  // Strip currency signs & words, plus non-breaking/thin spaces
+  let cleaned = s
+    .replace(/[€$₴\u00A0\u202F]/g, '')
+    .replace(/\b(?:eur|euro|євро|евро|uah|грн\.?|usd)\b/gi, '')
+    .replace(/\s+/g, '')
+    .trim();
+
+  if (!cleaned || !/\d/.test(cleaned)) return null;
+
+  // Handle European vs US thousands & decimal separators
+  if (cleaned.includes(',') && cleaned.includes('.')) {
+    if (cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')) {
+      // e.g. 1.020,50 -> 1020.50
+      cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+    } else {
+      // e.g. 1,020.50 -> 1020.50
+      cleaned = cleaned.replace(/,/g, '');
+    }
+  } else if (cleaned.includes(',')) {
+    cleaned = cleaned.replace(',', '.');
+  }
+
   const num = Number(cleaned);
-  return Number.isFinite(num) ? num : null;
+  if (!Number.isFinite(num) || num < 0) return null;
+  return Math.round(num * 100) / 100;
 }
 
 function cleanCellStr(val) {
@@ -43,24 +67,110 @@ function isDashLike(val) {
 function isRealSkuCell(val, rowHasName) {
   if (isDashLike(val)) return false;
   const s = cleanCellStr(val);
-  if (s.includes('=')) return false;
-  // If row has no product name at all, require standard SKU characters (uppercase letters + digits)
-  if (!rowHasName && !/^[A-Z]{2,5}[0-9A-Z]{3,}/i.test(s)) return false;
-  return true;
+  if (s.includes('=') || s.length > 45) return false;
+  // Reject pure Cyrillic labels/notes accidentally typed into SKU column
+  if (/^[а-яА-ЯіїєґІЇЄҐ\s.,:;()\-–—"'/]+$/.test(s)) return false;
+  if (!rowHasName && !/^[A-Z]{2,5}[0-9A-Z-]{3,}/i.test(s)) return false;
+  return /[A-Za-z0-9]{3,}/.test(s);
 }
 
 function looksLikeQuarterLabel(val) {
   return /^Q[1-4]\s*[-–]\s*\d{2,4}$/i.test(cleanCellStr(val));
 }
 
+function colIndexToLetter(idx) {
+  let n = idx + 1;
+  let res = '';
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    res = String.fromCharCode(65 + rem) + res;
+    n = Math.floor((n - 1) / 26);
+  }
+  return res;
+}
+
+const EXCLUDED_PRICE_HEADER_RE =
+  /валюта|currency|наявність|наличие|залишок|остаток|кількість|количество|множник|штрихкод|barcode|категорія|раздел|розділ|відображати|статус|\bstatus\b|артикул|\bsku\b/i;
+
+function scorePriceHeaderText(headerText) {
+  const h = cleanCellStr(headerText).toLowerCase();
+  if (!h) return 10; // Blank header still allowed if data rows have numbers
+  if (EXCLUDED_PRICE_HEADER_RE.test(h)) return -1000;
+
+  let bonus = 0;
+  if (/ціна\s*(зараз|на\s*сайті|без\s*пдв)|без\s*пдв|ex\s*vat|прайс|\bціна\b|цена|\bprice\b|вартість|ррц/i.test(h)) {
+    bonus += 120;
+    // Prefer current Ex-VAT price over old price / VAT price when both exist
+    if (/стара\s*ціна|старая\s*цена|\bold\b/i.test(h)) bonus -= 70;
+    if (/з\s*пдв|incl\.\s*vat/i.test(h)) bonus -= 50;
+  } else if (/євро|\beur\b|€|^q[1-4]\s*[-–]\s*\d{2,4}$/i.test(h)) {
+    bonus += 70;
+  }
+  return bonus;
+}
+
+function pickBestPriceColumn(rawRows, headerRowIdx, skuCol, excludeCols, colCount) {
+  const headerRow = headerRowIdx >= 0 ? rawRows[headerRowIdx] || [] : [];
+  const prevRow = headerRowIdx > 0 ? rawRows[headerRowIdx - 1] || [] : [];
+  const sampleLimit = Math.min(rawRows.length, (headerRowIdx >= 0 ? headerRowIdx + 1 : 0) + 60);
+
+  let bestCol = -1;
+  let bestScore = -Infinity;
+
+  for (let c = 0; c < colCount; c++) {
+    if (excludeCols.has(c)) continue;
+    const hText = cleanCellStr(headerRow[c]) || cleanCellStr(prevRow[c]);
+    const headerBonus = scorePriceHeaderText(hText);
+    if (headerBonus <= -500) continue;
+
+    let numericCount = 0;
+    let totalSkuRows = 0;
+    for (let r = headerRowIdx + 1; r < sampleLimit; r++) {
+      const row = rawRows[r] || [];
+      if (skuCol >= 0 && !isRealSkuCell(row[skuCol], true)) continue;
+      totalSkuRows++;
+      const p = parsePriceCell(row[c]);
+      if (p !== null && p > 0) numericCount++;
+    }
+
+    // Also count numbers even if skuCol check found few rows
+    if (totalSkuRows === 0) {
+      for (let r = headerRowIdx + 1; r < sampleLimit; r++) {
+        const p = parsePriceCell((rawRows[r] || [])[c]);
+        if (p !== null && p > 0) numericCount++;
+      }
+    }
+
+    // Prioritize columns with real numeric prices, using header semantics to distinguish Ex-VAT vs VAT/old prices
+    const completeness = totalSkuRows > 0
+      ? Math.round((numericCount / totalSkuRows) * 40)
+      : Math.min(numericCount, 40);
+    const effectiveBonus = numericCount > 0 || !hText ? headerBonus : Math.min(headerBonus, 20);
+    const score = (numericCount > 0 ? 1000 : 0) + completeness + effectiveBonus;
+    if (score > bestScore && (numericCount > 0 || headerBonus >= 50)) {
+      bestScore = score;
+      bestCol = c;
+    }
+  }
+
+  return bestCol;
+}
+
 function detectHeaderRow(rawRows) {
-  const limit = Math.min(rawRows.length, 12);
+  const limit = Math.min(rawRows.length, 25);
+  const maxCols = rawRows.slice(0, Math.min(rawRows.length, 30)).reduce((m, r) => Math.max(m, (r || []).length), 0);
+
   for (let r = 0; r < limit; r++) {
     const row = rawRows[r] || [];
-    const normalizedCells = row.map(c => cleanCellStr(c).toLowerCase());
+    const prevRow = r > 0 ? rawRows[r - 1] || [] : [];
+    const normalizedCells = [];
+    for (let c = 0; c < maxCols; c++) {
+      const cell = cleanCellStr(row[c]) || cleanCellStr(prevRow[c]);
+      normalizedCells.push(cell.toLowerCase());
+    }
 
     const nameCol = normalizedCells.findIndex(c =>
-      /найменування|назва(\s+товару)?|product\s*name|\bname\b/i.test(c)
+      /найменування|назва(\s+товару|\s+юа)?|наименование|product\s*name|\bmodel\b|\bname\b/i.test(c)
     );
     const oldSkuCol = normalizedCells.findIndex(c =>
       /артикул\s+зараз|артикул\s+на\s+сайті|старий\s+артикул/i.test(c)
@@ -68,12 +178,23 @@ function detectHeaderRow(rawRows) {
     const newSkuCol = normalizedCells.findIndex(c => /артикул\s+новий|новий\s+артикул/i.test(c));
     const anySkuCol = normalizedCells.findIndex(c => /артикул|\bsku\b|код\s*товару/i.test(c));
 
-    const oldPriceCol = normalizedCells.findIndex(c => /ціна\s+зараз|ціна\s+на\s+сайті|стара\s+ціна/i.test(c));
-    const newPriceCol = normalizedCells.findIndex(c => /нова\s+ціна/i.test(c));
-    const anyPriceCol = normalizedCells.findIndex(c => /ціна|\bprice\b|євро|\beur\b/i.test(c));
+    const oldPriceColRaw = normalizedCells.findIndex(c => /ціна\s+зараз|ціна\s+на\s+сайті|стара\s+ціна/i.test(c));
+    const newPriceColRaw = normalizedCells.findIndex(c => /нова\s+ціна/i.test(c));
     const statusCol = normalizedCells.findIndex(c => /статус|\bstatus\b/i.test(c));
 
     if (nameCol !== -1 && oldSkuCol !== -1 && newSkuCol !== -1) {
+      let oldPriceCol = oldPriceColRaw !== -1 ? oldPriceColRaw : newSkuCol + 1;
+      const newPriceCol = newPriceColRaw !== -1 ? newPriceColRaw : oldPriceCol + 1;
+      const exclude = new Set([nameCol, oldSkuCol, newSkuCol, newPriceCol, statusCol].filter(i => i >= 0));
+      // Verify oldPriceCol actually holds numeric prices when sample values exist
+      const hasAnyNumInOld = rawRows
+        .slice(r + 1, r + 40)
+        .some(dr => parsePriceCell((dr || [])[oldPriceCol]) !== null);
+      if (!hasAnyNumInOld) {
+        const verifiedOld = pickBestPriceColumn(rawRows, r, oldSkuCol, exclude, maxCols);
+        if (verifiedOld !== -1) oldPriceCol = verifiedOld;
+      }
+
       return {
         headerRowIdx: r,
         layoutType: 'comparison',
@@ -82,23 +203,27 @@ function detectHeaderRow(rawRows) {
           name: nameCol,
           oldSku: oldSkuCol,
           newSku: newSkuCol,
-          oldPrice: oldPriceCol !== -1 ? oldPriceCol : newSkuCol + 1,
-          newPrice: newPriceCol !== -1 ? newPriceCol : (oldPriceCol !== -1 ? oldPriceCol + 1 : newSkuCol + 2),
-          status: statusCol !== -1 ? statusCol : -1
+          oldPrice: oldPriceCol,
+          newPrice: newPriceCol,
+          status: statusCol
         }
       };
     }
 
-    if (anySkuCol !== -1 && (nameCol !== -1 || anyPriceCol !== -1)) {
+    if (anySkuCol !== -1 && (nameCol !== -1 || maxCols >= 2)) {
+      const resolvedNameCol = nameCol !== -1 ? nameCol : (anySkuCol > 0 ? anySkuCol - 1 : 0);
+      const exclude = new Set([anySkuCol, resolvedNameCol, statusCol].filter(i => i >= 0));
+      const bestPriceCol = pickBestPriceColumn(rawRows, r, anySkuCol, exclude, maxCols);
+
       return {
         headerRowIdx: r,
         layoutType: 'simple',
-        colOffset: Math.min(...[nameCol, anySkuCol, anyPriceCol].filter(i => i >= 0)) > 0 ? 1 : 0,
+        colOffset: Math.min(...[resolvedNameCol, anySkuCol, bestPriceCol].filter(i => i >= 0)) > 0 ? 1 : 0,
         cols: {
-          name: nameCol !== -1 ? nameCol : (anySkuCol > 0 ? anySkuCol - 1 : 0),
+          name: resolvedNameCol,
           oldSku: anySkuCol,
           newSku: -1,
-          oldPrice: anyPriceCol,
+          oldPrice: bestPriceCol,
           newPrice: -1,
           status: statusCol
         }
@@ -106,7 +231,66 @@ function detectHeaderRow(rawRows) {
     }
   }
 
-  // Fallback for headerless spreadsheets starting at row 0 (col 0/1 = name, next = sku, next = price)
+  // Fallback: sheets with blank/partial SKU/Name headers (e.g., Brand | Name | SKU | Price Ex VAT)
+  let firstSkuRowIdx = -1;
+  const skuColCounts = Array.from({ length: maxCols }, () => 0);
+  for (let r = 0; r < limit; r++) {
+    const row = rawRows[r] || [];
+    for (let c = 0; c < maxCols; c++) {
+      const s = cleanCellStr(row[c]);
+      if (/^[A-Z]{2,5}[0-9A-Z-]{5,18}(?:\s*\(R\))?$/.test(s)) {
+        skuColCounts[c]++;
+        if (firstSkuRowIdx === -1) firstSkuRowIdx = r;
+      }
+    }
+  }
+
+  let detectedSkuCol = -1;
+  let maxSkuHits = 0;
+  for (let c = 0; c < skuColCounts.length; c++) {
+    if (skuColCounts[c] > maxSkuHits) {
+      maxSkuHits = skuColCounts[c];
+      detectedSkuCol = c;
+    }
+  }
+
+  if (detectedSkuCol !== -1 && maxSkuHits >= 1) {
+    const headerRowIdx = firstSkuRowIdx > 0 ? firstSkuRowIdx - 1 : -1;
+    // Choose adjacent descriptive column left of SKU as product name
+    let detectedNameCol = detectedSkuCol > 0 ? detectedSkuCol - 1 : 0;
+    if (detectedSkuCol >= 2) {
+      let bestTextCol = detectedSkuCol - 1;
+      let bestAvgLen = -1;
+      for (let c = 0; c < detectedSkuCol; c++) {
+        const sampleLens = rawRows
+          .slice(firstSkuRowIdx, firstSkuRowIdx + 15)
+          .map(row => cleanCellStr((row || [])[c]).length);
+        const avg = sampleLens.reduce((a, b) => a + b, 0) / Math.max(1, sampleLens.length);
+        if (avg > bestAvgLen) {
+          bestAvgLen = avg;
+          bestTextCol = c;
+        }
+      }
+      detectedNameCol = bestTextCol;
+    }
+    const exclude = new Set([detectedSkuCol, detectedNameCol]);
+    const bestPriceCol = pickBestPriceColumn(rawRows, headerRowIdx, detectedSkuCol, exclude, maxCols);
+    return {
+      headerRowIdx,
+      layoutType: 'simple',
+      colOffset: Math.min(...[detectedNameCol, detectedSkuCol, bestPriceCol].filter(i => i >= 0)) > 0 ? 1 : 0,
+      cols: {
+        name: detectedNameCol,
+        oldSku: detectedSkuCol,
+        newSku: -1,
+        oldPrice: bestPriceCol,
+        newPrice: -1,
+        status: -1
+      }
+    };
+  }
+
+  // Final fallback for empty/headerless sheet
   return {
     headerRowIdx: -1,
     layoutType: 'simple',
@@ -122,10 +306,51 @@ function detectHeaderRow(rawRows) {
   };
 }
 
+function buildAvailableColumns(rawRows, headerRowIdx) {
+  const maxCols = rawRows.slice(0, Math.min(rawRows.length, 40)).reduce((m, r) => Math.max(m, (r || []).length), 0);
+  const headerRow = headerRowIdx >= 0 ? rawRows[headerRowIdx] || [] : [];
+  const prevRow = headerRowIdx > 0 ? rawRows[headerRowIdx - 1] || [] : [];
+  const dataStart = headerRowIdx >= 0 ? headerRowIdx + 1 : 0;
+  const cols = [];
+
+  for (let c = 0; c < maxCols; c++) {
+    const headerLabel = cleanCellStr(headerRow[c]) || cleanCellStr(prevRow[c]);
+    let sampleValue = '';
+    let numericCount = 0;
+    let nonEmptyCount = 0;
+    for (let r = dataStart; r < Math.min(rawRows.length, dataStart + 40); r++) {
+      const val = (rawRows[r] || [])[c];
+      const str = cleanCellStr(val);
+      if (!str) continue;
+      nonEmptyCount++;
+      if (!sampleValue) sampleValue = str;
+      if (parsePriceCell(val) !== null) numericCount++;
+    }
+    if (!headerLabel && nonEmptyCount === 0) continue;
+    cols.push({
+      index: c,
+      letter: colIndexToLetter(c),
+      headerLabel: headerLabel || `Колонка ${colIndexToLetter(c)}`,
+      sampleValue,
+      numericCount
+    });
+  }
+  return cols;
+}
+
 /**
  * Parses uploaded user Excel workbook via dynamic `import('xlsx')`.
+ *
+ * @param {ArrayBuffer} arrayBuffer
+ * @param {string|{ sheetName?: string|null, colOverrides?: { name?: number, oldSku?: number, oldPrice?: number } }|null} options
  */
-export async function parseUserVictronExcel(arrayBuffer, preferredSheetName = null) {
+export async function parseUserVictronExcel(arrayBuffer, options = null) {
+  const normalizedOpts =
+    typeof options === 'string' || options === null
+      ? { sheetName: options, colOverrides: null }
+      : options || {};
+  const { sheetName: preferredSheetName = null, colOverrides = null } = normalizedOpts;
+
   const XLSX = await import('xlsx');
   const wb = XLSX.read(arrayBuffer, { type: 'array' });
   const sheetNames = wb.SheetNames || [];
@@ -141,16 +366,23 @@ export async function parseUserVictronExcel(arrayBuffer, preferredSheetName = nu
   const ws = wb.Sheets[activeSheetName];
   const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
   const headerInfo = detectHeaderRow(rawRows);
+  const cols = {
+    ...headerInfo.cols,
+    ...(colOverrides && typeof colOverrides.name === 'number' && colOverrides.name >= 0 ? { name: colOverrides.name } : {}),
+    ...(colOverrides && typeof colOverrides.oldSku === 'number' && colOverrides.oldSku >= 0 ? { oldSku: colOverrides.oldSku } : {}),
+    ...(colOverrides && typeof colOverrides.oldPrice === 'number' && colOverrides.oldPrice >= 0 ? { oldPrice: colOverrides.oldPrice } : {})
+  };
+  const availableColumns = buildAvailableColumns(rawRows, headerInfo.headerRowIdx);
 
   let prevQuarter = '';
   let currQuarter = '';
   if (headerInfo.headerRowIdx > 0) {
     const metaRow = rawRows[headerInfo.headerRowIdx - 1] || [];
-    if (headerInfo.cols.oldPrice >= 0 && looksLikeQuarterLabel(metaRow[headerInfo.cols.oldPrice])) {
-      prevQuarter = cleanCellStr(metaRow[headerInfo.cols.oldPrice]);
+    if (cols.oldPrice >= 0 && looksLikeQuarterLabel(metaRow[cols.oldPrice])) {
+      prevQuarter = cleanCellStr(metaRow[cols.oldPrice]);
     }
-    if (headerInfo.cols.newPrice >= 0 && looksLikeQuarterLabel(metaRow[headerInfo.cols.newPrice])) {
-      currQuarter = cleanCellStr(metaRow[headerInfo.cols.newPrice]);
+    if (cols.newPrice >= 0 && looksLikeQuarterLabel(metaRow[cols.newPrice])) {
+      currQuarter = cleanCellStr(metaRow[cols.newPrice]);
     }
   }
 
@@ -172,9 +404,8 @@ export async function parseUserVictronExcel(arrayBuffer, preferredSheetName = nu
       break;
     }
 
-    const { cols } = headerInfo;
-    const rawName = cleanCellStr(r[cols.name]);
-    const oldSkuCell = cleanCellStr(r[cols.oldSku]);
+    const rawName = cols.name >= 0 ? cleanCellStr(r[cols.name]) : '';
+    const oldSkuCell = cols.oldSku >= 0 ? cleanCellStr(r[cols.oldSku]) : '';
     const newSkuCell = cols.newSku >= 0 ? cleanCellStr(r[cols.newSku]) : '';
     const oldPriceVal = cols.oldPrice >= 0 ? parsePriceCell(r[cols.oldPrice]) : null;
     const newPriceVal = cols.newPrice >= 0 ? parsePriceCell(r[cols.newPrice]) : null;
@@ -195,15 +426,20 @@ export async function parseUserVictronExcel(arrayBuffer, preferredSheetName = nu
     });
   }
 
+  const productRows = rows.filter(r => r.kind === 'product');
+
   return {
     sheetNames,
     activeSheetName,
     layoutType: headerInfo.layoutType,
     colOffset: headerInfo.colOffset,
+    detectedCols: cols,
+    availableColumns,
     prevQuarter,
     currQuarter,
     rows,
-    productRowCount: rows.filter(r => r.kind === 'product').length
+    productRowCount: productRows.length,
+    pricesFoundCount: productRows.filter(r => r.oldPrice !== null).length
   };
 }
 
@@ -647,7 +883,7 @@ export async function buildComparisonWorkbookArray(rows, options = {}) {
       'Найменування',
       'Артикул зараз на сайті',
       'Артикул новий',
-      'Ціна зараз\nна сайті',
+      'Ціна зараз на сайті',
       'Нова ціна',
       'Статус'
     ]
