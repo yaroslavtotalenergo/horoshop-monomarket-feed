@@ -45,6 +45,7 @@ export default function VictronPricelistTab({ showToast }) {
 
   const [prevQuarter, setPrevQuarter] = useState('');
   const [newQuarter, setNewQuarter] = useState('');
+  const [vatPercent, setVatPercent] = useState(20);
   const [baselineMode, setBaselineMode] = useState('site_columns');
   const [newItemsFilter, setNewItemsFilter] = useState('all_active_sections');
   const [putPdfNameOnNewItems, setPutPdfNameOnNewItems] = useState(true);
@@ -170,9 +171,10 @@ export default function VictronPricelistTab({ showToast }) {
     return compareVictronPricelist(parsedExcel, parsedPdf, {
       baselineMode,
       newItemsFilter,
-      putPdfNameOnNewItems
+      putPdfNameOnNewItems,
+      vatPercent
     });
-  }, [parsedExcel, parsedPdf, baselineMode, newItemsFilter, putPdfNameOnNewItems]);
+  }, [parsedExcel, parsedPdf, baselineMode, newItemsFilter, putPdfNameOnNewItems, vatPercent]);
 
   // Apply interactive user overrides (unlink false fuzzy match / exclude unwanted new items)
   const effectiveResult = useMemo(() => {
@@ -186,6 +188,8 @@ export default function VictronPricelistTab({ showToast }) {
           matchedBy: 'unlinked_manual',
           newSku: '—',
           newPrice: '—',
+          newPriceWithVat: '—',
+          newPriceExVat: '—',
           priceDiff: null,
           pdfNameDiffers: false,
           status: STATUS.DISCONTINUED
@@ -453,7 +457,7 @@ export default function VictronPricelistTab({ showToast }) {
                         </select>
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Ціна зараз (€)</label>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Ціна зараз (з ПДВ, €)</label>
                         <select
                           className="input-field"
                           style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
@@ -598,6 +602,24 @@ export default function VictronPricelistTab({ showToast }) {
                   onChange={e => setNewQuarter(e.target.value)}
                 />
               </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#64748b', marginBottom: '0.3rem' }}>
+                  ПДВ на сайті (%)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  step={1}
+                  className="input-field"
+                  style={{ width: '90px', padding: '0.45rem 0.65rem' }}
+                  value={vatPercent}
+                  onChange={e => {
+                    const n = Number(e.target.value);
+                    setVatPercent(Number.isFinite(n) && n >= 0 ? n : 0);
+                  }}
+                />
+              </div>
 
               {parsedExcel?.layoutType === 'comparison' && (
                 <div>
@@ -713,8 +735,9 @@ export default function VictronPricelistTab({ showToast }) {
                   <th style={{ padding: '0.7rem 0.9rem' }}>Найменування</th>
                   <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Артикул зараз</th>
                   <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Артикул новий</th>
-                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Ціна {prevQuarter || 'стара'}</th>
-                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Ціна {newQuarter || 'нова'}</th>
+                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Ціна зараз (з ПДВ)</th>
+                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Ціна з ПДВ нова (+{vatPercent}%)</th>
+                  <th style={{ padding: '0.7rem 0.9rem', whiteSpace: 'nowrap' }}>Ціна без ПДВ з файлу</th>
                   <th style={{ padding: '0.7rem 0.9rem' }}>Статус</th>
                   <th style={{ padding: '0.7rem 0.9rem', textAlign: 'right' }}>Дії</th>
                 </tr>
@@ -724,7 +747,7 @@ export default function VictronPricelistTab({ showToast }) {
                   if (row.kind === 'section') {
                     return (
                       <tr key={row.id} style={{ background: '#f8fafc' }}>
-                        <td colSpan={7} style={{ padding: '0.55rem 0.9rem', fontWeight: 700, color: '#334155', fontSize: '0.82rem' }}>
+                        <td colSpan={8} style={{ padding: '0.55rem 0.9rem', fontWeight: 700, color: '#334155', fontSize: '0.82rem' }}>
                           {row.name}
                         </td>
                       </tr>
@@ -774,12 +797,12 @@ export default function VictronPricelistTab({ showToast }) {
                           ? '—'
                           : `${row.baselinePrice} €`}
                       </td>
-                      <td style={{ padding: '0.6rem 0.9rem', whiteSpace: 'nowrap', fontWeight: 600 }}>
-                        {row.newPrice === '' || row.newPrice === '—' || row.newPrice === null || row.newPrice === undefined
+                      <td style={{ padding: '0.6rem 0.9rem', whiteSpace: 'nowrap', fontWeight: 700 }}>
+                        {row.newPriceWithVat === '' || row.newPriceWithVat === '—' || row.newPriceWithVat === null || row.newPriceWithVat === undefined
                           ? '—'
                           : (
                             <span>
-                              {row.newPrice} €
+                              {row.newPriceWithVat} €
                               {row.priceDiff !== null && row.priceDiff !== 0 && (
                                 <span style={{
                                   marginLeft: '0.4rem',
@@ -792,6 +815,11 @@ export default function VictronPricelistTab({ showToast }) {
                               )}
                             </span>
                           )}
+                      </td>
+                      <td style={{ padding: '0.6rem 0.9rem', whiteSpace: 'nowrap', color: '#64748b' }}>
+                        {row.newPriceExVat === '' || row.newPriceExVat === '—' || row.newPriceExVat === null || row.newPriceExVat === undefined
+                          ? '—'
+                          : `${row.newPriceExVat} €`}
                       </td>
                       <td style={{ padding: '0.6rem 0.9rem' }}>
                         <span style={{
@@ -854,7 +882,7 @@ export default function VictronPricelistTab({ showToast }) {
                 })}
                 {visibleRows.length === 0 && (
                   <tr>
-                    <td colSpan={7} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                    <td colSpan={8} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
                       Немає позицій за вибраним фільтром
                     </td>
                   </tr>

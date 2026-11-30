@@ -98,11 +98,11 @@ function scorePriceHeaderText(headerText) {
   if (EXCLUDED_PRICE_HEADER_RE.test(h)) return -1000;
 
   let bonus = 0;
-  if (/ціна\s*(зараз|на\s*сайті|без\s*пдв)|без\s*пдв|ex\s*vat|прайс|\bціна\b|цена|\bprice\b|вартість|ррц/i.test(h)) {
+  if (/ціна\s*(зараз|на\s*сайті|з\s*пдв)|прайс|\bціна\b|цена|\bprice\b|вартість|ррц/i.test(h)) {
     bonus += 120;
-    // Prefer current Ex-VAT price over old price / VAT price when both exist
+    // Since site prices include 20% VAT, prefer current / VAT-inclusive prices over old/ex-VAT columns when both exist
     if (/стара\s*ціна|старая\s*цена|\bold\b/i.test(h)) bonus -= 70;
-    if (/з\s*пдв|incl\.\s*vat/i.test(h)) bonus -= 50;
+    if (/без\s*пдв|ex\s*vat/i.test(h)) bonus -= 35;
   } else if (/євро|\beur\b|€|^q[1-4]\s*[-–]\s*\d{2,4}$/i.test(h)) {
     bonus += 70;
   }
@@ -179,13 +179,14 @@ function detectHeaderRow(rawRows) {
     const anySkuCol = normalizedCells.findIndex(c => /артикул|\bsku\b|код\s*товару/i.test(c));
 
     const oldPriceColRaw = normalizedCells.findIndex(c => /ціна\s+зараз|ціна\s+на\s+сайті|стара\s+ціна/i.test(c));
-    const newPriceColRaw = normalizedCells.findIndex(c => /нова\s+ціна/i.test(c));
+    const newPriceColRaw = normalizedCells.findIndex(c => /ціна\s*з\s*пдв\s*нова|нова\s+ціна(?:\s*з\s*пдв)?/i.test(c));
+    const pdfExVatColRaw = normalizedCells.findIndex(c => /ціна\s+без\s+пдв/i.test(c));
     const statusCol = normalizedCells.findIndex(c => /статус|\bstatus\b/i.test(c));
 
     if (nameCol !== -1 && oldSkuCol !== -1 && newSkuCol !== -1) {
       let oldPriceCol = oldPriceColRaw !== -1 ? oldPriceColRaw : newSkuCol + 1;
       const newPriceCol = newPriceColRaw !== -1 ? newPriceColRaw : oldPriceCol + 1;
-      const exclude = new Set([nameCol, oldSkuCol, newSkuCol, newPriceCol, statusCol].filter(i => i >= 0));
+      const exclude = new Set([nameCol, oldSkuCol, newSkuCol, newPriceCol, pdfExVatColRaw, statusCol].filter(i => i >= 0));
       // Verify oldPriceCol actually holds numeric prices when sample values exist
       const hasAnyNumInOld = rawRows
         .slice(r + 1, r + 40)
@@ -585,9 +586,28 @@ function skuSimilarity(skuA, skuB) {
   return Math.max(positionalScore, levScore);
 }
 
+export function applyVat(priceExVat, vatPercent = 20) {
+  if (priceExVat === null || priceExVat === undefined || priceExVat === '' || priceExVat === '—') {
+    return null;
+  }
+  const n = Number(priceExVat);
+  if (!Number.isFinite(n)) return null;
+  const mult = 1 + Number(vatPercent || 0) / 100;
+  return Math.round(n * mult * 100) / 100;
+}
+
+function computePriceDiff(oldPrice, newPrice) {
+  if (oldPrice === null || oldPrice === undefined || newPrice === null || newPrice === undefined) {
+    return null;
+  }
+  const raw = Math.round((Number(newPrice) - Number(oldPrice)) * 100) / 100;
+  return Math.abs(raw) <= 0.01 ? 0 : raw;
+}
+
 function buildStatus(skuChanged, oldPrice, newPrice) {
-  const priceDown = oldPrice !== null && newPrice !== null && newPrice < oldPrice;
-  const priceUp = oldPrice !== null && newPrice !== null && newPrice > oldPrice;
+  const diff = computePriceDiff(oldPrice, newPrice);
+  const priceDown = diff !== null && diff < -0.01;
+  const priceUp = diff !== null && diff > 0.01;
 
   if (skuChanged) {
     if (priceDown) return STATUS.PRICE_DOWN_SKU_CHANGED;
@@ -606,7 +626,8 @@ export function compareVictronPricelist(parsedExcel, parsedPdf, options = {}) {
   const {
     baselineMode = 'site_columns',
     newItemsFilter = 'all_active_sections', // 'starred_only' | 'all_active_sections' | 'all_pdf'
-    putPdfNameOnNewItems = true
+    putPdfNameOnNewItems = true,
+    vatPercent = 20
   } = options;
 
   const baseRows = buildBaselineRows(parsedExcel, baselineMode);
@@ -688,13 +709,15 @@ export function compareVictronPricelist(parsedExcel, parsedPdf, options = {}) {
     }
   }
 
-  // Pass 3: Assign statuses for all Excel rows
+  // Pass 3: Assign statuses for all Excel rows (comparing site VAT price against PDF price + VAT)
   const evaluatedRows = workingRows.map(row => {
     if (row.kind !== 'product') {
       return {
         ...row,
         newSku: '',
         newPrice: '',
+        newPriceWithVat: '',
+        newPriceExVat: '',
         status: '',
         priceDiff: null,
         pdfNameDiffers: false
@@ -706,6 +729,8 @@ export function compareVictronPricelist(parsedExcel, parsedPdf, options = {}) {
         ...row,
         newSku: '—',
         newPrice: '—',
+        newPriceWithVat: '—',
+        newPriceExVat: '—',
         status: STATUS.DISCONTINUED,
         priceDiff: null,
         pdfNameDiffers: false
@@ -715,16 +740,19 @@ export function compareVictronPricelist(parsedExcel, parsedPdf, options = {}) {
     const pdf = row.matchedPdf;
     const skuChanged = normalizeSku(row.baselineSku) !== pdf.normalizedSku;
     const oldP = row.baselinePrice;
-    const newP = pdf.priceEur;
-    const status = buildStatus(skuChanged, oldP, newP);
-    const priceDiff = oldP !== null && newP !== null ? newP - oldP : null;
+    const newExVat = pdf.priceEur;
+    const newWithVat = applyVat(newExVat, vatPercent);
+    const status = buildStatus(skuChanged, oldP, newWithVat);
+    const priceDiff = computePriceDiff(oldP, newWithVat);
     const pdfNameDiffers =
       normalizeVictronProductName(row.name) !== normalizeVictronProductName(pdf.name);
 
     return {
       ...row,
       newSku: pdf.sku,
-      newPrice: newP,
+      newPrice: newWithVat,
+      newPriceWithVat: newWithVat,
+      newPriceExVat: newExVat,
       status,
       priceDiff,
       pdfName: pdf.name,
@@ -774,6 +802,7 @@ export function compareVictronPricelist(parsedExcel, parsedPdf, options = {}) {
       steps++;
     }
 
+    const newWithVat = applyVat(newItem.priceEur, vatPercent);
     const newRowObj = {
       id: `new-${newItem.normalizedSku}`,
       kind: 'product',
@@ -787,7 +816,9 @@ export function compareVictronPricelist(parsedExcel, parsedPdf, options = {}) {
       newSku: newItem.sku,
       oldPrice: '—',
       baselinePrice: null,
-      newPrice: newItem.priceEur,
+      newPrice: newWithVat,
+      newPriceWithVat: newWithVat,
+      newPriceExVat: newItem.priceEur,
       priceDiff: null,
       status: STATUS.NEW,
       matchedPdf: newItem,
@@ -877,14 +908,15 @@ export async function buildComparisonWorkbookArray(rows, options = {}) {
 
   const pad = colOffset > 0 ? [''] : [];
   const aoa = [
-    [...pad, '', '', '', prevQuarterLabel, newQuarterLabel, ''],
+    [...pad, '', '', '', prevQuarterLabel, newQuarterLabel, newQuarterLabel, ''],
     [
       ...pad,
       'Найменування',
       'Артикул зараз на сайті',
       'Артикул новий',
       'Ціна зараз на сайті',
-      'Нова ціна',
+      'Ціна з ПДВ нова',
+      'Ціна без ПДВ з файлу',
       'Статус'
     ]
   ];
@@ -892,10 +924,14 @@ export async function buildComparisonWorkbookArray(rows, options = {}) {
   for (const r of rows) {
     if (r.excluded) continue;
     if (r.kind === 'blank') {
-      aoa.push([...pad, '', '', '', '', '', '']);
+      aoa.push([...pad, '', '', '', '', '', '', '']);
     } else if (r.kind === 'section') {
-      aoa.push([...pad, r.name, '', '', '', '', '']);
+      aoa.push([...pad, r.name, '', '', '', '', '', '']);
     } else {
+      const priceWithVat =
+        r.newPriceWithVat !== undefined && r.newPriceWithVat !== '' ? r.newPriceWithVat : r.newPrice;
+      const priceExVat =
+        r.newPriceExVat !== undefined && r.newPriceExVat !== '' ? r.newPriceExVat : '—';
       aoa.push([
         ...pad,
         r.name || '—',
@@ -906,7 +942,8 @@ export async function buildComparisonWorkbookArray(rows, options = {}) {
           : r.baselinePrice !== null && r.baselinePrice !== undefined
           ? r.baselinePrice
           : '—',
-        r.newPrice !== null && r.newPrice !== undefined && r.newPrice !== '' ? r.newPrice : '—',
+        priceWithVat !== null && priceWithVat !== undefined && priceWithVat !== '' ? priceWithVat : '—',
+        priceExVat !== null && priceExVat !== undefined && priceExVat !== '' ? priceExVat : '—',
         r.status || ''
       ]);
     }
@@ -918,8 +955,9 @@ export async function buildComparisonWorkbookArray(rows, options = {}) {
     { wch: 52 },
     { wch: 24 },
     { wch: 22 },
-    { wch: 15 },
-    { wch: 15 },
+    { wch: 18 },
+    { wch: 18 },
+    { wch: 20 },
     { wch: 30 }
   ];
   ws['!cols'] = colWidths;
