@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "BPC121032064R_1796045609198_g4cfz",
+    "timestamp": "2026-11-30T13:33:29.198Z",
+    "vendorCode": "BPC121032064R",
+    "name": "BPC121032064R",
+    "category": "",
+    "price": "",
+    "oldQty": 2,
+    "newQty": 0,
+    "diff": -2,
+    "type": "became_zero"
+  },
+  {
+    "id": "BPC121532064R_1796045609199_f5jtq",
+    "timestamp": "2026-11-30T13:33:29.198Z",
+    "vendorCode": "BPC121532064R",
+    "name": "BPC121532064R",
+    "category": "",
+    "price": "",
+    "oldQty": 10,
+    "newQty": 0,
+    "diff": -10,
+    "type": "became_zero"
+  }
+]
