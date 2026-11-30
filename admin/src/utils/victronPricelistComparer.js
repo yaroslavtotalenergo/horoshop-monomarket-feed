@@ -430,6 +430,7 @@ export async function parseUserVictronExcel(arrayBuffer, options = null) {
   const productRows = rows.filter(r => r.kind === 'product');
 
   return {
+    sourceType: 'excel_file',
     sheetNames,
     activeSheetName,
     layoutType: headerInfo.layoutType,
@@ -438,6 +439,74 @@ export async function parseUserVictronExcel(arrayBuffer, options = null) {
     availableColumns,
     prevQuarter,
     currQuarter,
+    rows,
+    productRowCount: productRows.length,
+    pricesFoundCount: productRows.filter(r => r.oldPrice !== null).length
+  };
+}
+
+/**
+ * Converts `feeds/victron-pricelist-source.json` (auto-extracted from warehouse Google Sheets B/C/J)
+ * into the exact parsed structure expected by `compareVictronPricelist`.
+ */
+export function parseWarehouseVictronSnapshot(snapshotData) {
+  const data = typeof snapshotData === 'string' ? JSON.parse(snapshotData) : snapshotData;
+  if (!data || !Array.isArray(data.rows)) {
+    throw new Error('Невірний формат знімка таблиці складу Victron');
+  }
+
+  const rows = data.rows.map((r, idx) => {
+    if (r.kind === 'product') {
+      const sku = cleanCellStr(r.sku);
+      return {
+        rowIndex: idx,
+        kind: 'product',
+        name: cleanCellStr(r.name) || sku,
+        oldSku: sku,
+        newSku: '',
+        oldPrice: parsePriceCell(r.priceRaw),
+        newPrice: null,
+        priorStatus: ''
+      };
+    }
+    if (r.kind === 'section') {
+      return {
+        rowIndex: idx,
+        kind: 'section',
+        name: cleanCellStr(r.name),
+        oldSku: '',
+        newSku: '',
+        oldPrice: null,
+        newPrice: null,
+        priorStatus: ''
+      };
+    }
+    return {
+      rowIndex: idx,
+      kind: 'blank',
+      name: '',
+      oldSku: '',
+      newSku: '',
+      oldPrice: null,
+      newPrice: null,
+      priorStatus: ''
+    };
+  });
+
+  const productRows = rows.filter(r => r.kind === 'product');
+  return {
+    sourceType: 'warehouse_sheet',
+    updatedAt: data.updatedAt || '',
+    sourceSheetLabel: data.sourceSheetLabel || '',
+    headers: data.headers || { name: 'Назва (B)', sku: 'Артикул (C)', price: 'Ціна (J)' },
+    sheetNames: ['Склад Google Sheets (B, C, J)'],
+    activeSheetName: 'Склад Google Sheets (B, C, J)',
+    layoutType: 'simple',
+    colOffset: 1,
+    detectedCols: { name: 1, oldSku: 2, oldPrice: 9 },
+    availableColumns: [],
+    prevQuarter: '',
+    currQuarter: '',
     rows,
     productRowCount: productRows.length,
     pricesFoundCount: productRows.filter(r => r.oldPrice !== null).length

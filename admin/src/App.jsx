@@ -967,7 +967,7 @@ export default function App() {
 
           {/* 3.5 Victron Pricelist Checker Tab (Read-Only Tool) */}
           {activeTab === 'victron-pricelist' && (
-            <VictronPricelistTab showToast={showToast} />
+            <VictronPricelistTab api={api} token={token} showToast={showToast} />
           )}
         </Suspense>
 

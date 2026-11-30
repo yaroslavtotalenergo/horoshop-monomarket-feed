@@ -1,7 +1,9 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { REPO_OWNER, REPO_NAME } from '../utils/helpers';
 import { parseVictronPdf, normalizeSku } from '../utils/victronPdfParser';
 import {
   parseUserVictronExcel,
+  parseWarehouseVictronSnapshot,
   compareVictronPricelist,
   computeStats,
   exportComparisonToExcel,
@@ -29,13 +31,18 @@ function statusBadgeStyle(status) {
   }
 }
 
-export default function VictronPricelistTab({ showToast }) {
+export default function VictronPricelistTab({ api, token, showToast }) {
   const [excelBuffer, setExcelBuffer] = useState(null);
   const [excelFileName, setExcelFileName] = useState('');
   const [parsedExcel, setParsedExcel] = useState(null);
   const [excelLoading, setExcelLoading] = useState(false);
   const [colOverrides, setColOverrides] = useState(null);
   const [showColMapper, setShowColMapper] = useState(false);
+
+  const [warehouseLoading, setWarehouseLoading] = useState(false);
+  const [warehouseSyncing, setWarehouseSyncing] = useState(false);
+  const [warehouseMissing, setWarehouseMissing] = useState(false);
+  const [warehouseSnapshotCache, setWarehouseSnapshotCache] = useState(null);
 
   const [pdfFileName, setPdfFileName] = useState('');
   const [parsedPdf, setParsedPdf] = useState(null);
@@ -59,6 +66,108 @@ export default function VictronPricelistTab({ showToast }) {
   const [dragTarget, setDragTarget] = useState('');
   const excelInputRef = useRef(null);
   const pdfInputRef = useRef(null);
+
+  const loadWarehouseSource = useCallback(async (silent = false) => {
+    setWarehouseLoading(true);
+    setWarehouseMissing(false);
+    try {
+      let rawText = null;
+      if (api) {
+        const res = await api.getFile('feeds/victron-pricelist-source.json');
+        if (!res.notFound && res.content) {
+          rawText = res.content;
+        }
+      }
+      if (!rawText) {
+        const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/feeds/victron-pricelist-source.json?t=${Date.now()}`;
+        const resp = await fetch(url);
+        if (resp.ok) {
+          rawText = await resp.text();
+        }
+      }
+
+      if (!rawText) {
+        setWarehouseMissing(true);
+        if (!silent && showToast) {
+          showToast('⚠️ Знімок таблиці складу ще не створено — запустіть синхронізацію або виберіть Excel вручну');
+        }
+        return null;
+      }
+
+      const snapshotParsed = parseWarehouseVictronSnapshot(rawText);
+      setWarehouseSnapshotCache(snapshotParsed);
+      setParsedExcel(snapshotParsed);
+      setExcelFileName('Склад Google Sheets (B / C / J)');
+      setExcelBuffer(null);
+      setColOverrides(null);
+      setShowColMapper(false);
+      setUnlinkedRowIds(new Set());
+      setExcludedRowIds(new Set());
+
+      if (!silent && showToast) {
+        showToast(
+          `📦 Підтягнуто зі складу: ${snapshotParsed.productRowCount} товарів, знайдено цін: ${snapshotParsed.pricesFoundCount}`
+        );
+      }
+      return snapshotParsed;
+    } catch (err) {
+      console.error(err);
+      if (!silent) {
+        setParseError(`Не вдалося завантажити дані складу: ${err.message}`);
+      }
+      return null;
+    } finally {
+      setWarehouseLoading(false);
+    }
+  }, [api, showToast]);
+
+  useEffect(() => {
+    loadWarehouseSource(true);
+  }, [loadWarehouseSource]);
+
+  const handleSyncFromGoogleSheet = async (e) => {
+    e.stopPropagation();
+    if (!api || !token) return;
+    setWarehouseSyncing(true);
+    setParseError('');
+    const prevUpdatedAt = warehouseSnapshotCache?.updatedAt || parsedExcel?.updatedAt || '';
+    try {
+      const triggered = await api.triggerWorkflow('update-feeds.yml', 'main');
+      if (!triggered) {
+        throw new Error('GitHub не прийняв запуск update-feeds.yml');
+      }
+      if (showToast) {
+        showToast('⏳ Запущено оновлення з Google Таблиці (зазвичай ~35–50 сек)...');
+      }
+      for (let attempt = 0; attempt < 18; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 4000));
+        const res = await api.getFile('feeds/victron-pricelist-source.json');
+        if (!res.notFound && res.content) {
+          const next = parseWarehouseVictronSnapshot(res.content);
+          if (next.updatedAt && next.updatedAt !== prevUpdatedAt) {
+            setWarehouseSnapshotCache(next);
+            setParsedExcel(next);
+            setExcelFileName('Склад Google Sheets (B / C / J)');
+            setExcelBuffer(null);
+            setShowColMapper(false);
+            setWarehouseMissing(false);
+            setUnlinkedRowIds(new Set());
+            setExcludedRowIds(new Set());
+            if (showToast) {
+              showToast(`✅ Склад оновлено: ${next.productRowCount} товарів, ${next.pricesFoundCount} цін`);
+            }
+            return;
+          }
+        }
+      }
+      await loadWarehouseSource(false);
+    } catch (err) {
+      console.error(err);
+      setParseError(`Помилка оновлення складу: ${err.message}`);
+    } finally {
+      setWarehouseSyncing(false);
+    }
+  };
 
   const handleExcelFile = async (file, forcedSheet = null, customColOverrides = null) => {
     if (!file) return;
@@ -375,19 +484,116 @@ export default function VictronPricelistTab({ showToast }) {
             }}
           />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-            <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>📊 1. Ваш Excel з товарами</span>
-            {excelLoading && <span style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>Читання...</span>}
+            <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>📊 1. Товари зі складу / Excel</span>
+            {(excelLoading || warehouseLoading || warehouseSyncing) && (
+              <span style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>
+                {warehouseSyncing ? 'Синхронізація з Google...' : warehouseLoading ? 'Підтягування зі складу...' : 'Читання...'}
+              </span>
+            )}
           </div>
           {parsedExcel ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.85rem' }}>
-              <div style={{ fontWeight: 600, color: '#166534' }}>✅ {excelFileName}</div>
+              <div style={{ fontWeight: 600, color: '#166534' }}>
+                {parsedExcel.sourceType === 'warehouse_sheet'
+                  ? '✅ Автоматично зі складу Google Sheets (B: Назва, C: Артикул, J: Ціна)'
+                  : `✅ ${excelFileName}`}
+              </div>
               <div style={{ color: '#475569' }}>
                 Товарів знайдено: <strong>{parsedExcel.productRowCount}</strong> • Цін знайдено:{' '}
                 <strong style={{ color: parsedExcel.pricesFoundCount === 0 ? '#b91c1c' : '#166534' }}>
                   {parsedExcel.pricesFoundCount}
-                </strong>{' '}
-                • Формат: <strong>{parsedExcel.layoutType === 'comparison' ? 'Порівняльна таблиця' : 'Звичайний прайс'}</strong>
+                </strong>
+                {parsedExcel.sourceType === 'warehouse_sheet' && parsedExcel.headers?.price ? (
+                  <span> • Колонка J: <strong>{parsedExcel.headers.price}</strong></span>
+                ) : (
+                  <span> • Формат: <strong>{parsedExcel.layoutType === 'comparison' ? 'Порівняльна таблиця' : 'Звичайний прайс'}</strong></span>
+                )}
               </div>
+              {parsedExcel.sourceType === 'warehouse_sheet' && parsedExcel.updatedAt && (
+                <div style={{ fontSize: '0.77rem', color: '#64748b' }}>
+                  Знімок складу від: <strong>{new Date(parsedExcel.updatedAt).toLocaleString('uk-UA')}</strong>
+                </div>
+              )}
+              {parsedExcel.sourceType === 'warehouse_sheet' && (
+                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.2rem' }}>
+                  <button
+                    type="button"
+                    disabled={warehouseLoading || warehouseSyncing}
+                    onClick={() => loadWarehouseSource(false)}
+                    style={{
+                      padding: '0.28rem 0.65rem',
+                      fontSize: '0.76rem',
+                      fontWeight: 600,
+                      borderRadius: '6px',
+                      border: '1px solid #bae6fd',
+                      background: '#f0f9ff',
+                      color: '#0369a1',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    🔄 Підтягнути свіжий знімок
+                  </button>
+                  {api && token && (
+                    <button
+                      type="button"
+                      disabled={warehouseSyncing}
+                      onClick={handleSyncFromGoogleSheet}
+                      style={{
+                        padding: '0.28rem 0.65rem',
+                        fontSize: '0.76rem',
+                        fontWeight: 600,
+                        borderRadius: '6px',
+                        border: '1px solid #cbd5e1',
+                        background: '#ffffff',
+                        color: '#334155',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {warehouseSyncing ? '⏳ Оновлюється...' : '⚡ Оновити з Google Таблиці'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => excelInputRef.current?.click()}
+                    style={{
+                      padding: '0.28rem 0.65rem',
+                      fontSize: '0.76rem',
+                      fontWeight: 600,
+                      borderRadius: '6px',
+                      border: '1px solid #e2e8f0',
+                      background: '#f8fafc',
+                      color: '#475569',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    📂 Завантажити інший Excel вручну
+                  </button>
+                </div>
+              )}
+              {parsedExcel.sourceType !== 'warehouse_sheet' && warehouseSnapshotCache && (
+                <div onClick={e => e.stopPropagation()} style={{ marginTop: '0.15rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setParsedExcel(warehouseSnapshotCache);
+                      setExcelFileName('Склад Google Sheets (B / C / J)');
+                      setShowColMapper(false);
+                    }}
+                    style={{
+                      padding: '0.25rem 0.6rem',
+                      fontSize: '0.75rem',
+                      fontWeight: 600,
+                      borderRadius: '6px',
+                      border: '1px solid #bae6fd',
+                      background: '#f0f9ff',
+                      color: '#0369a1',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    ↩️ Повернути авто-склад (B / C / J)
+                  </button>
+                </div>
+              )}
               {parsedExcel.availableColumns?.length > 0 && (
                 <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.15rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -504,11 +710,42 @@ export default function VictronPricelistTab({ showToast }) {
                   </select>
                 </div>
               )}
-              <div style={{ fontSize: '0.78rem', color: '#0284c7', marginTop: '0.2rem' }}>Натисніть або перетягніть інший Excel для заміни</div>
+              {parsedExcel.sourceType !== 'warehouse_sheet' && (
+                <div style={{ fontSize: '0.78rem', color: '#0284c7', marginTop: '0.2rem' }}>Натисніть або перетягніть інший Excel для заміни</div>
+              )}
             </div>
           ) : (
-            <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5 }}>
-              Перетягніть файл <strong>.xlsx / .xls</strong> сюди або натисніть, щоб вибрати (підтримується і ваша таблиця з колонками Артикул/Ціна, і попередній звіт).
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div>
+                {warehouseLoading
+                  ? '⏳ Завантаження даних Victron зі складу Google Sheets (колонки B, C, J)...'
+                  : warehouseMissing
+                    ? 'Знімок складу ще не згенеровано. Натисніть кнопку нижче, щоб підтягнути з Google Таблиці, або перетягніть Excel-файл вручну.'
+                    : 'Дані складу завантажуються автоматично. Або перетягніть свій .xlsx / .xls файл сюди.'}
+              </div>
+              {!warehouseLoading && (
+                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => loadWarehouseSource(false)}
+                    className="btn"
+                    style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}
+                  >
+                    🔄 Підтягнути зі складу
+                  </button>
+                  {api && token && (
+                    <button
+                      type="button"
+                      disabled={warehouseSyncing}
+                      onClick={handleSyncFromGoogleSheet}
+                      className="btn"
+                      style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', background: '#0f172a' }}
+                    >
+                      {warehouseSyncing ? '⏳ Синхронізація...' : '⚡ Запустити збір з Google Таблиці'}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
