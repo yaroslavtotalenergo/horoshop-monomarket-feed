@@ -450,19 +450,28 @@ const NON_VICTRON_BRAND_RE =
   /sacred\s*sun|sucredsun|pylontech|sunlight|комплект\s+безперебійного|total\s+energo|ecoflow|jackery|deye/i;
 const NON_VICTRON_SKU_RE = /^(?:SCIFP|SLSIFP|SSIF|PYLU|SUNPOW|VE48|TMS48|TQS48|FB-L-|VESS\d)/i;
 
+function colLetterToIndex(letter) {
+  const s = String(letter || '').trim().toUpperCase();
+  if (!/^[A-Z]+$/.test(s)) return -1;
+  let idx = 0;
+  for (let i = 0; i < s.length; i++) {
+    idx = idx * 26 + (s.charCodeAt(i) - 64);
+  }
+  return idx - 1;
+}
+
 /**
- * Converts a Google Sheets URL into direct CSV export endpoints (no secrets committed).
+ * Converts a Google Sheets URL into direct browser-readable endpoints (gviz JSON preserves exact column letters B/C/J).
  */
 export function buildGoogleSheetCsvUrls(rawUrl) {
   const input = String(rawUrl || '').trim();
   if (!input) {
     throw new Error('Вкажіть посилання на Google Таблицю');
   }
-  // Already a direct export/pub CSV link without /edit
   const idMatch = input.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
   if (!idMatch) {
-    if (/format=csv|output=csv/i.test(input)) {
-      return [input];
+    if (/format=csv|output=csv|tqx=out:json/i.test(input)) {
+      return [{ type: /tqx=out:json/i.test(input) ? 'gviz_json' : 'csv', url: input }];
     }
     throw new Error('Невірний формат посилання на Google Таблицю (має містити /spreadsheets/d/...)');
   }
@@ -471,9 +480,80 @@ export function buildGoogleSheetCsvUrls(rawUrl) {
   const gid = gidMatch ? gidMatch[1] : '0';
 
   return [
-    `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`,
-    `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gid}`
+    {
+      type: 'gviz_json',
+      url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=${gid}`
+    },
+    {
+      type: 'csv',
+      url: `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`
+    },
+    {
+      type: 'csv',
+      url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gid}`
+    }
   ];
+}
+
+/**
+ * Parses Google Visualization JSONP response using exact column letters (`col.id` e.g. 'B', 'C', 'J')
+ * so omitted empty columns in Google Sheets never shift column indexes.
+ */
+export function parseGvizJsonToAoA(gvizText) {
+  const raw = String(gvizText || '');
+  const start = raw.indexOf('{');
+  const end = raw.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error('Отримано некоректну відповідь від Google Visualization API');
+  }
+
+  const json = JSON.parse(raw.slice(start, end + 1));
+  if (json.status === 'error') {
+    const msg = json.errors?.[0]?.detailed_message || json.errors?.[0]?.message || 'Помилка доступу до таблиці';
+    throw new Error(msg);
+  }
+
+  const cols = json.table?.cols || [];
+  const dataRows = json.table?.rows || [];
+  const colIndices = cols.map((col, pos) => {
+    const byLetter = colLetterToIndex(col?.id);
+    return byLetter >= 0 ? byLetter : pos;
+  });
+  const maxColIdx = colIndices.reduce((m, i) => Math.max(m, i), 0);
+  const width = maxColIdx + 1;
+
+  const aoa = [];
+  const hasAnyLabel = cols.some(col => cleanCellStr(col?.label));
+  if (hasAnyLabel) {
+    const headerRow = Array.from({ length: width }, () => '');
+    cols.forEach((col, pos) => {
+      const targetIdx = colIndices[pos];
+      if (targetIdx >= 0 && col?.label) {
+        headerRow[targetIdx] = cleanCellStr(col.label);
+      }
+    });
+    aoa.push(headerRow);
+  }
+
+  for (const r of dataRows) {
+    const outRow = Array.from({ length: width }, () => '');
+    const cells = r?.c || [];
+    for (let pos = 0; pos < cells.length; pos++) {
+      const targetIdx = colIndices[pos] ?? pos;
+      const cell = cells[pos];
+      if (!cell) continue;
+      if (typeof cell.v === 'number') {
+        outRow[targetIdx] = cell.v;
+      } else if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== '') {
+        outRow[targetIdx] = String(cell.f).trim();
+      } else if (cell.v !== undefined && cell.v !== null) {
+        outRow[targetIdx] = String(cell.v).trim();
+      }
+    }
+    aoa.push(outRow);
+  }
+
+  return aoa;
 }
 
 /**
@@ -528,27 +608,56 @@ export function parseCsvToAoA(csvText) {
 }
 
 /**
- * Parses live warehouse Google Sheet CSV using B=Name (1), C=SKU (2), J=Price (9).
+ * Parses a 2D array (from gviz JSON or CSV) for Victron comparison using B=Name (1), C=SKU (2), J=Price (9).
  */
-export function parseWarehouseCsvForVictron(csvText, colOverrides = null) {
-  const rawRows = parseCsvToAoA(csvText);
-  if (rawRows.length === 0) {
+export function parseWarehouseRowsForVictron(rawRows, colOverrides = null) {
+  if (!Array.isArray(rawRows) || rawRows.length === 0) {
     throw new Error('Отримано порожню таблицю з Google Sheets');
   }
 
   let headerIdx = -1;
+  let detectedSkuCol = -1;
   for (let i = 0; i < Math.min(25, rawRows.length); i++) {
-    const colC = cleanCellStr((rawRows[i] || [])[2]);
-    if (HEADER_ARTICLE_RE.test(colC)) {
+    const row = rawRows[i] || [];
+    if (HEADER_ARTICLE_RE.test(cleanCellStr(row[2]))) {
       headerIdx = i;
+      detectedSkuCol = 2;
+      break;
+    }
+    const foundIdx = row.findIndex(cell => HEADER_ARTICLE_RE.test(cleanCellStr(cell)));
+    if (foundIdx !== -1) {
+      headerIdx = i;
+      detectedSkuCol = foundIdx;
       break;
     }
   }
 
+  const defaultNameCol = detectedSkuCol > 0 ? detectedSkuCol - 1 : 1;
+  const defaultSkuCol = detectedSkuCol >= 0 ? detectedSkuCol : 2;
+  let defaultPriceCol = 9;
+
+  // If no manual override was set, verify Column J (9) has numeric prices; otherwise auto-detect price column
+  const maxCols = rawRows.slice(0, Math.min(rawRows.length, 40)).reduce((m, r) => Math.max(m, (r || []).length), 0);
+  if (!colOverrides) {
+    const jHasNums = rawRows
+      .slice(Math.max(0, headerIdx + 1), Math.max(0, headerIdx + 1) + 50)
+      .some(r => parsePriceCell((r || [])[defaultPriceCol]) !== null);
+    if (!jHasNums && maxCols > 0) {
+      const autoPrice = pickBestPriceColumn(
+        rawRows,
+        headerIdx,
+        defaultSkuCol,
+        new Set([defaultNameCol, defaultSkuCol]),
+        maxCols
+      );
+      if (autoPrice !== -1) defaultPriceCol = autoPrice;
+    }
+  }
+
   const cols = {
-    name: colOverrides && typeof colOverrides.name === 'number' && colOverrides.name >= 0 ? colOverrides.name : 1,
-    oldSku: colOverrides && typeof colOverrides.oldSku === 'number' && colOverrides.oldSku >= 0 ? colOverrides.oldSku : 2,
-    oldPrice: colOverrides && typeof colOverrides.oldPrice === 'number' && colOverrides.oldPrice >= 0 ? colOverrides.oldPrice : 9
+    name: colOverrides && typeof colOverrides.name === 'number' && colOverrides.name >= 0 ? colOverrides.name : defaultNameCol,
+    oldSku: colOverrides && typeof colOverrides.oldSku === 'number' && colOverrides.oldSku >= 0 ? colOverrides.oldSku : defaultSkuCol,
+    oldPrice: colOverrides && typeof colOverrides.oldPrice === 'number' && colOverrides.oldPrice >= 0 ? colOverrides.oldPrice : defaultPriceCol
   };
 
   const getHeader = (colIdx, fallback) => {
@@ -649,7 +758,7 @@ export function parseWarehouseCsvForVictron(csvText, colOverrides = null) {
   const productRows = rows.filter(r => r.kind === 'product');
   return {
     sourceType: 'google_sheet_live',
-    rawCsvText: csvText,
+    rawAoA: rawRows,
     fetchedAt: new Date().toISOString(),
     headers,
     sheetNames: ['Google Таблиця складу (B / C / J)'],
@@ -667,15 +776,23 @@ export function parseWarehouseCsvForVictron(csvText, colOverrides = null) {
 }
 
 /**
- * Fetches live CSV directly from Google Sheets in the browser (no background cron).
+ * Parses live warehouse Google Sheet CSV using B=Name (1), C=SKU (2), J=Price (9).
+ */
+export function parseWarehouseCsvForVictron(csvText, colOverrides = null) {
+  const rawRows = parseCsvToAoA(csvText);
+  return parseWarehouseRowsForVictron(rawRows, colOverrides);
+}
+
+/**
+ * Fetches live Google Sheet data directly in the browser (gviz JSON preserves exact column letters).
  */
 export async function fetchVictronGoogleSheetLive(rawUrl, colOverrides = null) {
-  const urls = buildGoogleSheetCsvUrls(rawUrl);
+  const endpoints = buildGoogleSheetCsvUrls(rawUrl);
   let lastError = null;
 
-  for (const baseUrl of urls) {
+  for (const ep of endpoints) {
     try {
-      const bustUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+      const bustUrl = `${ep.url}${ep.url.includes('?') ? '&' : '?'}t=${Date.now()}`;
       const res = await fetch(bustUrl, { cache: 'no-store' });
       if (!res.ok) {
         lastError = new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -687,7 +804,8 @@ export async function fetchVictronGoogleSheetLive(rawUrl, colOverrides = null) {
           'Google Таблиця вимагає авторизації. Увімкніть доступ «Усі, хто має посилання — Читач» або перевірте посилання.'
         );
       }
-      return parseWarehouseCsvForVictron(text, colOverrides);
+      const rawRows = ep.type === 'gviz_json' ? parseGvizJsonToAoA(text) : parseCsvToAoA(text);
+      return parseWarehouseRowsForVictron(rawRows, colOverrides);
     } catch (err) {
       lastError = err;
     }

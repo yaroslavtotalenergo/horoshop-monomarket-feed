@@ -2,7 +2,7 @@ import { useState, useMemo, useRef } from 'react';
 import { parseVictronPdf, normalizeSku } from '../utils/victronPdfParser';
 import {
   parseUserVictronExcel,
-  parseWarehouseCsvForVictron,
+  parseWarehouseRowsForVictron,
   fetchVictronGoogleSheetLive,
   compareVictronPricelist,
   computeStats,
@@ -197,8 +197,8 @@ export default function VictronPricelistTab({ showToast }) {
     };
     setColOverrides(next);
 
-    if (parsedSource.sourceType === 'google_sheet_live' && parsedSource.rawCsvText) {
-      const reparsed = parseWarehouseCsvForVictron(parsedSource.rawCsvText, next);
+    if (parsedSource.sourceType === 'google_sheet_live' && parsedSource.rawAoA) {
+      const reparsed = parseWarehouseRowsForVictron(parsedSource.rawAoA, next);
       applyParsedSheetData(reparsed);
       return;
     }
