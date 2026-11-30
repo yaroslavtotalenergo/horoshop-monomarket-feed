@@ -9,6 +9,7 @@ const PromTab = lazy(() => import('./components/PromTab'));
 const HoroshopTab = lazy(() => import('./components/HoroshopTab'));
 const MonoTab = lazy(() => import('./components/MonoTab'));
 const KitsTab = lazy(() => import('./components/KitsTab'));
+const VictronPricelistTab = lazy(() => import('./components/VictronPricelistTab'));
 const StockLogModal = lazy(() => import('./components/StockLogModal'));
 const DescriptionModal = lazy(() => import('./components/DescriptionModal'));
 
@@ -32,25 +33,25 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('prom');
   const [syncingAll, setSyncingAll] = useState(false);
   const [testingTelegram, setTestingTelegram] = useState(false);
-  
+
   const [promWhitelist, setPromWhitelist] = useState([]);
   const [promSkus, setPromSkus] = useState([]);
   const [promSearchQuery, setPromSearchQuery] = useState('');
   const [promFilterMode, setPromFilterMode] = useState('all');
-  
+
   const [horoshopSearchQuery, setHoroshopSearchQuery] = useState('');
   const [horoshopFilterMode, setHoroshopFilterMode] = useState('all');
   const [horoshopPresence, setHoroshopPresence] = useState({});
   const [horoshopInstallments, setHoroshopInstallments] = useState({});
   const [kitsData, setKitsData] = useState({ settings: { autoSyncPrices: false }, customComponents: {}, kits: [] });
-  
+
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [toast, setToast] = useState('');
   const [showSettings, setShowSettings] = useState(!token);
   const [showLinks, setShowLinks] = useState(false);
-  
+
   const [workflowRuns, setWorkflowRuns] = useState([]);
   const [showLogs, setShowLogs] = useState(false);
   const [stockChanges, setStockChanges] = useState([]);
@@ -69,9 +70,9 @@ export default function App() {
 
   const api = useMemo(() => new GitHubApi(token, REPO_OWNER, REPO_NAME), [token]);
 
-  useEffect(() => { 
+  useEffect(() => {
     if (token) {
-      loadData(); 
+      loadData();
       loadLogs();
     }
   }, [token]);
@@ -144,14 +145,14 @@ export default function App() {
       if (horoshopInstallmentsRes && horoshopInstallmentsRes.content) {
         try { setHoroshopInstallments(JSON.parse(horoshopInstallmentsRes.content) || {}); } catch { }
       }
-      
+
       if (promWhitelistRes && promWhitelistRes.content) {
         try { setPromWhitelist(JSON.parse(promWhitelistRes.content) || []); } catch { }
       }
       if (promSkusRes && promSkusRes.content) {
         try { setPromSkus(JSON.parse(promSkusRes.content) || []); } catch { }
       }
-      
+
       if (stockChangesRes && stockChangesRes.content) {
         try {
           const parsedChanges = JSON.parse(stockChangesRes.content);
@@ -405,9 +406,9 @@ export default function App() {
     }
   };
 
-  const copyToClipboard = (text) => { 
-    navigator.clipboard.writeText(text); 
-    showToast('📋 Посилання скопійовано!'); 
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text);
+    showToast('📋 Посилання скопійовано!');
   };
 
   const updateDescription = (vendorCode, value) => {
@@ -503,50 +504,50 @@ export default function App() {
         const wsname = wb.SheetNames[0];
         const ws = wb.Sheets[wsname];
         const data = XLSX.utils.sheet_to_json(ws);
-        
+
         let newWhitelist = [...whitelist];
         let newNames = { ...names };
         let newAvailability = { ...availabilityOverrides };
         let newBarcodes = { ...barcodes };
         let newStock = { ...stockOverrides };
-        
+
         let updatedCount = 0;
 
         data.forEach(row => {
           const vendorCode = row['Артикул'] ? String(row['Артикул']) : null;
           if (!vendorCode) return;
-          
+
           updatedCount++;
-          
+
           if (row['Назва'] !== undefined) {
-             const originalProduct = catalog.find(p => p.vendorCode === vendorCode);
-             if (originalProduct && originalProduct.name !== row['Назва']) {
-                newNames[vendorCode] = row['Назва'];
-             } else if (originalProduct && originalProduct.name === row['Назва']) {
-                delete newNames[vendorCode];
-             } else if (!originalProduct) {
-                newNames[vendorCode] = row['Назва'];
-             }
+            const originalProduct = catalog.find(p => p.vendorCode === vendorCode);
+            if (originalProduct && originalProduct.name !== row['Назва']) {
+              newNames[vendorCode] = row['Назва'];
+            } else if (originalProduct && originalProduct.name === row['Назва']) {
+              delete newNames[vendorCode];
+            } else if (!originalProduct) {
+              newNames[vendorCode] = row['Назва'];
+            }
           }
-          
+
           const includeVal = row['Увімкнено для Мономаркету (так/ні)'];
           if (includeVal) {
-             const isIncluded = String(includeVal).toLowerCase() === 'так' || String(includeVal).toLowerCase() === 'yes' || String(includeVal) === '1' || String(includeVal).toLowerCase() === 'true';
-             if (isIncluded && !newWhitelist.includes(vendorCode)) {
-                 newWhitelist.push(vendorCode);
-             } else if (!isIncluded && newWhitelist.includes(vendorCode)) {
-                 newWhitelist = newWhitelist.filter(v => v !== vendorCode);
-             }
+            const isIncluded = String(includeVal).toLowerCase() === 'так' || String(includeVal).toLowerCase() === 'yes' || String(includeVal) === '1' || String(includeVal).toLowerCase() === 'true';
+            if (isIncluded && !newWhitelist.includes(vendorCode)) {
+              newWhitelist.push(vendorCode);
+            } else if (!isIncluded && newWhitelist.includes(vendorCode)) {
+              newWhitelist = newWhitelist.filter(v => v !== vendorCode);
+            }
           }
-          
+
           const availableVal = row['Наявність на Мономаркеті (так/ні)'];
           if (availableVal) {
-             const isAvailable = String(availableVal).toLowerCase() === 'так' || String(availableVal).toLowerCase() === 'yes' || String(availableVal) === '1' || String(availableVal).toLowerCase() === 'true';
-             if (!isAvailable) {
-                 newAvailability[vendorCode] = false;
-             } else {
-                 newAvailability[vendorCode] = true; 
-             }
+            const isAvailable = String(availableVal).toLowerCase() === 'так' || String(availableVal).toLowerCase() === 'yes' || String(availableVal) === '1' || String(availableVal).toLowerCase() === 'true';
+            if (!isAvailable) {
+              newAvailability[vendorCode] = false;
+            } else {
+              newAvailability[vendorCode] = true;
+            }
           }
 
           if (row['Залишок на складі (шт)'] !== undefined && row['Залишок на складі (шт)'] !== '') {
@@ -562,11 +563,11 @@ export default function App() {
           }
 
           if (row['Штрихкод'] !== undefined) {
-             if (row['Штрихкод']) {
-                 newBarcodes[vendorCode] = String(row['Штрихкод']);
-             } else {
-                 delete newBarcodes[vendorCode];
-             }
+            if (row['Штрихкод']) {
+              newBarcodes[vendorCode] = String(row['Штрихкод']);
+            } else {
+              delete newBarcodes[vendorCode];
+            }
           }
         });
 
@@ -608,7 +609,7 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#2563eb', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1.05rem', boxShadow: '0 2px 4px rgba(37, 99, 235, 0.3)' }}>
               ⚡
-            </div> 
+            </div>
             <span style={{ fontWeight: 800, fontSize: '1.15rem', color: '#0f172a', letterSpacing: '-0.02em' }}>
               CRM PRO
             </span>
@@ -689,6 +690,9 @@ export default function App() {
           <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#94a3b8', margin: '1.25rem 0 0.5rem 0.5rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
             CONNECTORS
           </div>
+          <a className={`sidebar-item victron ${activeTab === 'victron-pricelist' ? 'active' : ''}`} onClick={() => setActiveTab('victron-pricelist')}>
+            <span style={{ fontSize: '1.05rem' }}>⚡</span> Прайс Victron
+          </a>
           <a className={`sidebar-item import ${activeTab === 'import' ? 'active' : ''}`} onClick={() => setActiveTab('import')}>
             <span style={{ fontSize: '1.05rem' }}>📥</span> Excel Import
           </a>
@@ -849,13 +853,13 @@ export default function App() {
         {/* Tab Switcher for Mono & Excel */}
         {(activeTab === 'catalog' || activeTab === 'import') && (
           <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)' }}>
-            <button 
+            <button
               onClick={() => setActiveTab('catalog')}
               style={{ padding: '0.75rem 1.5rem', background: 'none', border: 'none', borderBottom: activeTab === 'catalog' ? '2px solid #18181b' : '2px solid transparent', color: activeTab === 'catalog' ? '#18181b' : 'var(--text-main)', cursor: 'pointer', fontWeight: 600, fontSize: '1rem', transition: 'all 0.2s' }}
             >
               🐾 Каталог Мономаркет
             </button>
-            <button 
+            <button
               onClick={() => setActiveTab('import')}
               style={{ padding: '0.75rem 1.5rem', background: 'none', border: 'none', borderBottom: activeTab === 'import' ? '2px solid #059669' : '2px solid transparent', color: activeTab === 'import' ? '#059669' : 'var(--text-main)', cursor: 'pointer', fontWeight: 600, fontSize: '1rem', transition: 'all 0.2s' }}
             >
@@ -960,6 +964,11 @@ export default function App() {
               handleTriggerFeed={handleTriggerFeed}
             />
           )}
+
+          {/* 3.5 Victron Pricelist Checker Tab (Read-Only Tool) */}
+          {activeTab === 'victron-pricelist' && (
+            <VictronPricelistTab showToast={showToast} />
+          )}
         </Suspense>
 
         {/* 4. Excel Import / Export Tab */}
@@ -985,9 +994,9 @@ export default function App() {
                 <div style={{ padding: '1.5rem', background: 'rgba(16, 185, 129, 0.05)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: '0.75rem' }}>
                   <h3 style={{ marginTop: 0, marginBottom: '0.75rem', color: '#10b981' }}>2. Імпорт даних</h3>
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>Виберіть відредагований Excel файл, щоб застосувати нові налаштування.</p>
-                  <input 
-                    type="file" 
-                    accept=".xlsx, .xls" 
+                  <input
+                    type="file"
+                    accept=".xlsx, .xls"
                     onChange={handleImportExcel}
                     id="excel-upload"
                     style={{ display: 'none' }}

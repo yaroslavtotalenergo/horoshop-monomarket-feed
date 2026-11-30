@@ -162,6 +162,16 @@ body {
   color: #059669;
 }
 
+.sidebar-item.victron.active {
+  background: #0284c7 !important;
+  color: #FFFFFF !important;
+}
+
+.sidebar-item.victron:hover:not(.active) {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
 .container {
   flex: 1;
   margin-left: var(--sidebar-w);
