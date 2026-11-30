@@ -130,7 +130,6 @@ async function main() {
   const warnings = [];
   let hasAnyFatalError = false;
   const seenInCurrentRun = new Set();
-  const rawSheetsForVictron = [];
 
   // ── 3. Обробка кожної таблиці ──────────────────────────────────
   for (const sheetUrl of config.sheets) {
@@ -175,8 +174,6 @@ async function main() {
         warnings.push(msg);
         continue;
       }
-
-      rawSheetsForVictron.push({ sheetLabel, csvData });
 
       // ── 3b. Парсинг CSV ───────────────────────────────────────
       let rows;
@@ -329,13 +326,6 @@ async function main() {
   }
 
   // ── 5. Збереження результатів ─────────────────────────────────
-  try {
-    const { saveVictronSheetSnapshot } = require('./victron-sheet-extractor');
-    saveVictronSheetSnapshot(rawSheetsForVictron);
-  } catch (err) {
-    console.warn('⚠️ Помилка формування знімка Victron (B/C/J):', err.message);
-  }
-
   try {
     fs.writeFileSync('src/stock.json', JSON.stringify(stockOverrides, null, 2), 'utf8');
     fs.writeFileSync('src/availability.json', JSON.stringify(availabilityOverrides, null, 2), 'utf8');

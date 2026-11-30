@@ -1,14 +1,16 @@
-import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
-import { REPO_OWNER, REPO_NAME } from '../utils/helpers';
+import { useState, useMemo, useRef } from 'react';
 import { parseVictronPdf, normalizeSku } from '../utils/victronPdfParser';
 import {
   parseUserVictronExcel,
-  parseWarehouseVictronSnapshot,
+  parseWarehouseCsvForVictron,
+  fetchVictronGoogleSheetLive,
   compareVictronPricelist,
   computeStats,
   exportComparisonToExcel,
   STATUS
 } from '../utils/victronPricelistComparer';
+
+const SHEET_URL_STORAGE_KEY = 'victron_sheet_url';
 
 function statusBadgeStyle(status) {
   switch (status) {
@@ -31,18 +33,17 @@ function statusBadgeStyle(status) {
   }
 }
 
-export default function VictronPricelistTab({ api, token, showToast }) {
+export default function VictronPricelistTab({ showToast }) {
+  const [sheetUrl, setSheetUrl] = useState(() => localStorage.getItem(SHEET_URL_STORAGE_KEY) || '');
+  const [sheetUrlDraft, setSheetUrlDraft] = useState(() => localStorage.getItem(SHEET_URL_STORAGE_KEY) || '');
+  const [editingSheetUrl, setEditingSheetUrl] = useState(() => !localStorage.getItem(SHEET_URL_STORAGE_KEY));
+
   const [excelBuffer, setExcelBuffer] = useState(null);
   const [excelFileName, setExcelFileName] = useState('');
-  const [parsedExcel, setParsedExcel] = useState(null);
-  const [excelLoading, setExcelLoading] = useState(false);
+  const [parsedSource, setParsedSource] = useState(null);
+  const [sourceLoading, setSourceLoading] = useState(false);
   const [colOverrides, setColOverrides] = useState(null);
   const [showColMapper, setShowColMapper] = useState(false);
-
-  const [warehouseLoading, setWarehouseLoading] = useState(false);
-  const [warehouseSyncing, setWarehouseSyncing] = useState(false);
-  const [warehouseMissing, setWarehouseMissing] = useState(false);
-  const [warehouseSnapshotCache, setWarehouseSnapshotCache] = useState(null);
 
   const [pdfFileName, setPdfFileName] = useState('');
   const [parsedPdf, setParsedPdf] = useState(null);
@@ -67,112 +68,73 @@ export default function VictronPricelistTab({ api, token, showToast }) {
   const excelInputRef = useRef(null);
   const pdfInputRef = useRef(null);
 
-  const loadWarehouseSource = useCallback(async (silent = false) => {
-    setWarehouseLoading(true);
-    setWarehouseMissing(false);
+  const applyParsedSheetData = (parsed) => {
+    setParsedSource(parsed);
+    setExcelBuffer(null);
+    setExcelFileName('Google Таблиця (B / C / J)');
+    setUnlinkedRowIds(new Set());
+    setExcludedRowIds(new Set());
+    if (parsed.prevQuarter && !prevQuarter) {
+      setPrevQuarter(parsed.prevQuarter);
+    }
+    if (parsed.pricesFoundCount === 0) {
+      setShowColMapper(true);
+    }
+  };
+
+  const handleSaveSheetUrl = () => {
+    const trimmed = sheetUrlDraft.trim();
+    if (!trimmed) {
+      localStorage.removeItem(SHEET_URL_STORAGE_KEY);
+      setSheetUrl('');
+      setEditingSheetUrl(true);
+      return;
+    }
+    localStorage.setItem(SHEET_URL_STORAGE_KEY, trimmed);
+    setSheetUrl(trimmed);
+    setEditingSheetUrl(false);
+    setParseError('');
+    if (showToast) {
+      showToast('✅ Посилання на Google Таблицю збережено в браузері');
+    }
+    // If user already loaded a PDF, pull the sheet immediately
+    if (parsedPdf) {
+      handlePullGoogleSheet(trimmed);
+    }
+  };
+
+  const handlePullGoogleSheet = async (urlOverride = null, overridesArg = null) => {
+    const targetUrl = (typeof urlOverride === 'string' ? urlOverride : sheetUrl).trim();
+    if (!targetUrl) {
+      setEditingSheetUrl(true);
+      setParseError('Спочатку вставте посилання на вашу Google Таблицю (склад Victron)');
+      return null;
+    }
+    setParseError('');
+    setSourceLoading(true);
     try {
-      let rawText = null;
-      if (api) {
-        const res = await api.getFile('feeds/victron-pricelist-source.json');
-        if (!res.notFound && res.content) {
-          rawText = res.content;
-        }
-      }
-      if (!rawText) {
-        const url = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/feeds/victron-pricelist-source.json?t=${Date.now()}`;
-        const resp = await fetch(url);
-        if (resp.ok) {
-          rawText = await resp.text();
-        }
-      }
-
-      if (!rawText) {
-        setWarehouseMissing(true);
-        if (!silent && showToast) {
-          showToast('⚠️ Знімок таблиці складу ще не створено — запустіть синхронізацію або виберіть Excel вручну');
-        }
-        return null;
-      }
-
-      const snapshotParsed = parseWarehouseVictronSnapshot(rawText);
-      setWarehouseSnapshotCache(snapshotParsed);
-      setParsedExcel(snapshotParsed);
-      setExcelFileName('Склад Google Sheets (B / C / J)');
-      setExcelBuffer(null);
-      setColOverrides(null);
-      setShowColMapper(false);
-      setUnlinkedRowIds(new Set());
-      setExcludedRowIds(new Set());
-
-      if (!silent && showToast) {
+      const effectiveOverrides = overridesArg !== undefined ? overridesArg : colOverrides;
+      const parsed = await fetchVictronGoogleSheetLive(targetUrl, effectiveOverrides);
+      applyParsedSheetData(parsed);
+      if (showToast) {
         showToast(
-          `📦 Підтягнуто зі складу: ${snapshotParsed.productRowCount} товарів, знайдено цін: ${snapshotParsed.pricesFoundCount}`
+          `🔄 Потягнуто з Google Таблиці: ${parsed.productRowCount} товарів, ${parsed.pricesFoundCount} цін`
         );
       }
-      return snapshotParsed;
+      return parsed;
     } catch (err) {
       console.error(err);
-      if (!silent) {
-        setParseError(`Не вдалося завантажити дані складу: ${err.message}`);
-      }
+      setParseError(`Помилка завантаження Google Таблиці: ${err.message}`);
       return null;
     } finally {
-      setWarehouseLoading(false);
-    }
-  }, [api, showToast]);
-
-  useEffect(() => {
-    loadWarehouseSource(true);
-  }, [loadWarehouseSource]);
-
-  const handleSyncFromGoogleSheet = async (e) => {
-    e.stopPropagation();
-    if (!api || !token) return;
-    setWarehouseSyncing(true);
-    setParseError('');
-    const prevUpdatedAt = warehouseSnapshotCache?.updatedAt || parsedExcel?.updatedAt || '';
-    try {
-      const triggered = await api.triggerWorkflow('update-feeds.yml', 'main');
-      if (!triggered) {
-        throw new Error('GitHub не прийняв запуск update-feeds.yml');
-      }
-      if (showToast) {
-        showToast('⏳ Запущено оновлення з Google Таблиці (зазвичай ~35–50 сек)...');
-      }
-      for (let attempt = 0; attempt < 18; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, 4000));
-        const res = await api.getFile('feeds/victron-pricelist-source.json');
-        if (!res.notFound && res.content) {
-          const next = parseWarehouseVictronSnapshot(res.content);
-          if (next.updatedAt && next.updatedAt !== prevUpdatedAt) {
-            setWarehouseSnapshotCache(next);
-            setParsedExcel(next);
-            setExcelFileName('Склад Google Sheets (B / C / J)');
-            setExcelBuffer(null);
-            setShowColMapper(false);
-            setWarehouseMissing(false);
-            setUnlinkedRowIds(new Set());
-            setExcludedRowIds(new Set());
-            if (showToast) {
-              showToast(`✅ Склад оновлено: ${next.productRowCount} товарів, ${next.pricesFoundCount} цін`);
-            }
-            return;
-          }
-        }
-      }
-      await loadWarehouseSource(false);
-    } catch (err) {
-      console.error(err);
-      setParseError(`Помилка оновлення складу: ${err.message}`);
-    } finally {
-      setWarehouseSyncing(false);
+      setSourceLoading(false);
     }
   };
 
   const handleExcelFile = async (file, forcedSheet = null, customColOverrides = null) => {
     if (!file) return;
     setParseError('');
-    setExcelLoading(true);
+    setSourceLoading(true);
     try {
       const isReRead = Boolean(excelBuffer && (forcedSheet || customColOverrides));
       const buf = isReRead ? excelBuffer : await file.arrayBuffer();
@@ -183,7 +145,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
       });
       setExcelBuffer(buf);
       setExcelFileName(file.name);
-      setParsedExcel(parsed);
+      setParsedSource(parsed);
       setColOverrides(nextOverrides);
       if (parsed.pricesFoundCount === 0) {
         setShowColMapper(true);
@@ -214,7 +176,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
       console.error(err);
       setParseError(`Помилка читання Excel: ${err.message}`);
     } finally {
-      setExcelLoading(false);
+      setSourceLoading(false);
     }
   };
 
@@ -224,25 +186,54 @@ export default function VictronPricelistTab({ api, token, showToast }) {
   };
 
   const handleColOverrideChange = async (field, val) => {
-    if (!excelBuffer || !excelFileName || !parsedExcel) return;
+    if (!parsedSource) return;
     const numVal = Number(val);
     const next = {
-      name: parsedExcel.detectedCols?.name ?? -1,
-      oldSku: parsedExcel.detectedCols?.oldSku ?? -1,
-      oldPrice: parsedExcel.detectedCols?.oldPrice ?? -1,
+      name: parsedSource.detectedCols?.name ?? -1,
+      oldSku: parsedSource.detectedCols?.oldSku ?? -1,
+      oldPrice: parsedSource.detectedCols?.oldPrice ?? -1,
       ...colOverrides,
       [field]: Number.isFinite(numVal) ? numVal : -1
     };
-    await handleExcelFile({ name: excelFileName }, parsedExcel.activeSheetName, next);
+    setColOverrides(next);
+
+    if (parsedSource.sourceType === 'google_sheet_live' && parsedSource.rawCsvText) {
+      const reparsed = parseWarehouseCsvForVictron(parsedSource.rawCsvText, next);
+      applyParsedSheetData(reparsed);
+      return;
+    }
+
+    if (excelBuffer && excelFileName) {
+      await handleExcelFile({ name: excelFileName }, parsedSource.activeSheetName, next);
+    }
   };
 
   const handlePdfFile = async (file) => {
     if (!file) return;
     setParseError('');
     setPdfLoading(true);
+    const shouldPullSheet = Boolean(sheetUrl) && parsedSource?.sourceType !== 'excel_file';
+    if (shouldPullSheet) {
+      setSourceLoading(true);
+    }
+
     try {
-      const buf = await file.arrayBuffer();
-      const parsed = await parseVictronPdf(buf);
+      const pdfPromise = (async () => {
+        const buf = await file.arrayBuffer();
+        return parseVictronPdf(buf);
+      })();
+
+      const sheetPromise = shouldPullSheet
+        ? fetchVictronGoogleSheetLive(sheetUrl, colOverrides)
+        : Promise.resolve(null);
+
+      const [pdfRes, sheetRes] = await Promise.allSettled([pdfPromise, sheetPromise]);
+
+      if (pdfRes.status === 'rejected') {
+        throw pdfRes.reason;
+      }
+
+      const parsed = pdfRes.value;
       setPdfFileName(file.name);
       setParsedPdf(parsed);
       setUnlinkedRowIds(new Set());
@@ -252,19 +243,30 @@ export default function VictronPricelistTab({ api, token, showToast }) {
         setNewQuarter(parsed.quarterLabel);
       }
 
-      if (parsedExcel?.layoutType === 'comparison' && parsedExcel.currQuarter && parsed.quarterLabel) {
-        if (parsedExcel.currQuarter !== parsed.quarterLabel) {
+      let activeSheetParsed = parsedSource;
+      if (shouldPullSheet) {
+        if (sheetRes.status === 'fulfilled' && sheetRes.value) {
+          activeSheetParsed = sheetRes.value;
+          applyParsedSheetData(activeSheetParsed);
+        } else if (sheetRes.status === 'rejected') {
+          setParseError(`PDF прочитано, але Google Таблицю не вдалося завантажити: ${sheetRes.reason?.message}`);
+        }
+      } else if (activeSheetParsed?.layoutType === 'comparison' && activeSheetParsed.currQuarter && parsed.quarterLabel) {
+        if (activeSheetParsed.currQuarter !== parsed.quarterLabel) {
           setBaselineMode('roll_forward');
-          setPrevQuarter(parsedExcel.currQuarter);
+          setPrevQuarter(activeSheetParsed.currQuarter);
         } else {
           setBaselineMode('site_columns');
-          if (parsedExcel.prevQuarter) setPrevQuarter(parsedExcel.prevQuarter);
+          if (activeSheetParsed.prevQuarter) setPrevQuarter(activeSheetParsed.prevQuarter);
         }
       }
 
       if (showToast) {
+        const sheetMsg = activeSheetParsed
+          ? ` + таблиця (${activeSheetParsed.productRowCount} поз.)`
+          : '';
         showToast(
-          `📄 PDF прочитано (${parsed.quarterLabel || 'Victron'}): ${parsed.mainItems.length} позицій, пропущено ${parsed.excluded120VItems.length} шт. 120V`
+          `📄 PDF прочитано (${parsed.quarterLabel || 'Victron'}): ${parsed.mainItems.length} позицій${sheetMsg}`
         );
       }
     } catch (err) {
@@ -272,20 +274,20 @@ export default function VictronPricelistTab({ api, token, showToast }) {
       setParseError(`Помилка читання PDF: ${err.message}`);
     } finally {
       setPdfLoading(false);
+      setSourceLoading(false);
     }
   };
 
   const rawComparison = useMemo(() => {
-    if (!parsedExcel || !parsedPdf) return null;
-    return compareVictronPricelist(parsedExcel, parsedPdf, {
+    if (!parsedSource || !parsedPdf) return null;
+    return compareVictronPricelist(parsedSource, parsedPdf, {
       baselineMode,
       newItemsFilter,
       putPdfNameOnNewItems,
       vatPercent
     });
-  }, [parsedExcel, parsedPdf, baselineMode, newItemsFilter, putPdfNameOnNewItems, vatPercent]);
+  }, [parsedSource, parsedPdf, baselineMode, newItemsFilter, putPdfNameOnNewItems, vatPercent]);
 
-  // Apply interactive user overrides (unlink false fuzzy match / exclude unwanted new items)
   const effectiveResult = useMemo(() => {
     if (!rawComparison) return null;
     const adjustedRows = rawComparison.rows.map(row => {
@@ -324,7 +326,6 @@ export default function VictronPricelistTab({ api, token, showToast }) {
     return effectiveResult.rows.filter(r => {
       if (r.kind === 'blank') return false;
       if (r.kind === 'section') {
-        // When filtering or searching, hide section headers to focus on matching products
         return statusFilter === 'all' && !q;
       }
 
@@ -414,7 +415,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
               <span>⚡</span> Перевірка прайс-листа Victron Energy
             </h1>
             <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>
-              Автоматичне звіряння вашої таблиці товарів Excel із квартальним PDF прайсом виробника (ціни EUR, зміна артикулів, нові та зняті позиції, фільтр 120V / Appendix).
+              Завантажте квартальний PDF від Victron — дані з вашої Google Таблиці (колонки <strong>B</strong> Назва, <strong>C</strong> Артикул, <strong>J</strong> Ціна) підтягнуться миттєво автоматично, без жодних фонових запитів.
             </p>
           </div>
           <div style={{
@@ -427,7 +428,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
             fontWeight: 600,
             maxWidth: '340px'
           }}>
-            🔒 Автономний режим: читає лише завантажені файли. Жодних змін на Хорошопі чи у фідах не вносить.
+            🔒 Автономний режим: читає лише при завантаженні PDF. Жодних змін на Хорошопі чи GitHub не робить.
           </div>
         </div>
       </div>
@@ -446,311 +447,9 @@ export default function VictronPricelistTab({ api, token, showToast }) {
         </div>
       )}
 
-      {/* Upload Cards */}
+      {/* Two Main Panels: 1) PDF Upload (Triggers live fetch), 2) Google Sheet Link / Live Status */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))', gap: '1rem' }}>
-        {/* Card 1: Excel Upload */}
-        <div
-          className="glass-panel"
-          onClick={() => excelInputRef.current?.click()}
-          onDragOver={e => { e.preventDefault(); setDragTarget('excel'); }}
-          onDragLeave={() => setDragTarget('')}
-          onDrop={e => {
-            e.preventDefault();
-            setDragTarget('');
-            const f = e.dataTransfer.files?.[0];
-            if (f) handleExcelFile(f);
-          }}
-          style={{
-            padding: '1.35rem',
-            cursor: 'pointer',
-            border: dragTarget === 'excel'
-              ? '2px dashed #0284c7'
-              : parsedExcel
-                ? '1.5px solid #86efac'
-                : '2px dashed #cbd5e1',
-            background: dragTarget === 'excel' ? '#f0f9ff' : '#ffffff',
-            transition: 'all 0.15s ease'
-          }}
-        >
-          <input
-            ref={excelInputRef}
-            type="file"
-            accept=".xlsx,.xls"
-            style={{ display: 'none' }}
-            onChange={e => {
-              const f = e.target.files?.[0];
-              if (f) handleExcelFile(f);
-              e.target.value = '';
-            }}
-          />
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-            <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>📊 1. Товари зі складу / Excel</span>
-            {(excelLoading || warehouseLoading || warehouseSyncing) && (
-              <span style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>
-                {warehouseSyncing ? 'Синхронізація з Google...' : warehouseLoading ? 'Підтягування зі складу...' : 'Читання...'}
-              </span>
-            )}
-          </div>
-          {parsedExcel ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.85rem' }}>
-              <div style={{ fontWeight: 600, color: '#166534' }}>
-                {parsedExcel.sourceType === 'warehouse_sheet'
-                  ? '✅ Автоматично зі складу Google Sheets (B: Назва, C: Артикул, J: Ціна)'
-                  : `✅ ${excelFileName}`}
-              </div>
-              <div style={{ color: '#475569' }}>
-                Товарів знайдено: <strong>{parsedExcel.productRowCount}</strong> • Цін знайдено:{' '}
-                <strong style={{ color: parsedExcel.pricesFoundCount === 0 ? '#b91c1c' : '#166534' }}>
-                  {parsedExcel.pricesFoundCount}
-                </strong>
-                {parsedExcel.sourceType === 'warehouse_sheet' && parsedExcel.headers?.price ? (
-                  <span> • Колонка J: <strong>{parsedExcel.headers.price}</strong></span>
-                ) : (
-                  <span> • Формат: <strong>{parsedExcel.layoutType === 'comparison' ? 'Порівняльна таблиця' : 'Звичайний прайс'}</strong></span>
-                )}
-              </div>
-              {parsedExcel.sourceType === 'warehouse_sheet' && parsedExcel.updatedAt && (
-                <div style={{ fontSize: '0.77rem', color: '#64748b' }}>
-                  Знімок складу від: <strong>{new Date(parsedExcel.updatedAt).toLocaleString('uk-UA')}</strong>
-                </div>
-              )}
-              {parsedExcel.sourceType === 'warehouse_sheet' && (
-                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.2rem' }}>
-                  <button
-                    type="button"
-                    disabled={warehouseLoading || warehouseSyncing}
-                    onClick={() => loadWarehouseSource(false)}
-                    style={{
-                      padding: '0.28rem 0.65rem',
-                      fontSize: '0.76rem',
-                      fontWeight: 600,
-                      borderRadius: '6px',
-                      border: '1px solid #bae6fd',
-                      background: '#f0f9ff',
-                      color: '#0369a1',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    🔄 Підтягнути свіжий знімок
-                  </button>
-                  {api && token && (
-                    <button
-                      type="button"
-                      disabled={warehouseSyncing}
-                      onClick={handleSyncFromGoogleSheet}
-                      style={{
-                        padding: '0.28rem 0.65rem',
-                        fontSize: '0.76rem',
-                        fontWeight: 600,
-                        borderRadius: '6px',
-                        border: '1px solid #cbd5e1',
-                        background: '#ffffff',
-                        color: '#334155',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {warehouseSyncing ? '⏳ Оновлюється...' : '⚡ Оновити з Google Таблиці'}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => excelInputRef.current?.click()}
-                    style={{
-                      padding: '0.28rem 0.65rem',
-                      fontSize: '0.76rem',
-                      fontWeight: 600,
-                      borderRadius: '6px',
-                      border: '1px solid #e2e8f0',
-                      background: '#f8fafc',
-                      color: '#475569',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    📂 Завантажити інший Excel вручну
-                  </button>
-                </div>
-              )}
-              {parsedExcel.sourceType !== 'warehouse_sheet' && warehouseSnapshotCache && (
-                <div onClick={e => e.stopPropagation()} style={{ marginTop: '0.15rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setParsedExcel(warehouseSnapshotCache);
-                      setExcelFileName('Склад Google Sheets (B / C / J)');
-                      setShowColMapper(false);
-                    }}
-                    style={{
-                      padding: '0.25rem 0.6rem',
-                      fontSize: '0.75rem',
-                      fontWeight: 600,
-                      borderRadius: '6px',
-                      border: '1px solid #bae6fd',
-                      background: '#f0f9ff',
-                      color: '#0369a1',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    ↩️ Повернути авто-склад (B / C / J)
-                  </button>
-                </div>
-              )}
-              {parsedExcel.availableColumns?.length > 0 && (
-                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.15rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                      Колонки: Назва <strong>{parsedExcel.availableColumns.find(c => c.index === parsedExcel.detectedCols?.name)?.letter || '—'}</strong> •{' '}
-                      Артикул <strong>{parsedExcel.availableColumns.find(c => c.index === parsedExcel.detectedCols?.oldSku)?.letter || '—'}</strong> •{' '}
-                      Ціна <strong>{parsedExcel.availableColumns.find(c => c.index === parsedExcel.detectedCols?.oldPrice)?.letter || '—'}</strong>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowColMapper(v => !v)}
-                      style={{
-                        padding: '0.2rem 0.55rem',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        borderRadius: '6px',
-                        border: '1px solid #cbd5e1',
-                        background: '#f8fafc',
-                        color: '#334155',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {showColMapper ? '▲ Сховати колонки' : '⚙️ Налаштувати колонки'}
-                    </button>
-                  </div>
-
-                  {showColMapper && (
-                    <div style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-                      gap: '0.5rem',
-                      padding: '0.65rem',
-                      background: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '8px'
-                    }}>
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Назва</label>
-                        <select
-                          className="input-field"
-                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
-                          value={parsedExcel.detectedCols?.name ?? -1}
-                          onChange={e => handleColOverrideChange('name', e.target.value)}
-                        >
-                          <option value={-1}>— Не вибрано —</option>
-                          {parsedExcel.availableColumns.map(col => (
-                            <option key={col.index} value={col.index}>
-                              {col.letter}: {col.headerLabel}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Артикул зараз</label>
-                        <select
-                          className="input-field"
-                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
-                          value={parsedExcel.detectedCols?.oldSku ?? -1}
-                          onChange={e => handleColOverrideChange('oldSku', e.target.value)}
-                        >
-                          <option value={-1}>— Не вибрано —</option>
-                          {parsedExcel.availableColumns.map(col => (
-                            <option key={col.index} value={col.index}>
-                              {col.letter}: {col.headerLabel}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Ціна зараз (з ПДВ, €)</label>
-                        <select
-                          className="input-field"
-                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
-                          value={parsedExcel.detectedCols?.oldPrice ?? -1}
-                          onChange={e => handleColOverrideChange('oldPrice', e.target.value)}
-                        >
-                          <option value={-1}>— Немає / Не вибрано —</option>
-                          {parsedExcel.availableColumns.map(col => (
-                            <option key={col.index} value={col.index}>
-                              {col.letter}: {col.headerLabel} ({col.numericCount} чис.)
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-              {parsedExcel.pricesFoundCount === 0 && (
-                <div onClick={e => e.stopPropagation()} style={{
-                  padding: '0.5rem 0.7rem',
-                  background: '#fffbeb',
-                  border: '1px solid #fde68a',
-                  borderRadius: '8px',
-                  color: '#92400e',
-                  fontSize: '0.78rem',
-                  fontWeight: 600
-                }}>
-                  ⚠️ У вибраній колонці цін не знайдено числових значень (тому в звіті буде «—»). Виберіть правильну колонку «Ціна зараз» вище.
-                </div>
-              )}
-              {parsedExcel.sheetNames.length > 1 && (
-                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.25rem' }}>
-                  <span style={{ color: '#64748b' }}>Аркуш:</span>
-                  <select
-                    className="input-field"
-                    style={{ width: 'auto', padding: '0.25rem 0.5rem', fontSize: '0.8rem' }}
-                    value={parsedExcel.activeSheetName}
-                    onChange={e => handleSheetChange(e.target.value)}
-                  >
-                    {parsedExcel.sheetNames.map(name => (
-                      <option key={name} value={name}>{name}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
-              {parsedExcel.sourceType !== 'warehouse_sheet' && (
-                <div style={{ fontSize: '0.78rem', color: '#0284c7', marginTop: '0.2rem' }}>Натисніть або перетягніть інший Excel для заміни</div>
-              )}
-            </div>
-          ) : (
-            <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <div>
-                {warehouseLoading
-                  ? '⏳ Завантаження даних Victron зі складу Google Sheets (колонки B, C, J)...'
-                  : warehouseMissing
-                    ? 'Знімок складу ще не згенеровано. Натисніть кнопку нижче, щоб підтягнути з Google Таблиці, або перетягніть Excel-файл вручну.'
-                    : 'Дані складу завантажуються автоматично. Або перетягніть свій .xlsx / .xls файл сюди.'}
-              </div>
-              {!warehouseLoading && (
-                <div onClick={e => e.stopPropagation()} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    onClick={() => loadWarehouseSource(false)}
-                    className="btn"
-                    style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}
-                  >
-                    🔄 Підтягнути зі складу
-                  </button>
-                  {api && token && (
-                    <button
-                      type="button"
-                      disabled={warehouseSyncing}
-                      onClick={handleSyncFromGoogleSheet}
-                      className="btn"
-                      style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', background: '#0f172a' }}
-                    >
-                      {warehouseSyncing ? '⏳ Синхронізація...' : '⚡ Запустити збір з Google Таблиці'}
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Card 2: PDF Upload */}
+        {/* Card 1: PDF Upload */}
         <div
           className="glass-panel"
           onClick={() => pdfInputRef.current?.click()}
@@ -769,7 +468,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
               ? '2px dashed #0284c7'
               : parsedPdf
                 ? '1.5px solid #86efac'
-                : '2px dashed #cbd5e1',
+                : '2px dashed #0284c7',
             background: dragTarget === 'pdf' ? '#f0f9ff' : '#ffffff',
             transition: 'all 0.15s ease'
           }}
@@ -786,7 +485,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
             }}
           />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-            <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>📄 2. Офіційний PDF прайс Victron</span>
+            <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>📄 1. Завантажте PDF прайс Victron</span>
             {pdfLoading && <span style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>Парсинг PDF...</span>}
           </div>
           {parsedPdf ? (
@@ -800,11 +499,339 @@ export default function VictronPricelistTab({ api, token, showToast }) {
                 Із ★ новинками: <strong>{parsedPdf.mainItems.filter(i => i.isNewStar && !i.isRegionalTwin).length}</strong> •{' '}
                 Оминуто 120V: <strong>{parsedPdf.excluded120VItems.length}</strong> • Appendix: <strong>{parsedPdf.appendixItemsBySku.size}</strong>
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#0284c7', marginTop: '0.1rem' }}>Натисніть або перетягніть інший PDF для заміни</div>
+              <div style={{ fontSize: '0.78rem', color: '#0284c7', marginTop: '0.1rem' }}>Натисніть або перетягніть інший PDF для нової звірки</div>
             </div>
           ) : (
             <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5 }}>
-              Перетягніть квартальний <strong>Pricelist_..._EUR_C.pdf</strong> сюди або натисніть для вибору. Розділи 120V та Appendix виключаються автоматично (120/240V зберігається).
+              Перетягніть квартальний <strong>Pricelist_..._EUR_C.pdf</strong> сюди або натисніть. Одразу після вибору PDF автоматично підтягнеться таблиця з Google Sheets (120V та Appendix оминаються, 120/240V зберігається).
+            </div>
+          )}
+        </div>
+
+        {/* Card 2: Direct Google Sheets (B/C/J) or Optional Local Excel */}
+        <div
+          className="glass-panel"
+          onDragOver={e => { e.preventDefault(); setDragTarget('excel'); }}
+          onDragLeave={() => setDragTarget('')}
+          onDrop={e => {
+            e.preventDefault();
+            setDragTarget('');
+            const f = e.dataTransfer.files?.[0];
+            if (f) handleExcelFile(f);
+          }}
+          style={{
+            padding: '1.35rem',
+            border: dragTarget === 'excel'
+              ? '2px dashed #0284c7'
+              : parsedSource
+                ? '1.5px solid #86efac'
+                : '1px solid var(--border-color)',
+            background: dragTarget === 'excel' ? '#f0f9ff' : '#ffffff',
+            transition: 'all 0.15s ease',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.55rem'
+          }}
+        >
+          <input
+            ref={excelInputRef}
+            type="file"
+            accept=".xlsx,.xls"
+            style={{ display: 'none' }}
+            onChange={e => {
+              const f = e.target.files?.[0];
+              if (f) handleExcelFile(f);
+              e.target.value = '';
+            }}
+          />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+            <span style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a' }}>📊 2. Ваша таблиця (B / C / J)</span>
+            {sourceLoading && <span style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>Тягнемо таблицю...</span>}
+          </div>
+
+          {editingSheetUrl || !sheetUrl ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.4 }}>
+                Вставте посилання на вкладку Google Таблиці (колонки <strong>B</strong> — Назва, <strong>C</strong> — Артикул, <strong>J</strong> — Ціна). Зберігається лише у вашому браузері:
+              </div>
+              <div style={{ display: 'flex', gap: '0.45rem' }}>
+                <input
+                  type="text"
+                  className="input-field"
+                  style={{ fontSize: '0.8rem', padding: '0.45rem 0.65rem' }}
+                  placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=..."
+                  value={sheetUrlDraft}
+                  onChange={e => setSheetUrlDraft(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn success"
+                  style={{ padding: '0.45rem 0.85rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+                  onClick={handleSaveSheetUrl}
+                >
+                  💾 Зберегти
+                </button>
+                {sheetUrl && (
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '0.45rem 0.7rem', fontSize: '0.8rem', background: '#f1f5f9', color: '#334155' }}
+                    onClick={() => {
+                      setSheetUrlDraft(sheetUrl);
+                      setEditingSheetUrl(false);
+                    }}
+                  >
+                    Скасувати
+                  </button>
+                )}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: '#64748b', marginTop: '0.15rem' }}>
+                Або можете просто перетягнути сюди локальний <code>.xlsx</code>{' '}
+                <button
+                  type="button"
+                  onClick={() => excelInputRef.current?.click()}
+                  style={{ border: 'none', background: 'none', color: '#0284c7', cursor: 'pointer', padding: 0, textDecoration: 'underline', fontSize: 'inherit' }}
+                >
+                  вибрати файл
+                </button>
+              </div>
+            </div>
+          ) : parsedSource ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.85rem' }}>
+              <div style={{ fontWeight: 600, color: '#166534' }}>
+                {parsedSource.sourceType === 'google_sheet_live'
+                  ? '✅ Підтягнуто прямо з Google Таблиці (B / C / J)'
+                  : `✅ Локальний файл: ${excelFileName}`}
+              </div>
+              <div style={{ color: '#475569' }}>
+                Товарів: <strong>{parsedSource.productRowCount}</strong> • Цін:{' '}
+                <strong style={{ color: parsedSource.pricesFoundCount === 0 ? '#b91c1c' : '#166534' }}>
+                  {parsedSource.pricesFoundCount}
+                </strong>
+                {parsedSource.headers?.price ? (
+                  <span> • Колонка ціни: <strong>{parsedSource.headers.price}</strong></span>
+                ) : null}
+                {parsedSource.fetchedAt && (
+                  <span style={{ color: '#64748b' }}> • о {new Date(parsedSource.fetchedAt).toLocaleTimeString('uk-UA')}</span>
+                )}
+              </div>
+
+              {parsedSource.availableColumns?.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+                    <button
+                      type="button"
+                      disabled={sourceLoading}
+                      onClick={() => handlePullGoogleSheet()}
+                      style={{
+                        padding: '0.32rem 0.7rem',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        borderRadius: '7px',
+                        border: '1px solid #0284c7',
+                        background: '#e0f2fe',
+                        color: '#0369a1',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {sourceLoading ? '⏳ Оновлюємо...' : '🔄 Потягнути ще раз'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowColMapper(v => !v)}
+                      style={{
+                        padding: '0.32rem 0.6rem',
+                        fontSize: '0.76rem',
+                        fontWeight: 600,
+                        borderRadius: '7px',
+                        border: '1px solid #cbd5e1',
+                        background: '#f8fafc',
+                        color: '#334155',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {showColMapper ? '▲ Сховати колонки' : '⚙️ Колонки'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSheetUrlDraft(sheetUrl);
+                        setEditingSheetUrl(true);
+                      }}
+                      style={{
+                        padding: '0.32rem 0.6rem',
+                        fontSize: '0.76rem',
+                        fontWeight: 600,
+                        borderRadius: '7px',
+                        border: '1px solid #e2e8f0',
+                        background: '#ffffff',
+                        color: '#475569',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      🔗 Посилання
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => excelInputRef.current?.click()}
+                      style={{
+                        padding: '0.32rem 0.6rem',
+                        fontSize: '0.76rem',
+                        fontWeight: 600,
+                        borderRadius: '7px',
+                        border: '1px solid #e2e8f0',
+                        background: '#ffffff',
+                        color: '#475569',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      📂 Свій Excel
+                    </button>
+                  </div>
+
+                  {showColMapper && (
+                    <div style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))',
+                      gap: '0.5rem',
+                      padding: '0.6rem',
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
+                      borderRadius: '8px'
+                    }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Назва</label>
+                        <select
+                          className="input-field"
+                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
+                          value={parsedSource.detectedCols?.name ?? -1}
+                          onChange={e => handleColOverrideChange('name', e.target.value)}
+                        >
+                          {parsedSource.availableColumns.map(col => (
+                            <option key={col.index} value={col.index}>{col.letter}: {col.headerLabel}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Артикул</label>
+                        <select
+                          className="input-field"
+                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
+                          value={parsedSource.detectedCols?.oldSku ?? -1}
+                          onChange={e => handleColOverrideChange('oldSku', e.target.value)}
+                        >
+                          {parsedSource.availableColumns.map(col => (
+                            <option key={col.index} value={col.index}>{col.letter}: {col.headerLabel}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '0.2rem' }}>Ціна зараз (з ПДВ)</label>
+                        <select
+                          className="input-field"
+                          style={{ padding: '0.25rem 0.4rem', fontSize: '0.78rem' }}
+                          value={parsedSource.detectedCols?.oldPrice ?? -1}
+                          onChange={e => handleColOverrideChange('oldPrice', e.target.value)}
+                        >
+                          {parsedSource.availableColumns.map(col => (
+                            <option key={col.index} value={col.index}>{col.letter}: {col.headerLabel} ({col.numericCount} чис.)</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {parsedSource.pricesFoundCount === 0 && (
+                <div style={{
+                  padding: '0.5rem 0.7rem',
+                  background: '#fffbeb',
+                  border: '1px solid #fde68a',
+                  borderRadius: '8px',
+                  color: '#92400e',
+                  fontSize: '0.78rem',
+                  fontWeight: 600
+                }}>
+                  ⚠️ У вибраній колонці цін не знайдено числових значень (тому в звіті буде «—»). Перевірте колонку через «⚙️ Колонки».
+                </div>
+              )}
+
+              {parsedSource.sheetNames?.length > 1 && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span style={{ color: '#64748b' }}>Аркуш:</span>
+                  <select
+                    className="input-field"
+                    style={{ width: 'auto', padding: '0.25rem 0.5rem', fontSize: '0.8rem' }}
+                    value={parsedSource.activeSheetName}
+                    onChange={e => handleSheetChange(e.target.value)}
+                  >
+                    {parsedSource.sheetNames.map(name => (
+                      <option key={name} value={name}>{name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.84rem', color: '#475569' }}>
+              <div>
+                Посилання на Google Таблицю збережено ✅. Щойно ви завантажите PDF зліва, таблиця підтягнеться автоматично (фонових запитів немає).
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                <button
+                  type="button"
+                  disabled={sourceLoading}
+                  onClick={() => handlePullGoogleSheet()}
+                  style={{
+                    padding: '0.32rem 0.7rem',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    borderRadius: '7px',
+                    border: '1px solid #0284c7',
+                    background: '#e0f2fe',
+                    color: '#0369a1',
+                    cursor: 'pointer'
+                  }}
+                >
+                  🔄 Потягнути зараз
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSheetUrlDraft(sheetUrl);
+                    setEditingSheetUrl(true);
+                  }}
+                  style={{
+                    padding: '0.32rem 0.6rem',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    borderRadius: '7px',
+                    border: '1px solid #cbd5e1',
+                    background: '#f8fafc',
+                    color: '#334155',
+                    cursor: 'pointer'
+                  }}
+                >
+                  🔗 Змінити посилання
+                </button>
+                <button
+                  type="button"
+                  onClick={() => excelInputRef.current?.click()}
+                  style={{
+                    padding: '0.32rem 0.6rem',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    borderRadius: '7px',
+                    border: '1px solid #e2e8f0',
+                    background: '#ffffff',
+                    color: '#475569',
+                    cursor: 'pointer'
+                  }}
+                >
+                  📂 Або вибрати .xlsx вручну
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -858,7 +885,7 @@ export default function VictronPricelistTab({ api, token, showToast }) {
                 />
               </div>
 
-              {parsedExcel?.layoutType === 'comparison' && (
+              {parsedSource?.layoutType === 'comparison' && (
                 <div>
                   <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#64748b', marginBottom: '0.3rem' }}>
                     База для звірки з Excel
@@ -899,14 +926,27 @@ export default function VictronPricelistTab({ api, token, showToast }) {
               </div>
             </div>
 
-            <button
-              className="btn success"
-              onClick={handleExport}
-              disabled={exporting}
-              style={{ padding: '0.7rem 1.35rem', fontWeight: 700, fontSize: '0.92rem' }}
-            >
-              {exporting ? '⏳ Формування...' : '📥 Завантажити готовий Excel (.xlsx)'}
-            </button>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+              {sheetUrl && (
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={sourceLoading}
+                  onClick={() => handlePullGoogleSheet()}
+                  style={{ background: '#0284c7', padding: '0.7rem 1rem', fontWeight: 600 }}
+                >
+                  {sourceLoading ? '⏳ Оновлюємо...' : '🔄 Потягнути ще раз'}
+                </button>
+              )}
+              <button
+                className="btn success"
+                onClick={handleExport}
+                disabled={exporting}
+                style={{ padding: '0.7rem 1.35rem', fontWeight: 700, fontSize: '0.92rem' }}
+              >
+                {exporting ? '⏳ Формування...' : '📥 Завантажити готовий Excel (.xlsx)'}
+              </button>
+            </div>
           </div>
 
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.84rem', color: '#475569', cursor: 'pointer', width: 'fit-content' }}>

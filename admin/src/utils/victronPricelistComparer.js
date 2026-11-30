@@ -445,72 +445,255 @@ export async function parseUserVictronExcel(arrayBuffer, options = null) {
   };
 }
 
+const HEADER_ARTICLE_RE = /^(?:артикул|артікул|vendor\s*code|vendor_code|sku|код\s*товару)$/i;
+const NON_VICTRON_BRAND_RE =
+  /sacred\s*sun|sucredsun|pylontech|sunlight|комплект\s+безперебійного|total\s+energo|ecoflow|jackery|deye/i;
+const NON_VICTRON_SKU_RE = /^(?:SCIFP|SLSIFP|SSIF|PYLU|SUNPOW|VE48|TMS48|TQS48|FB-L-|VESS\d)/i;
+
 /**
- * Converts `feeds/victron-pricelist-source.json` (auto-extracted from warehouse Google Sheets B/C/J)
- * into the exact parsed structure expected by `compareVictronPricelist`.
+ * Converts a Google Sheets URL into direct CSV export endpoints (no secrets committed).
  */
-export function parseWarehouseVictronSnapshot(snapshotData) {
-  const data = typeof snapshotData === 'string' ? JSON.parse(snapshotData) : snapshotData;
-  if (!data || !Array.isArray(data.rows)) {
-    throw new Error('Невірний формат знімка таблиці складу Victron');
+export function buildGoogleSheetCsvUrls(rawUrl) {
+  const input = String(rawUrl || '').trim();
+  if (!input) {
+    throw new Error('Вкажіть посилання на Google Таблицю');
+  }
+  // Already a direct export/pub CSV link without /edit
+  const idMatch = input.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (!idMatch) {
+    if (/format=csv|output=csv/i.test(input)) {
+      return [input];
+    }
+    throw new Error('Невірний формат посилання на Google Таблицю (має містити /spreadsheets/d/...)');
+  }
+  const sheetId = idMatch[1];
+  const gidMatch = input.match(/[?&#]gid=(\d+)/);
+  const gid = gidMatch ? gidMatch[1] : '0';
+
+  return [
+    `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`,
+    `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gid}`
+  ];
+}
+
+/**
+ * Pure-JS RFC-4180 CSV parser (handles quoted commas like "111,60", escaped quotes "", and CRLF).
+ */
+export function parseCsvToAoA(csvText) {
+  const text = String(csvText || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r') {
+      if (text[i + 1] === '\n') i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else if (ch === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
   }
 
-  const rows = data.rows.map((r, idx) => {
-    if (r.kind === 'product') {
-      const sku = cleanCellStr(r.sku);
-      return {
-        rowIndex: idx,
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+/**
+ * Parses live warehouse Google Sheet CSV using B=Name (1), C=SKU (2), J=Price (9).
+ */
+export function parseWarehouseCsvForVictron(csvText, colOverrides = null) {
+  const rawRows = parseCsvToAoA(csvText);
+  if (rawRows.length === 0) {
+    throw new Error('Отримано порожню таблицю з Google Sheets');
+  }
+
+  let headerIdx = -1;
+  for (let i = 0; i < Math.min(25, rawRows.length); i++) {
+    const colC = cleanCellStr((rawRows[i] || [])[2]);
+    if (HEADER_ARTICLE_RE.test(colC)) {
+      headerIdx = i;
+      break;
+    }
+  }
+
+  const cols = {
+    name: colOverrides && typeof colOverrides.name === 'number' && colOverrides.name >= 0 ? colOverrides.name : 1,
+    oldSku: colOverrides && typeof colOverrides.oldSku === 'number' && colOverrides.oldSku >= 0 ? colOverrides.oldSku : 2,
+    oldPrice: colOverrides && typeof colOverrides.oldPrice === 'number' && colOverrides.oldPrice >= 0 ? colOverrides.oldPrice : 9
+  };
+
+  const getHeader = (colIdx, fallback) => {
+    if (headerIdx < 0) return fallback;
+    const cur = cleanCellStr((rawRows[headerIdx] || [])[colIdx]);
+    if (cur) return cur;
+    if (headerIdx > 0) {
+      const prev = cleanCellStr((rawRows[headerIdx - 1] || [])[colIdx]);
+      if (prev) return prev;
+    }
+    return fallback;
+  };
+
+  const priceHeader = getHeader(cols.oldPrice, `Ціна (${colIndexToLetter(cols.oldPrice)})`);
+  const prevQuarter = looksLikeQuarterLabel(priceHeader)
+    ? priceHeader
+    : (headerIdx > 0 && looksLikeQuarterLabel((rawRows[headerIdx - 1] || [])[cols.oldPrice])
+        ? cleanCellStr(rawRows[headerIdx - 1][cols.oldPrice])
+        : '');
+
+  const headers = {
+    name: getHeader(cols.name, `Назва (${colIndexToLetter(cols.name)})`),
+    sku: getHeader(cols.oldSku, `Артикул (${colIndexToLetter(cols.oldSku)})`),
+    price: priceHeader
+  };
+
+  const availableColumns = buildAvailableColumns(rawRows, headerIdx);
+
+  const startIdx = headerIdx >= 0 ? headerIdx + 1 : 0;
+  let endIdx = rawRows.length - 1;
+  while (endIdx >= startIdx) {
+    const r = rawRows[endIdx] || [];
+    if (cleanCellStr(r[cols.name]) || cleanCellStr(r[cols.oldSku]) || cleanCellStr(r[cols.oldPrice])) break;
+    endIdx--;
+  }
+
+  const rows = [];
+  for (let i = startIdx; i <= endIdx; i++) {
+    const r = rawRows[i] || [];
+    const colA = cleanCellStr(r[0]);
+    const name = cleanCellStr(r[cols.name]);
+    const sku = cleanCellStr(r[cols.oldSku]);
+    const priceVal = parsePriceCell(r[cols.oldPrice]);
+
+    // Skip repeated column numbering helper rows (B="1", C="2")
+    if (/^\d{1,2}$/.test(name) && /^\d{1,2}$/.test(sku)) continue;
+    // Skip repeated header rows inside sheet
+    if (HEADER_ARTICLE_RE.test(sku) && /назва|найменування/i.test(name)) continue;
+    // Skip non-Victron brands & bundled kits
+    if (NON_VICTRON_BRAND_RE.test(colA) || NON_VICTRON_BRAND_RE.test(name) || NON_VICTRON_SKU_RE.test(sku)) {
+      continue;
+    }
+
+    const isVictronSku =
+      isRealSkuCell(sku, Boolean(name)) &&
+      !/^(?:html|pdf|\d{1,3})$/i.test(sku) &&
+      !HEADER_ARTICLE_RE.test(sku);
+
+    if (isVictronSku) {
+      rows.push({
+        rowIndex: i,
         kind: 'product',
-        name: cleanCellStr(r.name) || sku,
+        name: name || sku,
         oldSku: sku,
         newSku: '',
-        oldPrice: parsePriceCell(r.priceRaw),
+        oldPrice: priceVal,
         newPrice: null,
         priorStatus: ''
-      };
-    }
-    if (r.kind === 'section') {
-      return {
-        rowIndex: idx,
+      });
+    } else if (name || (sku && sku.includes('='))) {
+      rows.push({
+        rowIndex: i,
         kind: 'section',
-        name: cleanCellStr(r.name),
+        name: name || sku,
         oldSku: '',
         newSku: '',
         oldPrice: null,
         newPrice: null,
         priorStatus: ''
-      };
+      });
+    } else {
+      const prev = rows[rows.length - 1];
+      if (prev && prev.kind !== 'blank') {
+        rows.push({
+          rowIndex: i,
+          kind: 'blank',
+          name: '',
+          oldSku: '',
+          newSku: '',
+          oldPrice: null,
+          newPrice: null,
+          priorStatus: ''
+        });
+      }
     }
-    return {
-      rowIndex: idx,
-      kind: 'blank',
-      name: '',
-      oldSku: '',
-      newSku: '',
-      oldPrice: null,
-      newPrice: null,
-      priorStatus: ''
-    };
-  });
+  }
 
   const productRows = rows.filter(r => r.kind === 'product');
   return {
-    sourceType: 'warehouse_sheet',
-    updatedAt: data.updatedAt || '',
-    sourceSheetLabel: data.sourceSheetLabel || '',
-    headers: data.headers || { name: 'Назва (B)', sku: 'Артикул (C)', price: 'Ціна (J)' },
-    sheetNames: ['Склад Google Sheets (B, C, J)'],
-    activeSheetName: 'Склад Google Sheets (B, C, J)',
+    sourceType: 'google_sheet_live',
+    rawCsvText: csvText,
+    fetchedAt: new Date().toISOString(),
+    headers,
+    sheetNames: ['Google Таблиця складу (B / C / J)'],
+    activeSheetName: 'Google Таблиця складу (B / C / J)',
     layoutType: 'simple',
     colOffset: 1,
-    detectedCols: { name: 1, oldSku: 2, oldPrice: 9 },
-    availableColumns: [],
-    prevQuarter: '',
+    detectedCols: cols,
+    availableColumns,
+    prevQuarter,
     currQuarter: '',
     rows,
     productRowCount: productRows.length,
     pricesFoundCount: productRows.filter(r => r.oldPrice !== null).length
   };
+}
+
+/**
+ * Fetches live CSV directly from Google Sheets in the browser (no background cron).
+ */
+export async function fetchVictronGoogleSheetLive(rawUrl, colOverrides = null) {
+  const urls = buildGoogleSheetCsvUrls(rawUrl);
+  let lastError = null;
+
+  for (const baseUrl of urls) {
+    try {
+      const bustUrl = `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+      const res = await fetch(bustUrl, { cache: 'no-store' });
+      if (!res.ok) {
+        lastError = new Error(`HTTP ${res.status}: ${res.statusText}`);
+        continue;
+      }
+      const text = await res.text();
+      if (/^\s*<!doctype\s+html|^\s*<html/i.test(text)) {
+        throw new Error(
+          'Google Таблиця вимагає авторизації. Увімкніть доступ «Усі, хто має посилання — Читач» або перевірте посилання.'
+        );
+      }
+      return parseWarehouseCsvForVictron(text, colOverrides);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error('Не вдалося завантажити дані з Google Таблиці');
 }
 
 /**
