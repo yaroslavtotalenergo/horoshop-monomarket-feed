@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T15:04:44.277Z",
+  "updatedAt": "2026-11-30T15:33:39.977Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -149,7 +149,7 @@
     "ADA500180100",
     "ADA500140100",
     "ADA500100100",
-    "ASS030720018",
+    "ASS030720118",
     "ASS030720050",
     "ASS030710150",
     "ASS030710118",
@@ -2067,15 +2067,15 @@
       "price": 18,
       "quantity": 0
     },
-    "ASS030720018": {
+    "ASS030720118": {
       "id": 1709387551,
-      "name": "Кабель VE.Can к CAN-шине BMS типа B 1,8 м ASS030720018 Victron Energy",
+      "name": "Кабель VE.Can к CAN-шине BMS типа B 1,8 м ASS030720118 Victron Energy",
       "main_image": "https://images.prom.ua/4079095710_w200_h200_kabel-vecan-k.jpg",
       "status": "on_display",
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 18,
-      "quantity": 0
+      "quantity": null
     },
     "ASS030720050": {
       "id": 1709387477,
