@@ -395,14 +395,14 @@ export default function VictronPricelistTab({ showToast }) {
 
   const kpiCards = effectiveResult
     ? [
-        { key: 'all', label: 'Усі позиції', count: effectiveResult.stats.totalProducts, color: '#0f172a', bg: '#f8fafc' },
-        { key: 'ok', label: '✅ Без змін', count: effectiveResult.stats.ok, color: '#166534', bg: '#f0fdf4' },
-        { key: 'price_down', label: '📉 Впала ціна', count: effectiveResult.stats.priceDown, color: '#1d4ed8', bg: '#eff6ff' },
-        { key: 'price_up', label: '📈 Виросла ціна', count: effectiveResult.stats.priceUp, color: '#b45309', bg: '#fffbeb' },
-        { key: 'sku_changed', label: '🔄 Змінився артикул', count: effectiveResult.stats.skuChanged, color: '#6d28d9', bg: '#f5f3ff' },
-        { key: 'new', label: '🆕 Новий товар', count: effectiveResult.stats.newItems, color: '#0e7490', bg: '#ecfeff' },
-        { key: 'discontinued', label: '❌ Пропало з прайсу', count: effectiveResult.stats.discontinued, color: '#b91c1c', bg: '#fef2f2' }
-      ]
+      { key: 'all', label: 'Усі позиції', count: effectiveResult.stats.totalProducts, color: '#0f172a', bg: '#f8fafc' },
+      { key: 'ok', label: '✅ Без змін', count: effectiveResult.stats.ok, color: '#166534', bg: '#f0fdf4' },
+      { key: 'price_down', label: '📉 Впала ціна', count: effectiveResult.stats.priceDown, color: '#1d4ed8', bg: '#eff6ff' },
+      { key: 'price_up', label: '📈 Виросла ціна', count: effectiveResult.stats.priceUp, color: '#b45309', bg: '#fffbeb' },
+      { key: 'sku_changed', label: '🔄 Змінився артикул', count: effectiveResult.stats.skuChanged, color: '#6d28d9', bg: '#f5f3ff' },
+      { key: 'new', label: '🆕 Новий товар', count: effectiveResult.stats.newItems, color: '#0e7490', bg: '#ecfeff' },
+      { key: 'discontinued', label: '❌ Пропало з прайсу', count: effectiveResult.stats.discontinued, color: '#b91c1c', bg: '#fef2f2' }
+    ]
     : [];
 
   return (
@@ -552,7 +552,7 @@ export default function VictronPricelistTab({ showToast }) {
           {editingSheetUrl || !sheetUrl ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
               <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.4 }}>
-                Вставте посилання на вкладку Google Таблиці (колонки <strong>B</strong> — Назва, <strong>C</strong> — Артикул, <strong>J</strong> — Ціна). Зберігається лише у вашому браузері:
+                Вставте посилання на Google Таблицю (з адресного рядка <code>#gid=...</code> або звичайне <code>Поділитися</code> — вкладка Victron вибереться автоматично). Зберігається лише у вашому браузері:
               </div>
               <div style={{ display: 'flex', gap: '0.45rem' }}>
                 <input

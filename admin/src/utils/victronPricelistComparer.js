@@ -477,9 +477,9 @@ export function buildGoogleSheetCsvUrls(rawUrl) {
   }
   const sheetId = idMatch[1];
   const gidMatch = input.match(/[?&#]gid=(\d+)/);
-  const gid = gidMatch ? gidMatch[1] : '0';
+  const explicitGid = gidMatch ? gidMatch[1] : null;
 
-  return [
+  const makeTabEndpoints = (gid) => [
     {
       type: 'gviz_json',
       url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=${gid}`
@@ -493,6 +493,33 @@ export function buildGoogleSheetCsvUrls(rawUrl) {
       url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gid}`
     }
   ];
+
+  const victronTabCandidates = [
+    {
+      type: 'gviz_json',
+      url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=908303447`
+    },
+    {
+      type: 'gviz_json',
+      url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=Victron%20Energy`
+    },
+    {
+      type: 'gviz_json',
+      url: `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=Victron`
+    }
+  ];
+
+  if (!explicitGid) {
+    // Share link (?usp=sharing) has no gid: prefer Victron Energy tab first, then gid=0 fallback
+    return [...victronTabCandidates, ...makeTabEndpoints('0')];
+  }
+
+  if (explicitGid === '0') {
+    // If copied from tab 0 (often non-Victron tab), try gid=0 first, then auto-fallback to Victron tab
+    return [...makeTabEndpoints('0'), ...victronTabCandidates];
+  }
+
+  return makeTabEndpoints(explicitGid);
 }
 
 /**
@@ -789,6 +816,7 @@ export function parseWarehouseCsvForVictron(csvText, colOverrides = null) {
 export async function fetchVictronGoogleSheetLive(rawUrl, colOverrides = null) {
   const endpoints = buildGoogleSheetCsvUrls(rawUrl);
   let lastError = null;
+  let bestFallback = null;
 
   for (const ep of endpoints) {
     try {
@@ -805,10 +833,23 @@ export async function fetchVictronGoogleSheetLive(rawUrl, colOverrides = null) {
         );
       }
       const rawRows = ep.type === 'gviz_json' ? parseGvizJsonToAoA(text) : parseCsvToAoA(text);
-      return parseWarehouseRowsForVictron(rawRows, colOverrides);
+      const parsed = parseWarehouseRowsForVictron(rawRows, colOverrides);
+
+      if (!bestFallback || parsed.productRowCount > bestFallback.productRowCount) {
+        bestFallback = parsed;
+      }
+
+      // Accept as soon as we hit a genuine Victron tab (>=15 Victron products)
+      if (parsed.productRowCount >= 15) {
+        return parsed;
+      }
     } catch (err) {
       lastError = err;
     }
+  }
+
+  if (bestFallback) {
+    return bestFallback;
   }
 
   throw lastError || new Error('Не вдалося завантажити дані з Google Таблиці');
