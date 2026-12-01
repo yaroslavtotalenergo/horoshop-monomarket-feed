@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T10:33:38.224Z",
+  "updatedAt": "2026-12-01T11:04:44.084Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -2075,7 +2075,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 18,
-      "quantity": null
+      "quantity": 0
     },
     "ASS030720150": {
       "id": 1709387477,
@@ -6425,7 +6425,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 158.4,
-      "quantity": null
+      "quantity": 0
     },
     "BPC121032064R": {
       "id": 1005518473,
