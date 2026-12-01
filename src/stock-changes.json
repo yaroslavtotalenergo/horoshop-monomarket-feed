@@ -1,5 +1,17 @@
 [
   {
+    "id": "BPR065022000_1796119472116_khloe",
+    "timestamp": "2026-12-01T10:04:32.114Z",
+    "vendorCode": "BPR065022000",
+    "name": "Захист акумулятора від глибокого розряду Smart BatteryProtect 12/24V 65A Victron Energy ",
+    "category": "Компоненти акумуляторних систем > Захист акумуляторів",
+    "price": 3499,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
     "id": "BPC121313006_1796067210705_402wz",
     "timestamp": "2026-11-30T19:33:30.704Z",
     "vendorCode": "BPC121313006",

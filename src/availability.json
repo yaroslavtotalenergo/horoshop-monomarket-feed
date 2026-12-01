@@ -489,7 +489,7 @@
   "BPR000100400": true,
   "BPR000220400": true,
   "BPR048100400": false,
-  "BPR065022000": true,
+  "BPR065022000": false,
   "BPR110022000": true,
   "BPR122022000": false,
   "BPR110048000": false,
