@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T10:04:44.842Z",
+  "updatedAt": "2026-12-01T10:07:38.472Z",
   "total": 339,
   "data": [
     {
@@ -2316,11 +2316,11 @@
       "price": 6456,
       "old_price": null,
       "availability": true,
-      "stock": 4,
+      "stock": 1,
       "warehouses": [
         {
           "id": "stock01te",
-          "stock": 4
+          "stock": 1
         }
       ],
       "warranty_type": "manufacturer",
@@ -4606,7 +4606,7 @@
     },
     {
       "code": "VE482401512SS",
-      "price": 101292,
+      "price": 101066,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4624,7 +4624,7 @@
     },
     {
       "code": "VE480401512SS",
-      "price": 121270,
+      "price": 120977,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4642,7 +4642,7 @@
     },
     {
       "code": "VE480402512SS",
-      "price": 172878,
+      "price": 172507,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4660,7 +4660,7 @@
     },
     {
       "code": "VE480602512SS",
-      "price": 180203,
+      "price": 179807,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4678,7 +4678,7 @@
     },
     {
       "code": "VE48240148PT",
-      "price": 111881,
+      "price": 111636,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4696,7 +4696,7 @@
     },
     {
       "code": "VE48040148PT",
-      "price": 131859,
+      "price": 131547,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4714,7 +4714,7 @@
     },
     {
       "code": "VE48040248PT",
-      "price": 191815,
+      "price": 191412,
       "old_price": null,
       "availability": true,
       "stock": 10,
@@ -4732,7 +4732,7 @@
     },
     {
       "code": "VE48060148PT",
-      "price": 199140,
+      "price": 198712,
       "old_price": null,
       "availability": true,
       "stock": 10,
