@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T10:22:01.544Z",
+  "updatedAt": "2026-12-01T10:33:38.224Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -584,7 +584,7 @@
     "BPC121313006",
     "BPC120713006",
     "BPC240531064R",
-    "BPC121531064R",
+    "BPC121532064R",
     "BPC121032064R",
     "BPC120731064R",
     "BPC120535064R",
@@ -2075,7 +2075,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 18,
-      "quantity": 0
+      "quantity": null
     },
     "ASS030720150": {
       "id": 1709387477,
@@ -6417,7 +6417,7 @@
       "price": 128.4,
       "quantity": 1
     },
-    "BPC121531064R": {
+    "BPC121532064R": {
       "id": 1005518474,
       "name": "Зарядное устройство Victron Energy Blue Smart IP65 12/15 (12В, 15А, Bluetooth) BPC121532064R",
       "main_image": "https://images.prom.ua/5906379017_w200_h200_zaryadnoe-ustrojstvo-victron.jpg",
@@ -6425,7 +6425,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 158.4,
-      "quantity": 0
+      "quantity": null
     },
     "BPC121032064R": {
       "id": 1005518473,
