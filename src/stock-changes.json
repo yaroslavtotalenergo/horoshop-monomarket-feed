@@ -1,5 +1,29 @@
 [
   {
+    "id": "ORI121222120_1796294008441_9ou8j",
+    "timestamp": "2026-12-03T10:33:28.440Z",
+    "vendorCode": "ORI121222120",
+    "name": "Зарядний пристрій Orion-Tr Smart 12/12-18A Isolated DC-DC",
+    "category": "Перетворювачі DC-DC > З зарядом акумулятора",
+    "price": 10317,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
+    "id": "CIP138300020_1796294008441_nyi5i",
+    "timestamp": "2026-12-03T10:33:28.440Z",
+    "vendorCode": "CIP138300020",
+    "name": "Запобіжник Victron Energy MEGA-fuse 300A/80V - CIP138300020",
+    "category": "Низьковольтне обладнання > Запобіжники",
+    "price": 463,
+    "oldQty": 8,
+    "newQty": 1,
+    "diff": -7,
+    "type": "changed"
+  },
+  {
     "id": "PMP122120000_1796286807726_5yt8v",
     "timestamp": "2026-12-03T08:33:27.725Z",
     "vendorCode": "PMP122120000",
