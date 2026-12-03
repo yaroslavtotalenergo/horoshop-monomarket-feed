@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T18:33:43.501Z",
+  "updatedAt": "2026-12-03T19:04:43.260Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -5492,10 +5492,10 @@
       "name": "Инвертор Victron Energy Phoenix 24/375 VE.Direct Schuko (24В, 375ВА) чистая синусоида PIN241371210",
       "main_image": "https://images.prom.ua/1931398630_w200_h200_invertor-victron-energy.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 144,
-      "quantity": 1
+      "quantity": 0
     },
     "PIN121371200": {
       "id": 1024161199,
@@ -5532,10 +5532,10 @@
       "name": "Стабилизатор аккумулятора Battery Balancer BBA000100100 Victron Energy балансир акб 24, 36 та 48В",
       "main_image": "https://images.prom.ua/1928338902_w200_h200_stabilizator-akkumulyatora-battery.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 62.4,
-      "quantity": 1
+      "quantity": 0
     },
     "ARG080202000 (R)": {
       "id": 1021580153,
@@ -6375,7 +6375,7 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 205.2,
-      "quantity": 7
+      "quantity": 3
     },
     "BPC121713006": {
       "id": 1006376117,
