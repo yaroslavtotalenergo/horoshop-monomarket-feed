@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:33:40.192Z",
+  "updatedAt": "2026-12-03T02:04:48.219Z",
   "total": 339,
   "data": [
     {
@@ -3410,7 +3410,7 @@
     },
     {
       "code": "PYLUS5000TE",
-      "price": 59865,
+      "price": 60190,
       "old_price": null,
       "availability": true,
       "stock": 14,
@@ -3428,7 +3428,7 @@
     },
     {
       "code": "PYLUS3000CTE",
-      "price": 50655,
+      "price": 50930,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -3441,7 +3441,7 @@
     },
     {
       "code": "PYLUS2000CTE",
-      "price": 43748,
+      "price": 43985,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -3558,7 +3558,7 @@
     },
     {
       "code": "SCIFP1250",
-      "price": 9927,
+      "price": 9980,
       "old_price": null,
       "availability": true,
       "stock": 1,
@@ -3576,7 +3576,7 @@
     },
     {
       "code": "SLSIFP51100A",
-      "price": 51530,
+      "price": 51810,
       "old_price": null,
       "availability": true,
       "stock": 20,
@@ -3594,7 +3594,7 @@
     },
     {
       "code": "SCIFP48100",
-      "price": 45313,
+      "price": 45559,
       "old_price": null,
       "availability": true,
       "stock": 44,
@@ -4253,7 +4253,7 @@
     },
     {
       "code": "SCIFP12100",
-      "price": 15504,
+      "price": 15588,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -4266,7 +4266,7 @@
     },
     {
       "code": "SCIFP12150",
-      "price": 23486,
+      "price": 23613,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -4279,7 +4279,7 @@
     },
     {
       "code": "SCIFP12200",
-      "price": 30240,
+      "price": 30404,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -4292,7 +4292,7 @@
     },
     {
       "code": "SCIFP24100",
-      "price": 31161,
+      "price": 31330,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -4305,7 +4305,7 @@
     },
     {
       "code": "SCIFP24200",
-      "price": 52395,
+      "price": 52679,
       "old_price": null,
       "availability": false,
       "stock": 0,
@@ -4318,7 +4318,7 @@
     },
     {
       "code": "SCIFP1225",
-      "price": 6651,
+      "price": 6688,
       "old_price": null,
       "availability": true,
       "stock": 1,
@@ -4336,7 +4336,7 @@
     },
     {
       "code": "SLSIFP51100AH",
-      "price": 52865,
+      "price": 53152,
       "old_price": null,
       "availability": true,
       "stock": 46,
@@ -4393,7 +4393,7 @@
     },
     {
       "code": "SLSIFP51314A",
-      "price": 126269,
+      "price": 126955,
       "old_price": null,
       "availability": false,
       "stock": 0,

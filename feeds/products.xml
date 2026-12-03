@@ -8086,8 +8086,6 @@
         <param name="Інтерфейси та індикація">Дисплей</param>
         <param name="Інтерфейси та індикація">Світлодіоди (LED)</param>
         <param name="Інтерфейси та індикація">Bluetooth</param>
-        <param name="Інтерфейси та індикація">CAN</param>
-        <param name="Інтерфейси та індикація">Ethernet</param>
         <param name="Інтерфейси та індикація">Modbus TCP</param>
         <param name="Інтерфейси та індикація">Wi-Fi</param>
         <param name="Тип роз&apos;єму">IEC 62196 Type 2</param>
@@ -8129,8 +8127,6 @@
         <param name="Номінальна зарядна потужність, кВт">22</param>
         <param name="Інтерфейси та індикація">Світлодіоди (LED)</param>
         <param name="Інтерфейси та індикація">Bluetooth</param>
-        <param name="Інтерфейси та індикація">CAN</param>
-        <param name="Інтерфейси та індикація">Ethernet</param>
         <param name="Інтерфейси та індикація">Modbus TCP</param>
         <param name="Інтерфейси та індикація">Wi-Fi</param>
         <param name="Тип роз&apos;єму">IEC 62196 Type 2</param>
