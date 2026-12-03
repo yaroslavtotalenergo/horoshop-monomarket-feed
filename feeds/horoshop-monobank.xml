@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-03 10:33">
+<yml_catalog date="2026-12-03 11:04">
   <shop>
     <offers>
       <offer>
@@ -779,8 +779,8 @@
       </offer>
       <offer>
         <vendorCode>PMP482805000</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>PMP483105000</vendorCode>
@@ -3229,8 +3229,8 @@
       </offer>
       <offer>
         <vendorCode>PMP482606000</vendorCode>
-        <param name="«Покупка частями» от monobank">6</param>
-        <param name="«Покупка частинами» від monobank">Так</param>
+        <param name="«Покупка частями» от monobank">Выкл</param>
+        <param name="«Покупка частинами» від monobank"></param>
       </offer>
       <offer>
         <vendorCode>ASS070400100</vendorCode>
@@ -3554,8 +3554,8 @@
       </offer>
       <offer>
         <vendorCode>PMP482505012</vendorCode>
-        <param name="«Покупка частями» от monobank">6</param>
-        <param name="«Покупка частинами» від monobank">Так</param>
+        <param name="«Покупка частями» от monobank">Выкл</param>
+        <param name="«Покупка частинами» від monobank"></param>
       </offer>
       <offer>
         <vendorCode>ASS030130010</vendorCode>

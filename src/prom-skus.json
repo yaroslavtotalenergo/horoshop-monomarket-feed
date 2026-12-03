@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T10:33:39.945Z",
+  "updatedAt": "2026-12-03T11:04:45.504Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4042,10 +4042,10 @@
       "name": "Альтернатор – Зарядное устройство от генератора DC-DC Orion-Tr Smart 12/12-18A (220W) Isolated ORI121222120",
       "main_image": "https://images.prom.ua/2903601622_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 205.2,
-      "quantity": 1
+      "quantity": 0
     },
     "ORI242440140": {
       "id": 1348961288,

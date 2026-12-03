@@ -1,5 +1,53 @@
 [
   {
+    "id": "PMP482505012_1796295871494_pwo6f",
+    "timestamp": "2026-12-03T11:04:31.493Z",
+    "vendorCode": "PMP482505012",
+    "name": "Інвертор гібридний MultiPlus-II 48/5000/70-50 4кВт 48/220В",
+    "category": "Інвертори DC-AC > Гібридні",
+    "price": 50924,
+    "oldQty": 30,
+    "newQty": 0,
+    "diff": -30,
+    "type": "became_zero"
+  },
+  {
+    "id": "PMP482606000_1796295871494_pqwqc",
+    "timestamp": "2026-12-03T11:04:31.493Z",
+    "vendorCode": "PMP482606000",
+    "name": "Інвертор гібридний Victron MultiPlus-II 6кВт 48/6k5/100-50 GX 48/220В",
+    "category": "Інвертори DC-AC > Гібридні",
+    "price": 70110,
+    "oldQty": 22,
+    "newQty": 0,
+    "diff": -22,
+    "type": "became_zero"
+  },
+  {
+    "id": "PMP482805000_1796295871494_hcu3t",
+    "timestamp": "2026-12-03T11:04:31.493Z",
+    "vendorCode": "PMP482805000",
+    "name": "Інвертор гібридний Victron MultiPlus-II 6.4кВт 48/8000/110-100 48/220В",
+    "category": "Інвертори DC-AC > Гібридні",
+    "price": 93581,
+    "oldQty": 0,
+    "newQty": 5,
+    "diff": 5,
+    "type": "became_available"
+  },
+  {
+    "id": "PMP482506020_1796295871494_tv6hn",
+    "timestamp": "2026-12-03T11:04:31.493Z",
+    "vendorCode": "PMP482506020",
+    "name": "Інвертор Victron Energy MultiPlus-II 48/5000/70-50 GX 48/230В 5кВА/4кВт гібридний - PMP482506020",
+    "category": "Інвертори DC-AC > Гібридні",
+    "price": 62810,
+    "oldQty": 5,
+    "newQty": 0,
+    "diff": -5,
+    "type": "became_zero"
+  },
+  {
     "id": "ORI121222120_1796294008441_9ou8j",
     "timestamp": "2026-12-03T10:33:28.440Z",
     "vendorCode": "ORI121222120",

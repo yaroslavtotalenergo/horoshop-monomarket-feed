@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T10:33:42.403Z",
+  "updatedAt": "2026-12-03T11:04:47.664Z",
   "total": 339,
   "data": [
     {
@@ -1404,9 +1404,14 @@
       "code": "PMP482805000",
       "price": 93581,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 5,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 5
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -4154,14 +4159,9 @@
       "code": "PMP482606000",
       "price": 70110,
       "old_price": null,
-      "availability": true,
-      "stock": 22,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 22
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -4242,14 +4242,9 @@
       "code": "PMP482505012",
       "price": 50924,
       "old_price": null,
-      "availability": true,
-      "stock": 30,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 30
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
