@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T11:04:45.504Z",
+  "updatedAt": "2026-12-03T11:33:38.183Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -1442,10 +1442,10 @@
       "name": "Гибридный инвертор Victron Energy MultiPlus-II 48/6000/100-50 GX (48В, 6500ВА/6кВт, 100А) чистая синусоида PMP482606000",
       "main_image": "https://images.prom.ua/6969613550_w200_h200_gibridnyj-invertor-victron.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 1394.4,
-      "quantity": 22
+      "quantity": 0
     },
     "PMP482605012": {
       "id": 2850102429,
@@ -3412,10 +3412,10 @@
       "name": "Гибридный инвертор Victron Energy MultiPlus-II 48/8000/110-100 (48В, 8000ВА, 110А) чистая синусоида PMP482805000",
       "main_image": "https://images.prom.ua/7664896888_w200_h200_gibridnyj-invertor-victron.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 1861.2,
-      "quantity": 0
+      "quantity": 5
     },
     "QUA242505010": {
       "id": 1447040284,
@@ -4112,10 +4112,10 @@
       "name": "Гибридный инвертор Victron Energy MultiPlus-II 48/5000/70-50 GX (48В, 5000ВА, 70А) чистая синусоида PMP482506020",
       "main_image": "https://images.prom.ua/2890146332_w200_h200_gibridnyj-invertor-victron.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 1249.2,
-      "quantity": 5
+      "quantity": 0
     },
     "PMP242305010": {
       "id": 1344842621,
@@ -4762,10 +4762,10 @@
       "name": "Гибридный инвертор Victron Energy MultiPlus-II 48/5000/70-50 (48В, 5000ВА, 70А) чистая синусоида PMP482505012",
       "main_image": "https://images.prom.ua/1933315969_w200_h200_gibridnyj-invertor-victron.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 1012.8,
-      "quantity": 30
+      "quantity": 0
     },
     "PMP482305012": {
       "id": 1024852191,
