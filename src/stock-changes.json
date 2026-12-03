@@ -1,5 +1,77 @@
 [
   {
+    "id": "PIN241371200_1796322811215_89qm3",
+    "timestamp": "2026-12-03T18:33:31.215Z",
+    "vendorCode": "PIN241371200",
+    "name": "Інвертор Phoenix 24/375 VE.Direct Schuko* Victron Energy ",
+    "category": "",
+    "price": "",
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
+    "id": "BPC122547006_1796322811215_yvexc",
+    "timestamp": "2026-12-03T18:33:31.215Z",
+    "vendorCode": "BPC122547006",
+    "name": "Зарядний пристрій Blue Smart IP67 Charger 12/25 (1)",
+    "category": "Зарядні пристрої > Зарядні пристрої 12В",
+    "price": 9286,
+    "oldQty": 7,
+    "newQty": 3,
+    "diff": -4,
+    "type": "changed"
+  },
+  {
+    "id": "CIP134100020_1796322811215_zi6bd",
+    "timestamp": "2026-12-03T18:33:31.215Z",
+    "vendorCode": "CIP134100020",
+    "name": "Запобіжник Victron Energy MIDI-fuse 100A/58V-M6 - CIP134100020",
+    "category": "Низьковольтне обладнання > Запобіжники",
+    "price": 145,
+    "oldQty": 5,
+    "newQty": 0,
+    "diff": -5,
+    "type": "became_zero"
+  },
+  {
+    "id": "CIP000050001_1796322811215_7w48q",
+    "timestamp": "2026-12-03T18:33:31.215Z",
+    "vendorCode": "CIP000050001",
+    "name": "Тримач запобіжника Victron Energy Fuse holder for MIDI-fuse 200A - CIP000050001",
+    "category": "Низьковольтне обладнання > Запобіжники",
+    "price": 603,
+    "oldQty": 10,
+    "newQty": 8,
+    "diff": -2,
+    "type": "changed"
+  },
+  {
+    "id": "BBA000100100_1796322811215_zbp8q",
+    "timestamp": "2026-12-03T18:33:31.215Z",
+    "vendorCode": "BBA000100100",
+    "name": "Балансир батарей Victron Energy Battery Balancer",
+    "category": "Компоненти акумуляторних систем > Балансир акумуляторів",
+    "price": 3137,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
+    "id": "PIN241371210_1796322811215_lq6qt",
+    "timestamp": "2026-12-03T18:33:31.215Z",
+    "vendorCode": "PIN241371210",
+    "name": "Інвертор Phoenix 24/375 VE.Direct Schuko* Victron Energy - PIN241371210",
+    "category": "Інвертори DC-AC > Автономні",
+    "price": 7240,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
     "id": "PMP482505012_1796295871494_pwo6f",
     "timestamp": "2026-12-03T11:04:31.493Z",
     "vendorCode": "PMP482505012",
