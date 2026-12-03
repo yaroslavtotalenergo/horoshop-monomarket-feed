@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:33:40.541Z",
+  "updatedAt": "2026-12-03T09:04:49.840Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4972,10 +4972,10 @@
       "name": "Гибридный инвертор Victron Energy MultiPlus 12/1200/50-16 (12В, 1200ВА, 50А) чистая синусоида PMP122120000",
       "main_image": "https://images.prom.ua/1933313393_w200_h200_gibridnyj-invertor-victron.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 592.8,
-      "quantity": 0
+      "quantity": 2
     },
     "PMP481800000": {
       "id": 1024852168,
@@ -5002,10 +5002,10 @@
       "name": "Гибридный инвертор Victron Energy MultiPlus 12/800/35-16 (12В, 800ВА, 35А) чистая синусоида PMP121800000",
       "main_image": "https://images.prom.ua/1933313387_w200_h200_gibridnyj-invertor-victron.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 484.8,
-      "quantity": 0
+      "quantity": 2
     },
     "PMP481500000": {
       "id": 1024852165,
