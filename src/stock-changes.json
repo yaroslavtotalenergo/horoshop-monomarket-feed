@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "PMP122120000_1796286807726_5yt8v",
+    "timestamp": "2026-12-03T08:33:27.725Z",
+    "vendorCode": "PMP122120000",
+    "name": "Інвертор гібридний Victron MultiPlus 1кВт 12/1200/50-16 12/220В",
+    "category": "Інвертори DC-AC > Гібридні",
+    "price": 29806,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  },
+  {
+    "id": "PMP121800000_1796286807726_ml8sf",
+    "timestamp": "2026-12-03T08:33:27.725Z",
+    "vendorCode": "PMP121800000",
+    "name": "Інвертор гібридний Victron MultiPlus 700Вт 12/800/35-16 12/220В",
+    "category": "Інвертори DC-AC > Гібридні",
+    "price": 24376,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  }
+]

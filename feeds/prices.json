@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:04:49.125Z",
+  "updatedAt": "2026-12-03T08:33:43.275Z",
   "total": 339,
   "data": [
     {
@@ -877,9 +877,14 @@
       "code": "PMP121800000",
       "price": 24376,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 2,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 2
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -916,9 +921,14 @@
       "code": "PMP122120000",
       "price": 29806,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 2,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 2
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
