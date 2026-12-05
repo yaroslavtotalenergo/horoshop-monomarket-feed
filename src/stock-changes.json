@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "BPC121713006_1796466809171_pe4a3",
+    "timestamp": "2026-12-05T10:33:29.169Z",
+    "vendorCode": "BPC121713006",
+    "name": "Зарядний пристрій Blue Smart IP67 Charger 12/17 (1)",
+    "category": "Зарядні пристрої > Зарядні пристрої 12В",
+    "price": 7982,
+    "oldQty": 2,
+    "newQty": 0,
+    "diff": -2,
+    "type": "became_zero"
+  }
+]
