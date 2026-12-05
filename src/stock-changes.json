@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "BPC120533064R_1796510004147_y9tho",
+    "timestamp": "2026-12-05T22:33:24.146Z",
+    "vendorCode": "BPC120533064R",
+    "name": "Зарядний пристрій Blue Smart IP65s Charger 12/5 + DC connector",
+    "category": "",
+    "price": "",
+    "oldQty": 1,
+    "newQty": 2,
+    "diff": 1,
+    "type": "changed"
+  },
+  {
+    "id": "BPC120535064R_1796510004147_5p2gi",
+    "timestamp": "2026-12-05T22:33:24.146Z",
+    "vendorCode": "BPC120535064R",
+    "name": "Зарядний пристрій Blue Smart IP65s Charger 12/5 + DC connector Victron Energy - BPC120535064R",
+    "category": "Зарядні пристрої > Зарядні пристрої 12В",
+    "price": 4887,
+    "oldQty": 1,
+    "newQty": 2,
+    "diff": 1,
+    "type": "changed"
+  }
+]
