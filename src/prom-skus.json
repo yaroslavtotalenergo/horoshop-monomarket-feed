@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T10:33:39.524Z",
+  "updatedAt": "2026-12-05T10:40:57.087Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -6382,10 +6382,10 @@
       "name": "Водонепроницаемое зарядное устройство Victron Energy Blue Smart IP67 12/17 (12В, 17А, Bluetooth) BPC121713006",
       "main_image": "https://images.prom.ua/1885631098_w200_h200_vodonepronitsaemoe-zaryadnoe-ustrojstvo.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 176.4,
-      "quantity": 2
+      "quantity": 0
     },
     "BPC121313006": {
       "id": 1006376116,
