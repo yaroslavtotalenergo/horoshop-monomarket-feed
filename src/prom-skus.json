@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T12:04:40.638Z",
+  "updatedAt": "2026-12-06T12:33:36.690Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4372,10 +4372,10 @@
       "name": "Батарейный изолятор Argodiode 120-2AC 2 батареи 120A ARG120201020R Victron Energy",
       "main_image": "https://images.prom.ua/1934936826_w200_h200_batarejnyj-izolyator-argodiode.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "order",
+      "presenceTitle": "Немає в наявності",
       "price": 97.2,
-      "quantity": 1
+      "quantity": 0
     },
     "ARG100301000R": {
       "id": 1025539664,
