@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T21:04:37.596Z",
+  "updatedAt": "2026-12-07T21:33:36.134Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -3225,7 +3225,7 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 44.4,
-      "quantity": 11
+      "quantity": 12
     },
     "VBB125040010": {
       "id": 1498838108,
