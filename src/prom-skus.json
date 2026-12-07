@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T22:33:35.030Z",
+  "updatedAt": "2026-12-07T23:04:40.245Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4412,10 +4412,10 @@
       "name": "Батарейный монитор Battery Monitor BMV-712 Smart 9 - 90В BAM030712000 (R) Victron Energy",
       "main_image": "https://images.prom.ua/1934937181_w200_h200_batarejnyj-monitor-battery.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 182.4,
-      "quantity": 1
+      "quantity": 0
     },
     "BAM010702200 (R)": {
       "id": 1025506327,
@@ -4442,10 +4442,10 @@
       "name": "Батарейный монитор Battery Monitor BMV-700 9 - 90В BAM010700000 (R) Victron Energy",
       "main_image": "https://images.prom.ua/1934937161_w200_h200_batarejnyj-monitor-battery.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 127.2,
-      "quantity": 1
+      "quantity": 0
     },
     "BPR110048000": {
       "id": 1025506324,
