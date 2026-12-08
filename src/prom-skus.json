@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T15:04:42.875Z",
+  "updatedAt": "2026-12-08T15:33:36.157Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -3525,7 +3525,7 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 15.6,
-      "quantity": 3
+      "quantity": 4
     },
     "BPC900300014": {
       "id": 1435110066,
