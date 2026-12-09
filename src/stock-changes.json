@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "ARG120201020R_1796848413775_4exhx",
+    "timestamp": "2026-12-09T20:33:33.773Z",
+    "vendorCode": "ARG120201020R",
+    "name": "Ізолятор акумуляторів Argodiode 120-2AC Victron Energy ",
+    "category": "Компоненти акумуляторних систем > Ізолятори та суматори",
+    "price": 4887,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  }
+]
