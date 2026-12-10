@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:33:41.320Z",
+  "updatedAt": "2026-12-10T22:04:42.490Z",
   "total": 339,
   "data": [
     {
@@ -12,7 +12,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -25,7 +25,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -38,7 +38,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -51,7 +51,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -64,7 +64,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -77,7 +77,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -90,7 +90,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -108,7 +108,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -121,7 +121,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -139,7 +139,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -152,7 +152,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -165,7 +165,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -178,7 +178,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -196,7 +196,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -214,7 +214,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -232,7 +232,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -250,7 +250,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -268,7 +268,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -281,7 +281,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -294,7 +294,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -307,7 +307,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -320,7 +320,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -338,7 +338,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -351,7 +351,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -364,7 +364,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -377,7 +377,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -390,7 +390,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -403,7 +403,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -416,7 +416,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -429,7 +429,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -442,7 +442,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -455,7 +455,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -468,7 +468,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -481,7 +481,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -494,7 +494,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -507,7 +507,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -520,7 +520,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -533,7 +533,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -546,7 +546,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -559,7 +559,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -572,7 +572,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -585,7 +585,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -598,7 +598,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -616,7 +616,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -629,7 +629,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -642,7 +642,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -655,7 +655,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -668,7 +668,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -681,7 +681,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -694,7 +694,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -707,7 +707,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -720,7 +720,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -733,7 +733,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -746,7 +746,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -759,7 +759,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -772,7 +772,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -785,7 +785,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -798,7 +798,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -816,7 +816,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -829,7 +829,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -842,7 +842,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -855,7 +855,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -873,7 +873,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -886,7 +886,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -899,7 +899,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -917,7 +917,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -930,7 +930,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -943,7 +943,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -956,7 +956,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -969,7 +969,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -982,7 +982,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -995,7 +995,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1008,7 +1008,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1021,7 +1021,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1034,7 +1034,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1047,7 +1047,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1060,7 +1060,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1073,7 +1073,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1086,7 +1086,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1104,7 +1104,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1117,7 +1117,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1130,7 +1130,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1143,7 +1143,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1156,7 +1156,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1169,7 +1169,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1182,7 +1182,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1195,7 +1195,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1208,7 +1208,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1221,7 +1221,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1234,7 +1234,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1247,7 +1247,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1260,7 +1260,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1273,7 +1273,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1286,7 +1286,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1299,7 +1299,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1312,7 +1312,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1325,7 +1325,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1338,7 +1338,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1356,7 +1356,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1369,7 +1369,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1382,7 +1382,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1400,7 +1400,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1418,7 +1418,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1431,7 +1431,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1444,7 +1444,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1457,7 +1457,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1470,7 +1470,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1483,7 +1483,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1496,7 +1496,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1509,7 +1509,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1522,7 +1522,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1535,7 +1535,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1548,7 +1548,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1566,7 +1566,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1584,7 +1584,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1602,7 +1602,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1615,7 +1615,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1628,7 +1628,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1646,7 +1646,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1664,7 +1664,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1677,7 +1677,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1695,7 +1695,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1713,7 +1713,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1731,7 +1731,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1744,7 +1744,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1757,7 +1757,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1775,7 +1775,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1788,7 +1788,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1806,7 +1806,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1824,7 +1824,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1842,7 +1842,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1860,7 +1860,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1878,7 +1878,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1896,7 +1896,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1914,7 +1914,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1927,7 +1927,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1945,7 +1945,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1958,7 +1958,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1971,7 +1971,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1984,7 +1984,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -1997,7 +1997,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2010,7 +2010,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2023,7 +2023,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2036,7 +2036,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2054,7 +2054,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2067,7 +2067,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2080,7 +2080,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2093,7 +2093,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2106,7 +2106,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2119,7 +2119,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2132,7 +2132,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2145,7 +2145,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2158,7 +2158,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2171,7 +2171,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2184,7 +2184,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2197,7 +2197,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2210,7 +2210,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2223,7 +2223,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2241,7 +2241,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2254,7 +2254,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2267,7 +2267,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2285,7 +2285,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2298,7 +2298,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2311,7 +2311,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2324,7 +2324,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2337,7 +2337,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2350,7 +2350,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2368,7 +2368,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2381,7 +2381,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2394,7 +2394,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2407,7 +2407,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2420,7 +2420,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2433,7 +2433,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2446,7 +2446,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2459,7 +2459,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2472,7 +2472,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2485,7 +2485,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2498,7 +2498,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2511,7 +2511,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2524,7 +2524,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2537,7 +2537,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2550,7 +2550,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2563,7 +2563,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2576,7 +2576,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2589,7 +2589,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2602,7 +2602,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2615,7 +2615,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2628,7 +2628,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2641,7 +2641,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2654,7 +2654,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2667,7 +2667,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2680,7 +2680,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2693,7 +2693,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2706,7 +2706,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2719,7 +2719,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2732,7 +2732,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2745,7 +2745,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2758,7 +2758,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2771,7 +2771,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2784,7 +2784,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2797,7 +2797,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2815,7 +2815,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2833,7 +2833,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2846,7 +2846,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2859,7 +2859,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2877,7 +2877,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2890,7 +2890,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2908,7 +2908,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2921,7 +2921,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2934,7 +2934,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2947,7 +2947,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2960,7 +2960,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2973,7 +2973,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2986,7 +2986,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -2999,7 +2999,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3012,7 +3012,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3025,7 +3025,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3038,7 +3038,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3051,7 +3051,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3064,7 +3064,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3077,7 +3077,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3095,7 +3095,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3108,7 +3108,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3126,7 +3126,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3139,7 +3139,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3152,7 +3152,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3165,7 +3165,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3178,7 +3178,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3191,7 +3191,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3204,7 +3204,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3217,7 +3217,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3230,7 +3230,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3243,7 +3243,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3256,7 +3256,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3274,7 +3274,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3287,7 +3287,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3300,7 +3300,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3318,7 +3318,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3336,7 +3336,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3354,7 +3354,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3367,7 +3367,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3380,7 +3380,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3398,7 +3398,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3411,7 +3411,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3424,7 +3424,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3437,7 +3437,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3450,7 +3450,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3463,7 +3463,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3476,7 +3476,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3489,7 +3489,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3502,7 +3502,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3515,7 +3515,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3528,7 +3528,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3546,7 +3546,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3564,7 +3564,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3582,7 +3582,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3595,7 +3595,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3608,7 +3608,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3621,7 +3621,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3634,7 +3634,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3647,7 +3647,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3660,7 +3660,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3673,7 +3673,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3686,7 +3686,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3704,7 +3704,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3722,7 +3722,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3735,7 +3735,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3748,7 +3748,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3761,7 +3761,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3774,7 +3774,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3787,7 +3787,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3800,7 +3800,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3813,7 +3813,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3826,7 +3826,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3839,7 +3839,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3852,7 +3852,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3865,7 +3865,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3878,7 +3878,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3891,7 +3891,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3904,7 +3904,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3917,7 +3917,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3930,7 +3930,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3943,7 +3943,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3956,7 +3956,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3969,7 +3969,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3982,7 +3982,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -3995,7 +3995,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4008,7 +4008,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4021,7 +4021,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4034,7 +4034,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4047,7 +4047,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4060,7 +4060,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4073,7 +4073,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4086,7 +4086,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4099,7 +4099,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4117,7 +4117,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4130,7 +4130,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4143,7 +4143,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4156,7 +4156,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4174,7 +4174,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4187,7 +4187,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4200,7 +4200,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4213,7 +4213,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4226,7 +4226,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4239,7 +4239,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4252,7 +4252,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4265,7 +4265,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4278,7 +4278,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4296,7 +4296,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4314,7 +4314,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4327,7 +4327,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4340,7 +4340,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4353,7 +4353,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4366,7 +4366,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4379,7 +4379,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4397,7 +4397,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4410,7 +4410,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4423,7 +4423,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4436,7 +4436,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4449,7 +4449,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4462,7 +4462,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4475,7 +4475,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4488,7 +4488,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4501,7 +4501,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4514,7 +4514,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4527,7 +4527,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4540,7 +4540,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4553,7 +4553,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4566,7 +4566,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4728,7 +4728,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     },
     {
@@ -4741,7 +4741,7 @@
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
-      "days_to_dispatch": 1,
+      "days_to_dispatch": 3,
       "manufacture": null
     }
   ]
