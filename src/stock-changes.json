@@ -1,5 +1,17 @@
 [
   {
+    "id": "BPC240513006_1796929477478_42frb",
+    "timestamp": "2026-12-10T19:04:37.478Z",
+    "vendorCode": "BPC240513006",
+    "name": "Зарядний пристрій Blue Smart IP67 Charger 24/5 (1)",
+    "category": "Зарядні пристрої > Зарядні пристрої 24В",
+    "price": 6082,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
     "id": "BAM030712000 (R)_1796925870415_19mkt",
     "timestamp": "2026-12-10T18:04:30.414Z",
     "vendorCode": "BAM030712000 (R)",
