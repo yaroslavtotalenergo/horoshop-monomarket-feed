@@ -1,5 +1,17 @@
 [
   {
+    "id": "SHU050150050_1796934812556_csm7h",
+    "timestamp": "2026-12-10T20:33:32.554Z",
+    "vendorCode": "SHU050150050",
+    "name": "Батарейний монітор Victron SmartShunt 500A ",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 6456,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
     "id": "BPC240513006_1796929477478_42frb",
     "timestamp": "2026-12-10T19:04:37.478Z",
     "vendorCode": "BPC240513006",

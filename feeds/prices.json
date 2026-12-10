@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T20:04:49.364Z",
+  "updatedAt": "2026-12-10T20:33:38.433Z",
   "total": 339,
   "data": [
     {
@@ -2305,14 +2305,9 @@
       "code": "SHU050150050",
       "price": 6456,
       "old_price": null,
-      "availability": true,
-      "stock": 1,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 1
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
