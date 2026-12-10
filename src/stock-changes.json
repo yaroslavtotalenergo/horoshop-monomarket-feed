@@ -1,5 +1,29 @@
 [
   {
+    "id": "BAM030712000 (R)_1796925870415_19mkt",
+    "timestamp": "2026-12-10T18:04:30.414Z",
+    "vendorCode": "BAM030712000 (R)",
+    "name": "Батарейний монітор Victron BMV-712 Smart (У комплекті Шунт Victron Energy 500A/50mV)",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 9171,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
+    "id": "BPR000100400_1796925870415_e6xku",
+    "timestamp": "2026-12-10T18:04:30.414Z",
+    "vendorCode": "BPR000100400",
+    "name": "Захист акумулятора від глибокого розряда BatteryProtect 12/24V 100A Victron",
+    "category": "Компоненти акумуляторних систем > Захист акумуляторів",
+    "price": 3439,
+    "oldQty": 2,
+    "newQty": 3,
+    "diff": 1,
+    "type": "changed"
+  },
+  {
     "id": "BPC121532064R_1796891607080_g2ngf",
     "timestamp": "2026-12-10T08:33:27.080Z",
     "vendorCode": "BPC121532064R",

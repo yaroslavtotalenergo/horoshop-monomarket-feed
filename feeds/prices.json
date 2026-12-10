@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:33:38.624Z",
+  "updatedAt": "2026-12-10T18:04:42.594Z",
   "total": 339,
   "data": [
     {
@@ -2235,9 +2235,14 @@
       "code": "BAM030712000 (R)",
       "price": 9171,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 1,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 1
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -3331,11 +3336,11 @@
       "price": 3439,
       "old_price": null,
       "availability": true,
-      "stock": 2,
+      "stock": 3,
       "warehouses": [
         {
           "id": "stock01te",
-          "stock": 2
+          "stock": 3
         }
       ],
       "warranty_type": "manufacturer",
