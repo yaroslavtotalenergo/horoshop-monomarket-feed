@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:04:43.323Z",
+  "updatedAt": "2026-12-10T21:33:39.031Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -3142,10 +3142,10 @@
       "name": "Батарейный монитор Smartshunt 500A/50mV SHU050150050 Victron Energy 500А 50мВ",
       "main_image": "https://images.prom.ua/3613743268_w200_h200_batarejnyj-monitor-smartshunt.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 128.4,
-      "quantity": 1
+      "quantity": 0
     },
     "PMP482200000": {
       "id": 1559618577,
