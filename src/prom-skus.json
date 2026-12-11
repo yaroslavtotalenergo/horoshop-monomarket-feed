@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:04:44.052Z",
+  "updatedAt": "2026-12-11T15:33:36.477Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -5442,10 +5442,10 @@
       "name": "Инвертор Victron Energy Phoenix 12/800 VE.Direct Schuko (12В, 800ВА) чистая синусоида PIN121801210",
       "main_image": "https://images.prom.ua/1931398645_w200_h200_invertor-victron-energy.jpg",
       "status": "on_display",
-      "presence": "order",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 277.2,
-      "quantity": 0
+      "quantity": 1
     },
     "PIN481501200": {
       "id": 1024161204,
