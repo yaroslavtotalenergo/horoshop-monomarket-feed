@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T08:04:41.256Z",
+  "updatedAt": "2026-12-11T08:33:37.642Z",
   "total": 339,
   "data": [
     {
@@ -239,14 +239,9 @@
       "code": "BPC122547006",
       "price": 9286,
       "old_price": 10317,
-      "availability": true,
-      "stock": 1,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 1
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -258,11 +253,11 @@
       "price": 7222,
       "old_price": 8025,
       "availability": true,
-      "stock": 1,
+      "stock": 11,
       "warehouses": [
         {
           "id": "stock01te",
-          "stock": 1
+          "stock": 11
         }
       ],
       "warranty_type": "manufacturer",
@@ -275,9 +270,14 @@
       "code": "BPC120713006",
       "price": 6034,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 10,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 10
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -288,9 +288,14 @@
       "code": "BPC121713006",
       "price": 7982,
       "old_price": 8869,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 10,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 10
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
