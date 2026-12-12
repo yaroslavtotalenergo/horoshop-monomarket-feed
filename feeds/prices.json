@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T01:33:38.604Z",
+  "updatedAt": "2026-12-12T02:04:38.437Z",
   "total": 339,
   "data": [
     {
@@ -95,8 +95,8 @@
     },
     {
       "code": "BPC241242002",
-      "price": 8200,
-      "old_price": 9111,
+      "price": 9111,
+      "old_price": null,
       "availability": true,
       "stock": 13,
       "warehouses": [
@@ -170,8 +170,8 @@
     },
     {
       "code": "BPC120535064R",
-      "price": 4887,
-      "old_price": 5430,
+      "price": 5430,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -201,8 +201,8 @@
     },
     {
       "code": "BPC240531064R",
-      "price": 5810,
-      "old_price": 6456,
+      "price": 6456,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -219,8 +219,8 @@
     },
     {
       "code": "BPC241331064",
-      "price": 10046,
-      "old_price": 11162,
+      "price": 11162,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -237,8 +237,8 @@
     },
     {
       "code": "BPC122547006",
-      "price": 9286,
-      "old_price": 10317,
+      "price": 10317,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -250,8 +250,8 @@
     },
     {
       "code": "BPC121313006",
-      "price": 7222,
-      "old_price": 8025,
+      "price": 8025,
+      "old_price": null,
       "availability": true,
       "stock": 11,
       "warehouses": [
@@ -286,8 +286,8 @@
     },
     {
       "code": "BPC121713006",
-      "price": 7982,
-      "old_price": 8869,
+      "price": 8869,
+      "old_price": null,
       "availability": true,
       "stock": 10,
       "warehouses": [
@@ -317,8 +317,8 @@
     },
     {
       "code": "BPC240513006",
-      "price": 6082,
-      "old_price": 6758,
+      "price": 6758,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -330,8 +330,8 @@
     },
     {
       "code": "BPC240813006",
-      "price": 7982,
-      "old_price": 8869,
+      "price": 8869,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -608,8 +608,8 @@
     },
     {
       "code": "PIN241801200",
-      "price": 10523,
-      "old_price": 13153,
+      "price": 13153,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -808,8 +808,8 @@
     },
     {
       "code": "PMP121500000",
-      "price": 15108,
-      "old_price": 18885,
+      "price": 18885,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -865,8 +865,8 @@
     },
     {
       "code": "PMP121800000",
-      "price": 19501,
-      "old_price": 24376,
+      "price": 24376,
+      "old_price": null,
       "availability": true,
       "stock": 2,
       "warehouses": [
@@ -909,8 +909,8 @@
     },
     {
       "code": "PMP122120000",
-      "price": 23845,
-      "old_price": 29806,
+      "price": 29806,
+      "old_price": null,
       "availability": true,
       "stock": 2,
       "warehouses": [
@@ -1070,8 +1070,8 @@
     },
     {
       "code": "QUA483150000",
-      "price": 151226,
-      "old_price": 189033,
+      "price": 189033,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -1083,8 +1083,8 @@
     },
     {
       "code": "QUA481030010",
-      "price": 115121,
-      "old_price": 143901,
+      "price": 143901,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -1348,8 +1348,8 @@
     },
     {
       "code": "PMP482306000",
-      "price": 34319,
-      "old_price": 42899,
+      "price": 42899,
+      "old_price": null,
       "availability": true,
       "stock": 31,
       "warehouses": [
@@ -1392,8 +1392,8 @@
     },
     {
       "code": "PMP482805000",
-      "price": 74865,
-      "old_price": 93581,
+      "price": 93581,
+      "old_price": null,
       "availability": true,
       "stock": 5,
       "warehouses": [
@@ -1410,8 +1410,8 @@
     },
     {
       "code": "PMP483105000",
-      "price": 84953,
-      "old_price": 106191,
+      "price": 106191,
+      "old_price": null,
       "availability": true,
       "stock": 5,
       "warehouses": [
@@ -2807,8 +2807,8 @@
     },
     {
       "code": "SCC075010060R",
-      "price": 3421,
-      "old_price": 3801,
+      "price": 3801,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -2825,8 +2825,8 @@
     },
     {
       "code": "SCC075015060R",
-      "price": 3693,
-      "old_price": 4103,
+      "price": 4103,
+      "old_price": null,
       "availability": true,
       "stock": 2,
       "warehouses": [
@@ -2869,8 +2869,8 @@
     },
     {
       "code": "SCC110030210",
-      "price": 7439,
-      "old_price": 8266,
+      "price": 8266,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -2900,8 +2900,8 @@
     },
     {
       "code": "SCC115035210",
-      "price": 10698,
-      "old_price": 11886,
+      "price": 11886,
+      "old_price": null,
       "availability": true,
       "stock": 4,
       "warehouses": [
@@ -3074,8 +3074,8 @@
     },
     {
       "code": "SCC125110412",
-      "price": 35514,
-      "old_price": 39460,
+      "price": 39460,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -3118,8 +3118,8 @@
     },
     {
       "code": "SCC125085411",
-      "price": 31821,
-      "old_price": 35357,
+      "price": 35357,
+      "old_price": null,
       "availability": true,
       "stock": 5,
       "warehouses": [
@@ -3696,8 +3696,8 @@
     },
     {
       "code": "PMP482605012",
-      "price": 47159,
-      "old_price": 58948,
+      "price": 58948,
+      "old_price": null,
       "availability": true,
       "stock": 12,
       "warehouses": [
@@ -4197,8 +4197,8 @@
     },
     {
       "code": "SCC145110512",
-      "price": 60982,
-      "old_price": 67757,
+      "price": 67757,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -4389,8 +4389,8 @@
     },
     {
       "code": "PSC481350095",
-      "price": 27151,
-      "old_price": 30168,
+      "price": 30168,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
@@ -4433,8 +4433,8 @@
     },
     {
       "code": "SCC145120512",
-      "price": 106759,
-      "old_price": 118621,
+      "price": 118621,
+      "old_price": null,
       "availability": false,
       "stock": 0,
       "warehouses": null,
@@ -4720,8 +4720,8 @@
     },
     {
       "code": "PIN121801210",
-      "price": 11150,
-      "old_price": 13938,
+      "price": 13938,
+      "old_price": null,
       "availability": true,
       "stock": 1,
       "warehouses": [
