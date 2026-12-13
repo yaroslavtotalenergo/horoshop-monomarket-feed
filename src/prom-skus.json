@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T15:01:50.582Z",
+  "updatedAt": "2026-12-13T15:04:34.883Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -1412,10 +1412,10 @@
       "name": "Зарядное устройство постоянного тока Orion XS 1400W ORI242417040 Victron Energy",
       "main_image": "https://images.prom.ua/6970126389_w200_h200_zaryadnoe-ustrojstvo-postoyannogo.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 456,
-      "quantity": 0
+      "quantity": 1
     },
     "EVC200300200": {
       "id": 2850370651,
@@ -4462,10 +4462,10 @@
       "name": "Защита аккумулятора от глубокого разряда Smart BatteryProtect 12/24В 220A BPR122022000 Victron Energy",
       "main_image": "https://images.prom.ua/1934937153_w200_h200_zaschita-akkumulyatora-ot.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 135.6,
-      "quantity": 0
+      "quantity": 1
     },
     "BPR110022000": {
       "id": 1025506322,
@@ -5432,10 +5432,10 @@
       "name": "Инвертор Victron Energy Phoenix 24/800 VE.Direct Schuko (24В, 800ВА) чистая синусоида PIN241801200",
       "main_image": "https://images.prom.ua/1931398648_w200_h200_invertor-victron-energy.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 261.6,
-      "quantity": 1
+      "quantity": 0
     },
     "PIN121801210": {
       "id": 1024161205,
@@ -6332,10 +6332,10 @@
       "name": "Водонепроницаемое зарядное устройство Victron Energy Blue Smart IP67 24/12 (24В, 12А, Bluetooth) BPC241247006",
       "main_image": "https://images.prom.ua/1885631098_w200_h200_vodonepronitsaemoe-zaryadnoe-ustrojstvo.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 205.2,
-      "quantity": 0
+      "quantity": 2
     },
     "BPC240813006": {
       "id": 1006376121,
