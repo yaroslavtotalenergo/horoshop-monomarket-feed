@@ -1,5 +1,53 @@
 [
   {
+    "id": "PIN241801200_1797174101908_da5yo",
+    "timestamp": "2026-12-13T15:01:41.907Z",
+    "vendorCode": "PIN241801200",
+    "name": "Інвертор Phoenix 24/800 VE.Direct Schuko* Victron Energy ",
+    "category": "Інвертори DC-AC > Автономні",
+    "price": 13153,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
+    "id": "BPC241247006_1797174101908_emyna",
+    "timestamp": "2026-12-13T15:01:41.907Z",
+    "vendorCode": "BPC241247006",
+    "name": "Зарядний пристрій Blue Smart IP67 Charger 24/12 (1)",
+    "category": "Зарядні пристрої > Зарядні пристрої 24В",
+    "price": 10317,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  },
+  {
+    "id": "ORI242417040_1797174101908_zlqci",
+    "timestamp": "2026-12-13T15:01:41.907Z",
+    "vendorCode": "ORI242417040",
+    "name": "Зарядний пристрій Orion XS 1400W DC-DC",
+    "category": "Перетворювачі DC-DC > З зарядом акумулятора",
+    "price": 22928,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
+    "id": "BPR122022000_1797174101908_d8fbr",
+    "timestamp": "2026-12-13T15:01:41.907Z",
+    "vendorCode": "BPR122022000",
+    "name": "Захист акумулятора від глибокого розряду Smart BatteryProtect 12/24V 220A Victron",
+    "category": "Компоненти акумуляторних систем > Захист акумуляторів",
+    "price": 6818,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
     "id": "SHU065150050_1797165208249_67fgd",
     "timestamp": "2026-12-13T12:33:28.248Z",
     "vendorCode": "SHU065150050",
