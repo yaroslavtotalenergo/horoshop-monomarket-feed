@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T12:04:38.315Z",
+  "updatedAt": "2026-12-13T12:33:37.480Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -1502,10 +1502,10 @@
       "name": "Батарейный монитор Smartshunt 300A/50mV SHU050130050 Victron Energy 300А 50мВ",
       "main_image": "https://images.prom.ua/6439538409_w200_h200_batarejnyj-monitor-smartshunt.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 91.2,
-      "quantity": 0
+      "quantity": 2
     },
     "REL200300100": {
       "id": 2442999482,
@@ -1932,10 +1932,10 @@
       "name": "Зарядное устройство Victron Energy Blue Smart IP22 12/30 (3) (12В, 30А, 3 выхода) BPC123048002",
       "main_image": "https://images.prom.ua/6086867373_w200_h200_zaryadnoe-ustrojstvo-victron.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 225.6,
-      "quantity": 0
+      "quantity": 2
     },
     "BPC121544002": {
       "id": 2223766611,
@@ -2165,7 +2165,7 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 87.6,
-      "quantity": 5
+      "quantity": 2
     },
     "ASS030530010": {
       "id": 1709025500,
@@ -2432,10 +2432,10 @@
       "name": "Батарейный монитор Smartshunt 300A/50mV IP65 SHU065130050 Victron Energy 300А 50мВ водонепроницаемый",
       "main_image": "https://images.prom.ua/4064355455_w200_h200_batarejnyj-monitor-smartshunt.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 91.2,
-      "quantity": 0
+      "quantity": 2
     },
     "BPP900455070": {
       "id": 1704074342,
@@ -3212,10 +3212,10 @@
       "name": "Датчик Smart Battery Sense для зарядных устройств Blue Smart SBS050150200 Victron Energy",
       "main_image": "https://images.prom.ua/3400015122_w200_h200_datchik-smart-battery.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 50.4,
-      "quantity": 0
+      "quantity": 1
     },
     "VBS127010010": {
       "id": 1498858512,
@@ -4032,20 +4032,20 @@
       "name": "Альтернатор – Зарядное устройство от генератора DC-DC Orion-Tr Smart 12/12-30A (360W) Isolated ORI121236120",
       "main_image": "https://images.prom.ua/2903601622_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 313.2,
-      "quantity": 0
+      "quantity": 2
     },
     "ORI121222120": {
       "id": 1348961289,
       "name": "Альтернатор – Зарядное устройство от генератора DC-DC Orion-Tr Smart 12/12-18A (220W) Isolated ORI121222120",
       "main_image": "https://images.prom.ua/2903601622_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 205.2,
-      "quantity": 0
+      "quantity": 1
     },
     "ORI242440140": {
       "id": 1348961288,
@@ -4072,10 +4072,10 @@
       "name": "Альтернатор – Зарядное устройство от генератора DC-DC Orion-Tr Smart 12/24V-15A ORI122436140 Victron Energy",
       "main_image": "https://images.prom.ua/2903601609_w200_h200_alternator---zaryadnoe.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 276,
-      "quantity": 0
+      "quantity": 1
     },
     "ORI121236140": {
       "id": 1348961285,
@@ -4432,10 +4432,10 @@
       "name": "Батарейный монитор Battery Monitor BMV-702 9 - 90В BAM010702000 (R) Victron Energy",
       "main_image": "https://images.prom.ua/1934937169_w200_h200_batarejnyj-monitor-battery.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 158.4,
-      "quantity": 0
+      "quantity": 1
     },
     "BAM010700000 (R)": {
       "id": 1025506325,
@@ -6502,10 +6502,10 @@
       "name": "Зарядное устройство Victron Energy Blue Smart IP22 12/30 (12В, 30А, Bluetooth) BPC123047002",
       "main_image": "https://images.prom.ua/1880089852_w200_h200_zaryadnoe-ustrojstvo-victron.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 211.2,
-      "quantity": 0
+      "quantity": 9
     },
     "BPC122042002": {
       "id": 1004379168,

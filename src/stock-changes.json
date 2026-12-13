@@ -1,5 +1,17 @@
 [
   {
+    "id": "SHU065150050_1797165208249_67fgd",
+    "timestamp": "2026-12-13T12:33:28.248Z",
+    "vendorCode": "SHU065150050",
+    "name": "Батарейний монітор Victron Energy SmartShunt 500A IP65 ",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 6456,
+    "oldQty": 2,
+    "newQty": 1,
+    "diff": -1,
+    "type": "changed"
+  },
+  {
     "id": "BPC123047002_1797163468643_7xtc3",
     "timestamp": "2026-12-13T12:04:28.642Z",
     "vendorCode": "BPC123047002",
