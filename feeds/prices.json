@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T01:35:11.179Z",
+  "updatedAt": "2026-12-13T02:04:42.928Z",
   "total": 339,
   "data": [
     {
@@ -4576,8 +4576,8 @@
     },
     {
       "code": "VE482401512SS",
-      "price": 92766,
-      "old_price": 101346,
+      "price": 101346,
+      "old_price": null,
       "availability": true,
       "stock": 10,
       "warehouses": [
@@ -4648,8 +4648,8 @@
     },
     {
       "code": "VE48240148PT",
-      "price": 103392,
-      "old_price": 111972,
+      "price": 111972,
+      "old_price": null,
       "availability": true,
       "stock": 10,
       "warehouses": [
