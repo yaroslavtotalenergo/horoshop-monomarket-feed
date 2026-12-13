@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": "BPC123047002_1797163468643_7xtc3",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "BPC123047002",
+    "name": "Зарядний пристрій Blue Smart IP22 Charger 12/30 (1)",
+    "category": "Зарядні пристрої > Зарядні пристрої 12В",
+    "price": 10619,
+    "oldQty": 0,
+    "newQty": 9,
+    "diff": 9,
+    "type": "became_available"
+  },
+  {
+    "id": "BPC123048002_1797163468643_uevv1",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "BPC123048002",
+    "name": "Зарядний пристрій Blue Smart IP22 Charger 12/30 (3)",
+    "category": "Зарядні пристрої > Зарядні пристрої 12В",
+    "price": 11343,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  },
+  {
+    "id": "SBS050150200_1797163468643_qup9x",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "SBS050150200",
+    "name": "Smart Battery Sense Long Range – Бездротовий датчик напруги та температури Victron Energy – SBS050150200",
+    "category": "Моніторинг та керування > Датчики",
+    "price": 2534,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
+    "id": "ORI122436140_1797163468643_p3p1x",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "ORI122436140",
+    "name": "Зарядний пристрій Orion-Tr Smart 12/24-15A Non-isolated DC-DC",
+    "category": "Перетворювачі DC-DC > З зарядом акумулятора",
+    "price": 13877,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
+    "id": "ORI121222120_1797163468643_7licu",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "ORI121222120",
+    "name": "Зарядний пристрій Orion-Tr Smart 12/12-18A Isolated DC-DC",
+    "category": "Перетворювачі DC-DC > З зарядом акумулятора",
+    "price": 10317,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
+    "id": "ORI121236120_1797163468643_klm7g",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "ORI121236120",
+    "name": "Зарядний пристрій Orion-Tr Smart 12/12-30A Isolated DC-DC",
+    "category": "Перетворювачі DC-DC > З зарядом акумулятора",
+    "price": 15748,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  },
+  {
+    "id": "ASS030140000_1797163468643_zazti",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "ASS030140000",
+    "name": "Інтерфейсний адаптер Victron Energy MK3-USB (VE.Bus to USB) ",
+    "category": "Моніторинг та керування > Інформаційні кабелі",
+    "price": 4405,
+    "oldQty": 5,
+    "newQty": 2,
+    "diff": -3,
+    "type": "changed"
+  },
+  {
+    "id": "BAM010702000 (R)_1797163468644_nom88",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "BAM010702000 (R)",
+    "name": "Батарейний монітор Victron BMV-702 (У комплекті Шунт Victron 500A/50mV)",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 7964,
+    "oldQty": 0,
+    "newQty": 1,
+    "diff": 1,
+    "type": "became_available"
+  },
+  {
+    "id": "SHU050130050_1797163468644_49ow4",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "SHU050130050",
+    "name": "Батарейний монітор Victron SmartShunt 300A",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 4586,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  },
+  {
+    "id": "SHU065130050_1797163468644_86r0y",
+    "timestamp": "2026-12-13T12:04:28.642Z",
+    "vendorCode": "SHU065130050",
+    "name": "Батарейний монітор Victron Energy SmartShunt 300A IP65",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 4586,
+    "oldQty": 0,
+    "newQty": 2,
+    "diff": 2,
+    "type": "became_available"
+  }
+]

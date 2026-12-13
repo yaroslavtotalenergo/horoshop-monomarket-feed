@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-13 11:33">
+<yml_catalog date="2026-12-13 12:04">
   <shop>
     <offers>
       <offer>
         <vendorCode>BPC123047002</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>BPC122042002</vendorCode>
@@ -19,8 +19,8 @@
       </offer>
       <offer>
         <vendorCode>BPC123048002</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>BPC121544002</vendorCode>
@@ -929,8 +929,8 @@
       </offer>
       <offer>
         <vendorCode>ORI121222120</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>ORI122424120</vendorCode>
@@ -949,8 +949,8 @@
       </offer>
       <offer>
         <vendorCode>ORI121236120</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>ORI122436120</vendorCode>
@@ -999,8 +999,8 @@
       </offer>
       <offer>
         <vendorCode>ORI122436140</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>ORI121210110(R)</vendorCode>
@@ -1674,8 +1674,8 @@
       </offer>
       <offer>
         <vendorCode>BAM010702000 (R)</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>BAM010702200 (R)</vendorCode>
@@ -1739,8 +1739,8 @@
       </offer>
       <offer>
         <vendorCode>SHU050130050</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>SHU050150050</vendorCode>
@@ -1759,8 +1759,8 @@
       </offer>
       <offer>
         <vendorCode>SHU065130050</vendorCode>
-        <param name="«Покупка частями» от monobank">Выкл</param>
-        <param name="«Покупка частинами» від monobank"></param>
+        <param name="«Покупка частями» от monobank">6</param>
+        <param name="«Покупка частинами» від monobank">Так</param>
       </offer>
       <offer>
         <vendorCode>SHU065150050</vendorCode>
