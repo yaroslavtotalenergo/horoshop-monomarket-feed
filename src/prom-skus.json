@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:04:44.934Z",
+  "updatedAt": "2026-12-17T23:04:44.051Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -4222,10 +4222,10 @@
       "name": "Зарядное устройство Victron Energy Blue Smart IP65 24/13 (24В, 13А, Bluetooth) BPC241331064",
       "main_image": "https://images.prom.ua/6057387785_w200_h200_zaryadnoe-ustrojstvo-victron.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 222,
-      "quantity": 1
+      "quantity": 0
     },
     "BPC122535064": {
       "id": 1341511363,

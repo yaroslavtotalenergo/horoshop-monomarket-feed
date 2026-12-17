@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:04:48.588Z",
+  "updatedAt": "2026-12-17T23:04:45.736Z",
   "total": 339,
   "data": [
     {
@@ -231,14 +231,9 @@
       "code": "BPC241331064",
       "price": 11162,
       "old_price": null,
-      "availability": true,
-      "stock": 1,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 1
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,

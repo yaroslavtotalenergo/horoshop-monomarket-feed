@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-17 22:04">
+<yml_catalog date="2026-12-17 23:04">
   <shop>
     <offers>
       <offer>
@@ -194,8 +194,8 @@
       </offer>
       <offer>
         <vendorCode>BPC241331064</vendorCode>
-        <param name="«Покупка частями» от monobank">6</param>
-        <param name="«Покупка частинами» від monobank">Так</param>
+        <param name="«Покупка частями» от monobank">Выкл</param>
+        <param name="«Покупка частинами» від monobank"></param>
       </offer>
       <offer>
         <vendorCode>CCH012050000</vendorCode>
