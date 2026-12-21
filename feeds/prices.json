@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T19:04:49.591Z",
+  "updatedAt": "2026-12-21T19:33:43.146Z",
   "total": 339,
   "data": [
     {
@@ -108,11 +108,11 @@
       "price": 9111,
       "old_price": null,
       "availability": true,
-      "stock": 13,
+      "stock": 12,
       "warehouses": [
         {
           "id": "stock01te",
-          "stock": 13
+          "stock": 12
         }
       ],
       "warranty_type": "manufacturer",
@@ -294,11 +294,11 @@
       "price": 8869,
       "old_price": null,
       "availability": true,
-      "stock": 10,
+      "stock": 7,
       "warehouses": [
         {
           "id": "stock01te",
-          "stock": 10
+          "stock": 7
         }
       ],
       "warranty_type": "manufacturer",
@@ -356,11 +356,11 @@
       "price": 10317,
       "old_price": null,
       "availability": true,
-      "stock": 2,
+      "stock": 3,
       "warehouses": [
         {
           "id": "stock01te",
-          "stock": 2
+          "stock": 3
         }
       ],
       "warranty_type": "manufacturer",
