@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:04:54.339Z",
+  "updatedAt": "2026-12-24T07:33:56.666Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -1412,10 +1412,10 @@
       "name": "Зарядное устройство постоянного тока Orion XS 1400W ORI242417040 Victron Energy",
       "main_image": "https://images.prom.ua/6970126389_w200_h200_zaryadnoe-ustrojstvo-postoyannogo.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "order",
+      "presenceTitle": "Немає в наявності",
       "price": 456,
-      "quantity": 1
+      "quantity": 0
     },
     "EVC200300200": {
       "id": 2850370651,
