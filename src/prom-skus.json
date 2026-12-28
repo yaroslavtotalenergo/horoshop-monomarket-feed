@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:04:47.429Z",
+  "updatedAt": "2026-12-28T15:33:38.247Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -630,12 +630,12 @@
     "PIN242161200": {
       "id": 3266061978,
       "name": "Инвертор Phoenix 24/1600 VE.Direct Schuko* Victron Energy - PIN242161200",
-      "main_image": "https://images.prom.ua/7867504740_w200_h200_invertor-phoenix-241600.jpg",
+      "main_image": "https://images.prom.ua/8037833517_w200_h200_invertor-phoenix-241600.jpg",
       "status": "on_display",
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 408,
-      "quantity": 0
+      "quantity": null
     },
     "SLSIFP51100A": {
       "id": 3266046143,
@@ -650,12 +650,12 @@
     "PIN122251000": {
       "id": 3266018470,
       "name": "Инвертор Victron Energy Phoenix Inverter 12/2k5 Smart – 12/220В 2.5кВА/2.4кВт – PIN122251000",
-      "main_image": "https://images.prom.ua/7867247618_w200_h200_invertor-victron-energy.jpg",
+      "main_image": "https://images.prom.ua/8037808036_w200_h200_invertor-victron-energy.jpg",
       "status": "on_display",
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 740.4,
-      "quantity": 0
+      "quantity": null
     },
     "PIN242251000": {
       "id": 3265994678,
