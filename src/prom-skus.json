@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T16:04:47.151Z",
+  "updatedAt": "2026-12-28T16:33:39.101Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -625,7 +625,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 408,
-      "quantity": null
+      "quantity": 0
     },
     "PIN242161200": {
       "id": 3266061978,
