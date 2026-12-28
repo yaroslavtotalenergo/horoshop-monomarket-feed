@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T20:33:58.026Z",
+  "updatedAt": "2026-12-28T21:04:58.491Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -3492,10 +3492,10 @@
       "name": "Защитный чехол Victron Energy для зарядных устройств Blue Smart IP65 BPC920100100",
       "main_image": "https://images.prom.ua/3185156213_w200_h200_zaschitnyj-chehol-victron.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 8.4,
-      "quantity": 0
+      "quantity": 1
     },
     "BPC900120114": {
       "id": 1435110069,
@@ -3525,17 +3525,17 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 15.6,
-      "quantity": 4
+      "quantity": 2
     },
     "BPC900300014": {
       "id": 1435110066,
       "name": "Кабель Victron Energy со штекером для прикуривателя 12В BPC900300014",
       "main_image": "https://images.prom.ua/3185156202_w200_h200_kabel-victron-energy.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 16.8,
-      "quantity": 1
+      "quantity": 0
     },
     "BPC900200014": {
       "id": 1435110065,
