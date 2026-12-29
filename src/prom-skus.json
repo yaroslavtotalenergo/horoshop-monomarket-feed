@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:04:48.778Z",
+  "updatedAt": "2026-12-29T22:33:37.988Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -3382,10 +3382,10 @@
       "name": "Солнечный контроллер заряда SmartSolar MPPT 150/45 Bluetooth SCC115045212 Victron Energy 150В 45А",
       "main_image": "https://images.prom.ua/1933269391_w200_h200_solnechnyj-kontroller-zaryada.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 279.6,
-      "quantity": 0
+      "quantity": 4
     },
     "SCC115045222": {
       "id": 1491509119,
@@ -5162,10 +5162,10 @@
       "name": "Солнечный контроллер заряда SmartSolar MPPT 150/35 Bluetooth SCC115035210 Victron Energy 150В 35А",
       "main_image": "https://images.prom.ua/1933269383_w200_h200_solnechnyj-kontroller-zaryada.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 236.4,
-      "quantity": 4
+      "quantity": 0
     },
     "SCC110050210": {
       "id": 1024821130,
@@ -5192,10 +5192,10 @@
       "name": "Солнечный контроллер заряда SmartSolar MPPT 100/20 (до 48V) Bluetooth SCC110020160R Victron Energy 100В 20А",
       "main_image": "https://images.prom.ua/1933269346_w200_h200_solnechnyj-kontroller-zaryada.jpg",
       "status": "on_display",
-      "presence": "not_available",
-      "presenceTitle": "Немає в наявності",
+      "presence": "available",
+      "presenceTitle": "В наявності",
       "price": 115.2,
-      "quantity": 0
+      "quantity": 2
     },
     "SCC110015060R": {
       "id": 1024821126,
@@ -5552,10 +5552,10 @@
       "name": "Солнечный контроллер заряда SmartSolar MPPT 75/10 Bluetooth SCC075010060R Victron Energy 75В 10А",
       "main_image": "https://images.prom.ua/1933269320_w200_h200_solnechnyj-kontroller-zaryada.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 75.6,
-      "quantity": 1
+      "quantity": 0
     },
     "PIN121251210": {
       "id": 1017596178,
