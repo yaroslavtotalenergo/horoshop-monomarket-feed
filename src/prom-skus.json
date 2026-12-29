@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:33:42.367Z",
+  "updatedAt": "2026-12-29T17:04:45.184Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -6445,7 +6445,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 128.4,
-      "quantity": null
+      "quantity": 0
     },
     "BPC120535064R": {
       "id": 1005518471,
