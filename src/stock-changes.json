@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "SBS050150200_1798580014252_kfpvg",
+    "timestamp": "2026-12-29T21:33:34.251Z",
+    "vendorCode": "SBS050150200",
+    "name": "Smart Battery Sense Long Range – Бездротовий датчик напруги та температури Victron Energy – SBS050150200",
+    "category": "Моніторинг та керування > Датчики",
+    "price": 2534,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
+    "id": "SHU065130050_1798580014252_yjfx9",
+    "timestamp": "2026-12-29T21:33:34.251Z",
+    "vendorCode": "SHU065130050",
+    "name": "Батарейний монітор Victron Energy SmartShunt 300A IP65",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 4586,
+    "oldQty": 2,
+    "newQty": 1,
+    "diff": -1,
+    "type": "changed"
+  },
+  {
+    "id": "SHU065150050_1798580014252_pefft",
+    "timestamp": "2026-12-29T21:33:34.251Z",
+    "vendorCode": "SHU065150050",
+    "name": "Батарейний монітор Victron Energy SmartShunt 500A IP65 ",
+    "category": "Компоненти акумуляторних систем > Батарейні монітори",
+    "price": 6456,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  }
+]
