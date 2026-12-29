@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:04:42.580Z",
+  "updatedAt": "2026-12-29T15:33:43.638Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -1492,10 +1492,10 @@
       "name": "Батарейный монитор Smartshunt 500A IP65 SHU065150050 Victron Energy 500А 50мВ",
       "main_image": "https://images.prom.ua/6439542167_w200_h200_batarejnyj-monitor-smartshunt.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "order",
+      "presenceTitle": "Немає в наявності",
       "price": 128.4,
-      "quantity": 1
+      "quantity": 0
     },
     "SHU050130050": {
       "id": 2462766762,
@@ -2172,10 +2172,10 @@
       "name": "Интерфейс VE.Direct – USB ASS030530010 Victron Energy",
       "main_image": "https://images.prom.ua/4077893584_w200_h200_interfejs-vedirect--.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 36,
-      "quantity": 4
+      "quantity": null
     },
     "PMP483150000": {
       "id": 1707285888,
