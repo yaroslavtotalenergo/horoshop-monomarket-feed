@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T21:33:45.498Z",
+  "updatedAt": "2026-12-29T22:04:51.393Z",
   "total": 339,
   "data": [
     {
@@ -2834,14 +2834,9 @@
       "code": "SCC075010060R",
       "price": 3801,
       "old_price": null,
-      "availability": true,
-      "stock": 1,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 1
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -2883,9 +2878,14 @@
       "code": "SCC110020160R",
       "price": 5792,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 2,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 2
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -2927,14 +2927,9 @@
       "code": "SCC115035210",
       "price": 11886,
       "old_price": null,
-      "availability": true,
-      "stock": 4,
-      "warehouses": [
-        {
-          "id": "stock01te",
-          "stock": 4
-        }
-      ],
+      "availability": false,
+      "stock": 0,
+      "warehouses": null,
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
@@ -2945,9 +2940,14 @@
       "code": "SCC115045212",
       "price": 14058,
       "old_price": null,
-      "availability": false,
-      "stock": 0,
-      "warehouses": null,
+      "availability": true,
+      "stock": 4,
+      "warehouses": [
+        {
+          "id": "stock01te",
+          "stock": 4
+        }
+      ],
       "warranty_type": "manufacturer",
       "warranty_period": 60,
       "max_pay_in_parts": 6,
