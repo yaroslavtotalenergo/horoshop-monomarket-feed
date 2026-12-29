@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:04:44.559Z",
+  "updatedAt": "2026-12-29T11:33:38.570Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -2175,7 +2175,7 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 36,
-      "quantity": 4
+      "quantity": 3
     },
     "PMP483150000": {
       "id": 1707285888,
@@ -6445,7 +6445,7 @@
       "presence": "available",
       "presenceTitle": "В наявності",
       "price": 128.4,
-      "quantity": 2
+      "quantity": 1
     },
     "BPC120535064R": {
       "id": 1005518471,
