@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:04:42.870Z",
+  "updatedAt": "2027-01-02T10:33:36.731Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -2175,7 +2175,7 @@
       "presence": "not_available",
       "presenceTitle": "Немає в наявності",
       "price": 36,
-      "quantity": null
+      "quantity": 0
     },
     "PMP483150000": {
       "id": 1707285888,
