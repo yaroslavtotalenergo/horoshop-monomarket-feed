@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T09:33:40.258Z",
+  "updatedAt": "2027-01-02T10:04:42.870Z",
   "total": 593,
   "skus": [
     "BPP900451130",
@@ -2172,10 +2172,10 @@
       "name": "Интерфейс VE.Direct – USB ASS030530010 Victron Energy",
       "main_image": "https://images.prom.ua/4077893584_w200_h200_interfejs-vedirect--.jpg",
       "status": "on_display",
-      "presence": "available",
-      "presenceTitle": "В наявності",
+      "presence": "not_available",
+      "presenceTitle": "Немає в наявності",
       "price": 36,
-      "quantity": 1
+      "quantity": null
     },
     "PMP483150000": {
       "id": 1707285888,

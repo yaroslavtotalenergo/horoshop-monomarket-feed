@@ -1,5 +1,17 @@
 [
   {
+    "id": "ASS030530010_1798884272833_v97aj",
+    "timestamp": "2027-01-02T10:04:32.832Z",
+    "vendorCode": "ASS030530010",
+    "name": "Адаптер Victron Energy VE.Direct to USB – ASS030530010",
+    "category": "Моніторинг та керування > Інформаційні кабелі",
+    "price": 1810,
+    "oldQty": 1,
+    "newQty": 0,
+    "diff": -1,
+    "type": "became_zero"
+  },
+  {
     "id": "ASS030530010_1798718673160_t6fsz",
     "timestamp": "2026-12-31T12:04:33.159Z",
     "vendorCode": "ASS030530010",
